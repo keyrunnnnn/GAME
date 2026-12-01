@@ -1,0 +1,138 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b90ac2e053912ac4d87689baebef5c7d, type: 3}
+  m_Name: CarSpec_Thar
+  m_EditorClassIdentifier: Assembly-CSharp::HillDrive.Vehicle.CarSpecSO
+  carId: TharCar
+  displayName: Mahindra Thar 4x4
+  tagline: "2400 Nm \u2022 Balanced Himalayan Climber"
+  resourcePrefabPath: Vehicles/TharCar
+  massKg: 1750
+  centerOfMassOffset: {x: 0, y: -0.45, z: 0.08}
+  defaultDriveType: 1
+  supports4WD: 1
+  maxMotorTorque: 2400
+  maxSpeedKmh: 110
+  maxReverseSpeedKmh: 28
+  suspensionSpring: 38000
+  suspensionDamper: 5200
+  suspensionDistance: 0.24
+  antiRollStiffnessFront: 6500
+  antiRollStiffnessRear: 5500
+  lowSpeedMaxSteerAngle: 28
+  highSpeedMaxSteerAngle: 9.5
+  gearRatios:
+  - 4.15
+  - 2.75
+  - 1.85
+  - 1.35
+  - 1
+  - 0.78
+  reverseGearRatio: 3.4
+  finalDriveRatio: 3.85
+  transferCaseLowRatio: 2.65
+  lowRangeMaxSpeedKmh: 38
+  idleRpm: 850
+  maxRpm: 6200
+  upshiftRpm: 5100
+  downshiftRpm: 2150
+  torqueCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 800
+      value: 0.85
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1200
+      value: 0.94
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 2200
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 3800
+      value: 0.98
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 5000
+      value: 0.82
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 6200
+      value: 0.55
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  maxBrakeTorque: 3800
+  handbrakeTorque: 4500
+  brakeHeatRate: 28
+  brakeAirCoolingRate: 0.45
+  brakeAmbientCoolingRate: 0.08
+  brakeWarmThresholdC: 230
+  brakeOverheatThresholdC: 480
+  brakeFadeMinMultiplier: 0.4
+  engineHeatRate: 3.2
+  engineCoolantCoolingRate: 1.8
+  engineAirCoolingRate: 0.06
+  engineNormalTempC: 90
+  engineWarningTempC: 115
+  engineOverheatTempC: 125
+  engineShutdownTempC: 135
+  hillStartHoldDuration: 1.5
+  hillStartMinSlope: 5
+  defaultTyrePressureFrontPsi: 32
+  defaultTyrePressureRearPsi: 32
+  minTyrePressurePsi: 15
+  maxTyrePressurePsi: 40
+  supportsChains: 1
+  fuelTankCapacityLiters: 57
+  fullTankDurationSeconds: 420
+  driverEyeOffset: {x: -0.35, y: 0.68, z: -0.05}
+  cockpitFov: 65
+  engineIdleClip: {fileID: 0}
+  engineLowClip: {fileID: 0}
+  engineHighClip: {fileID: 0}
+  brakeSquealClip: {fileID: 0}
+  hornClip: {fileID: 0}

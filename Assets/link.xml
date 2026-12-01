@@ -1,0 +1,9 @@
+<linker>
+    <assembly fullname="Assembly-CSharp" preserve="all">
+        <type fullname="HillDrive.Vehicle.CarSpecSO" preserve="all"/>
+        <type fullname="HillDrive.Vehicle.VehicleCatalog" preserve="all"/>
+        <type fullname="HillDrive.Core.LocalizationManager" preserve="all"/>
+        <type fullname="HillDrive.Core.GameSettings" preserve="all"/>
+        <type fullname="HillDrive.Core.BuildInfo" preserve="all"/>
+    </assembly>
+</linker>

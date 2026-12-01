@@ -1,0 +1,5 @@
+C:/Users/Vanda/My project/.utmp/RelWithDebInfo/1v3l454j/arm64-v8a/CMakeFiles/edit_cache.dir
+C:/Users/Vanda/My project/.utmp/RelWithDebInfo/1v3l454j/arm64-v8a/CMakeFiles/rebuild_cache.dir
+C:/Users/Vanda/My project/.utmp/RelWithDebInfo/1v3l454j/arm64-v8a/GameActivity/CMakeFiles/game.dir
+C:/Users/Vanda/My project/.utmp/RelWithDebInfo/1v3l454j/arm64-v8a/GameActivity/CMakeFiles/edit_cache.dir
+C:/Users/Vanda/My project/.utmp/RelWithDebInfo/1v3l454j/arm64-v8a/GameActivity/CMakeFiles/rebuild_cache.dir

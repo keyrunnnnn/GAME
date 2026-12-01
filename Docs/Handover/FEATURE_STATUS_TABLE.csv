@@ -1,0 +1,23 @@
+Feature,System,Status,Main files,Tunables location,Known issues
+Main Menu 3D Turntable & LRU Pool,UI / Menu,WORKING,Assets/_Project/Scripts/UI/MainMenuController.cs,MainMenuController (maxPooledPreviews=4; mobileMenuRenderScale=0.80),Quality pref key HillDrive_QualityPreset differs from QualityPresetController
+Playable Vehicle Prefabs (15),Vehicle / Data,WORKING,"Assets/Resources/Vehicles/*.prefab; Assets/_Project/Scripts/Vehicle/VehicleCatalog.cs",VehicleCatalog.Vehicles[],Duplicates torque/mass data alongside CarSpecSO
+CarSpecSO Runtime Loading,Vehicle / Data,WORKING,"Assets/_Project/Scripts/Vehicle/VehicleCatalog.cs; Assets/Resources/CarSpecs/*.asset; Assets/_Project/Scripts/Editor/CarSpecValidator.cs",VehicleCatalog.LoadCarSpec() / CarSpecSO,9 specs use placeholder thermal/brake values tuned from closest class template
+Drivetrain & 6-Speed Physics,Vehicle Physics,WORKING,Assets/_Project/Scripts/Vehicle/CarController.cs,"CarController (gearRatios, finalDriveRatio=3.85, maxBrakeTorque=3800)",Gear ratios hardcoded instead of driven per-car by CarSpecSO
+Ground Clearance & Suspension,Vehicle Physics,WORKING,Assets/_Project/Scripts/Vehicle/CarController.cs,"CarController (antiRollStiffness 6500/5500, downforceFactor=35)",None major; BoxCollider minY=+0.42m
+Thermal & Brake Fade (Stage A),Vehicle Systems,WORKING,Assets/_Project/Scripts/Vehicle/VehicleThermalSystem.cs,VehicleThermalSystem.cs,None major
+Hill-Start & Wheel Chock (Stage A),Vehicle Systems,WORKING,Assets/_Project/Scripts/Vehicle/HillStartAndChockSystem.cs,HillStartAndChockSystem.cs,Chock mesh is procedural placeholder
+Tyre PSI & Snow Chains (Stage A),Vehicle Systems,PARTIAL,Assets/_Project/Scripts/Vehicle/TyreAndSurfaceSystem.cs,TyreAndSurfaceSystem.cs,FixedUpdate grip multiplier conflicts with SurfaceDetector
+Surface Detection,Vehicle Systems,PARTIAL,Assets/_Project/Scripts/Vehicle/SurfaceDetector.cs,SurfaceDetector.cs,Calls SetSurfaceGripMultiplier() in FixedUpdate competing with TyreAndSurfaceSystem
+Fuel & Water Wading,Vehicle Systems,WORKING,"Assets/_Project/Scripts/Vehicle/FuelSystem.cs; Assets/_Project/Scripts/Vehicle/WaterWadingHandler.cs",FuelSystem / WaterWadingHandler,Placeholder audio clips
+Bilingual Localization (EN/HI),Core / UI,WORKING,Assets/_Project/Scripts/Core/LocalizationManager.cs,PlayerPrefs HillDrive_Language,None major
+UttarakhandRoute (7.4 km Main Map),World / Maps,WORKING,Assets/_Project/Scenes/UttarakhandRoute.unity,RoadData (7404m spline; 57 bays),Active legacy AI traffic degrades route playability
+HaldwaniNainital & HillDrive Maps,World / Maps,PARTIAL,"Assets/_Project/Scenes/HaldwaniNainital.unity; Assets/_Project/Scenes/HillDrive.unity",Scene HUD & spawner,Still use older HUD layout (H-BRAKE / steering left)
+Legacy Single-Lane Traffic,AI Traffic,BROKEN,"Assets/_Project/Scripts/Gameplay/Traffic/SingleLaneTrafficManager.cs; SingleLaneTrafficCar.cs",SingleLaneTrafficManager (maxActiveVehicles=8),Update() transform teleportation; world SphereCast fails on hairpins; 5.5s deadlock
+New Kinematic Traffic (R1-R2),AI Traffic,PARTIAL,"Assets/_Project/Scripts/Gameplay/Traffic/RoadData.cs; KinematicTrafficAgent.cs",RoadData (57 bays 91.7-165.7m spacing),R1+R2 verified (0.000m dev); R3-R5 (detect/yield/reverse/EncounterDirector) NOT IMPLEMENTED
+Roadside Livestock,Environment / AI,WORKING,Assets/_Project/Scripts/Environment/RoadsideLivestock.cs,"RoadsideLivestock (approach=22m, horn=45m, wait=3.2s)",Procedural limb animation placeholder
+Driving HUD (Uttarakhand),UI / HUD,WORKING,Assets/_Project/Scripts/UI/DriveHudController.cs,DriveHudController.cs,Zero-GC cached readouts
+Touch Steering & Input,Input,WORKING,"Assets/_Project/Scripts/Input/CarInputProvider.cs; TouchSteeringWheel.cs","TouchSteeringWheel (maxWheelAngle=220, responseExponent=1.55)",None major
+Camera System (Chase/Hood/FPV),Camera,WORKING,"Assets/_Project/Scripts/Camera/CameraManager.cs; ChaseCameraController.cs; FixedAnchorCameraRig.cs","FixedAnchorCameraRig (FOV 65-78, smooth 35/24)",Cinemachine package installed but unused
+Audio Effects & Ambience,Audio,PLACEHOLDER,"Assets/_Project/Scripts/Vehicle/CarEffectsController.cs; Assets/_Project/Audio/*.wav",CarEffectsController (pitch 0.72-2.05),All 15 .wav clips are placeholders
+Quality Presets & Mobile Perf,Performance,PARTIAL,"Assets/_Project/Scripts/Environment/QualityPresetController.cs; AndroidMobileOptimizer.cs",QualityPresetController (30/60 FPS presets),Reads HillDrive_MobileQualityPreset instead of MainMenu HillDrive_QualityPreset
+Android IL2CPP ARM64 Build,Build,WORKING,ProjectSettings/ProjectSettings.asset,MinSDK 26 / ARM64 / Linear,APK ~278 MB due to 343 MB uncompressed meshes (creta_hp.fbx 86.5 MB)

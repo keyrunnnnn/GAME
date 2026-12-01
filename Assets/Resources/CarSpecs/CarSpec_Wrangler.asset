@@ -1,0 +1,138 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b90ac2e053912ac4d87689baebef5c7d, type: 3}
+  m_Name: CarSpec_Wrangler
+  m_EditorClassIdentifier: Assembly-CSharp::HillDrive.Vehicle.CarSpecSO
+  carId: WranglerCar
+  displayName: Jeep Wrangler Rubicon
+  tagline: "2650 Nm \u2022 Extreme Rock & Mud Crawler"
+  resourcePrefabPath: Vehicles/WranglerCar
+  massKg: 1820
+  centerOfMassOffset: {x: 0, y: -0.46, z: 0.08}
+  defaultDriveType: 1
+  supports4WD: 1
+  maxMotorTorque: 2650
+  maxSpeedKmh: 116
+  maxReverseSpeedKmh: 28
+  suspensionSpring: 38000
+  suspensionDamper: 5200
+  suspensionDistance: 0.24
+  antiRollStiffnessFront: 6500
+  antiRollStiffnessRear: 5500
+  lowSpeedMaxSteerAngle: 28
+  highSpeedMaxSteerAngle: 9.5
+  gearRatios:
+  - 4.15
+  - 2.75
+  - 1.85
+  - 1.35
+  - 1
+  - 0.78
+  reverseGearRatio: 3.4
+  finalDriveRatio: 3.85
+  transferCaseLowRatio: 2.65
+  lowRangeMaxSpeedKmh: 38
+  idleRpm: 900
+  maxRpm: 6200
+  upshiftRpm: 5100
+  downshiftRpm: 2150
+  torqueCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 850
+      value: 0.45
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1600
+      value: 0.82
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 2600
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 3800
+      value: 0.96
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 5000
+      value: 0.75
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 6200
+      value: 0.4
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  maxBrakeTorque: 4000
+  handbrakeTorque: 4600
+  brakeHeatRate: 29
+  brakeAirCoolingRate: 0.44
+  brakeAmbientCoolingRate: 0.08
+  brakeWarmThresholdC: 230
+  brakeOverheatThresholdC: 480
+  brakeFadeMinMultiplier: 0.4
+  engineHeatRate: 3.3
+  engineCoolantCoolingRate: 1.8
+  engineAirCoolingRate: 0.06
+  engineNormalTempC: 90
+  engineWarningTempC: 115
+  engineOverheatTempC: 125
+  engineShutdownTempC: 135
+  hillStartHoldDuration: 1.5
+  hillStartMinSlope: 5
+  defaultTyrePressureFrontPsi: 32
+  defaultTyrePressureRearPsi: 32
+  minTyrePressurePsi: 15
+  maxTyrePressurePsi: 40
+  supportsChains: 1
+  fuelTankCapacityLiters: 68
+  fullTankDurationSeconds: 1600
+  driverEyeOffset: {x: -0.36, y: 0.7, z: -0.05}
+  cockpitFov: 65
+  engineIdleClip: {fileID: 0}
+  engineLowClip: {fileID: 0}
+  engineHighClip: {fileID: 0}
+  brakeSquealClip: {fileID: 0}
+  hornClip: {fileID: 0}

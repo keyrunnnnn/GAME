@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1045 &1
+EditorBuildSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Scenes:
+  - enabled: 1
+    path: Assets/_Project/Scenes/MainMenu.unity
+    guid: bc7bbb034a980ba4ea85ab8c788452c6
+  - enabled: 1
+    path: Assets/_Project/Scenes/UttarakhandRoute.unity
+    guid: 033a96c2f8d447c47bcac0dde7b24711
+  - enabled: 1
+    path: Assets/_Project/Scenes/HaldwaniNainital.unity
+    guid: 39e75d1438b3d944ea0015341a2aa9fe
+  - enabled: 1
+    path: Assets/_Project/Scenes/HillDrive.unity
+    guid: 04cb200fb3e6f9049a4dc29300eb1f42
+  - enabled: 1
+    path: Assets/_Project/Scenes/DevprayagRoute.unity
+    guid: 85b0000babf13b547962239363096aa7
+  m_configObjects:
+    com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
