@@ -637,7 +637,10 @@ namespace HillDrive.UI
                 if (summitSummaryText != null)
                 {
                     int fuelPct = fuelSystem != null ? Mathf.RoundToInt(fuelSystem.Fuel01 * 100f) : 100;
-                    summitSummaryText.text = $"CLIMB TIME: {m:00}:{s:00}{tag}\nFUEL REMAINING: {fuelPct}%";
+                    int stars = routeProgress != null ? Mathf.Clamp(routeProgress.LastEarnedStars, 1, 3) : 1;
+                    int falls = routeProgress != null ? routeProgress.RespawnCount : 0;
+                    string starVisual = new string('*', stars) + new string('-', 3 - stars);
+                    summitSummaryText.text = $"STARS: [{starVisual}] ({stars}/3)\nCLIMB TIME: {m:00}:{s:00}{tag}\nFALLS: {falls}  |  FUEL: {fuelPct}%";
                 }
                 summitModalRoot.SetActive(true);
                 Time.timeScale = 0f;

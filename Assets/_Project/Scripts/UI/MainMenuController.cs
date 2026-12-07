@@ -483,11 +483,18 @@ namespace HillDrive.UI
             float bestDev = PlayerPrefs.GetFloat("HillDrive_BestClimbSeconds_DevprayagRoute", 0f);
             float bestBugyal = PlayerPrefs.GetFloat("HillDrive_BestClimbSeconds_JoshimathBugyalRoute", 0f);
 
-            if (uttarakhandBestText != null) uttarakhandBestText.text = FormatBest("BEST", bestUk);
-            if (nainitalBestText != null) nainitalBestText.text = FormatBest("BEST", bestNaini);
-            if (foothillsBestText != null) foothillsBestText.text = FormatBest("BEST", bestHill);
-            if (devprayagBestText != null) devprayagBestText.text = FormatBest("BEST", bestDev);
-            if (bugyalBestText != null) bugyalBestText.text = FormatBest("BEST", bestBugyal);
+            if (uttarakhandBestText != null) uttarakhandBestText.text = FormatBestWithStars("UttarakhandRoute", bestUk);
+            if (nainitalBestText != null) nainitalBestText.text = FormatBestWithStars("HaldwaniNainital", bestNaini);
+            if (foothillsBestText != null) foothillsBestText.text = FormatBestWithStars("HillDrive", bestHill);
+            if (devprayagBestText != null) devprayagBestText.text = FormatBestWithStars("DevprayagRoute", bestDev);
+            if (bugyalBestText != null) bugyalBestText.text = FormatBestWithStars("JoshimathBugyalRoute", bestBugyal);
+        }
+
+        private static string FormatBestWithStars(string sceneName, float secs)
+        {
+            int stars = PlayerPrefs.GetInt($"HillDrive_Stars_{sceneName}", 0);
+            string starStr = stars > 0 ? $"  |  {new string('*', stars)} ({stars}/3)" : "";
+            return FormatBest("BEST", secs) + starStr;
         }
 
         private static string FormatBest(string prefix, float secs)

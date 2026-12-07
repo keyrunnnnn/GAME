@@ -35,7 +35,7 @@ namespace HillDrive.Editor
             }
 
             // 2. Player & Showcase prefabs (budget: <= 38,000 tris per oversized mesh part)
-            string[] playerGuids = AssetDatabase.FindAssets("t:Prefab", new[] { "Assets/Resources/Vehicles", "Assets/Resources/Showcase" });
+            string[] playerGuids = AssetDatabase.FindAssets("t:Prefab", new[] { "Assets/Resources/Vehicles", "Assets/Resources/Prefabs/Showcase" });
             foreach (string g in playerGuids)
             {
                 string path = AssetDatabase.GUIDToAssetPath(g);

@@ -122,7 +122,7 @@ namespace HillDrive.Vehicle
                 WheelCollider wc = wheels[i].collider;
 
                 float wheelRadSec = Mathf.Abs(wc.rpm) * (Mathf.PI * 2f / 60f);
-                float brakeTorqueNm = wc.brakeTorque;
+                float brakeTorqueNm = car.ServiceBrakeTorque;
 
                 // Heat generated from brake friction: Power = Torque * angular velocity
                 // Normalized to realistic thermal rise per physics step

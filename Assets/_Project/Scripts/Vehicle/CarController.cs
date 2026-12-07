@@ -157,6 +157,7 @@ namespace HillDrive.Vehicle
             get => mode4WD == DriveMode4WD.FourWheelDriveLow;
             set => mode4WD = value ? DriveMode4WD.FourWheelDriveLow : DriveMode4WD.FourWheelDriveHigh;
         }
+        public float ServiceBrakeTorque { get; private set; }
         public DriveType CurrentDriveType => driveType;
         public Rigidbody Rb => _rb;
         public WheelAxleConfig FrontLeft => frontLeft;
@@ -602,7 +603,14 @@ namespace HillDrive.Vehicle
                 brakeTorque = _brakeInput * maxBrakeTorque * BrakeFadeMultiplier;
             }
 
-            // Engine braking when off throttle while rolling forward
+            float serviceBrakeTorque = (_isFuelEmpty && _brakeInput > 0.05f)
+                ? (_brakeInput * maxBrakeTorque * BrakeFadeMultiplier)
+                : ((_brakeInput > 0.05f && (!IsReversing ? !(_throttleInput > 0.05f) : forwardSpeedMs > 0.5f || _throttleInput <= 0.05f))
+                    ? (_brakeInput * maxBrakeTorque * BrakeFadeMultiplier)
+                    : 0f);
+            ServiceBrakeTorque = serviceBrakeTorque;
+
+            // Engine braking when off throttle while rolling forward (does NOT heat service brake rotors)
             if (_throttleInput < 0.05f && _brakeInput < 0.05f && forwardSpeedMs > 1.5f)
             {
                 brakeTorque += engineBrakingTorque * (CurrentGearIndex == 0 ? 1.2f : 0.85f);
