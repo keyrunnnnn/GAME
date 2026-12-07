@@ -9,8 +9,8 @@ namespace HillDrive.CameraSystem
     public class FixedAnchorCameraRig : MonoBehaviour, ICarCameraRig
     {
         [SerializeField] private CarController targetCar;
-        [SerializeField] private Vector3 localAnchorOffset = new Vector3(0f, 1.48f, 0.55f);
-        [SerializeField] private Vector3 localEulerOffset = new Vector3(4f, 0f, 0f);
+        [SerializeField] private Vector3 localAnchorOffset = new Vector3(0f, 1.42f, 0.98f);
+        [SerializeField] private Vector3 localEulerOffset = new Vector3(3f, 0f, 0f);
         [SerializeField] private float baseFov = 65f;
         [SerializeField] private float maxFov = 78f;
         [SerializeField] private float maxFovSpeedKmh = 100f;

@@ -210,9 +210,9 @@ namespace HillDrive.InputSystem
                     targetCar.IsReversing = true;
                 }
             }
-            else if (gasButton != null && gasButton.IsPressed)
+            else
             {
-                if (targetCar.IsReversing && targetCar.SpeedKmh < 2.5f)
+                if (targetCar.IsReversing && (targetCar.SpeedKmh < 1.5f || (gasButton != null && gasButton.IsPressed && targetCar.SpeedKmh < 3.5f)))
                 {
                     targetCar.IsReversing = false;
                 }
