@@ -85,6 +85,56 @@ namespace HillDrive.Gameplay.Traffic
         }
     }
 
+    /// <summary>
+    /// Inverted mountain policy: heavy/fast descending vehicles keep right-of-way; climbing vehicle yields.
+    /// </summary>
+    public class UphillYieldsToDownhillPolicy : IYieldDecisionPolicy
+    {
+        public YieldDecision DecideYield(
+            SingleLaneTrafficCar thisCar,
+            GameObject oncomingObstacle,
+            float splineGrade,
+            float distToRearBayThis,
+            float distToRearBayOther)
+        {
+            float signedSlopeInTravelDir = splineGrade * thisCar.TravelDirection;
+            if (signedSlopeInTravelDir > 2.0f) return YieldDecision.ThisVehicleYields;
+            if (signedSlopeInTravelDir < -2.0f) return YieldDecision.OtherVehicleYields;
+            return (distToRearBayThis <= distToRearBayOther)
+                ? YieldDecision.ThisVehicleYields
+                : YieldDecision.OtherVehicleYields;
+        }
+    }
+
+    /// <summary>
+    /// Smaller vehicles (cars/jeeps) yield to heavy trucks/buses; equal class falls back to rear-bay distance.
+    /// </summary>
+    public class SmallerYieldsToLargerPolicy : IYieldDecisionPolicy
+    {
+        public YieldDecision DecideYield(
+            SingleLaneTrafficCar thisCar,
+            GameObject oncomingObstacle,
+            float splineGrade,
+            float distToRearBayThis,
+            float distToRearBayOther)
+        {
+            bool thisHeavy = IsHeavyName(thisCar != null ? thisCar.name : "");
+            bool otherHeavy = IsHeavyName(oncomingObstacle != null ? oncomingObstacle.name : "");
+            if (!thisHeavy && otherHeavy) return YieldDecision.ThisVehicleYields;
+            if (thisHeavy && !otherHeavy) return YieldDecision.OtherVehicleYields;
+            return (distToRearBayThis <= distToRearBayOther)
+                ? YieldDecision.ThisVehicleYields
+                : YieldDecision.OtherVehicleYields;
+        }
+
+        private static bool IsHeavyName(string name)
+        {
+            if (string.IsNullOrEmpty(name)) return false;
+            string n = name.ToLowerInvariant();
+            return n.Contains("truck") || n.Contains("bus") || n.Contains("ashok");
+        }
+    }
+
     public static class YieldPolicyFactory
     {
         public static IYieldDecisionPolicy CreatePolicy(YieldRuleType ruleType)
@@ -94,6 +144,10 @@ namespace HillDrive.Gameplay.Traffic
                 case YieldRuleType.DownhillYieldsToUphill:
                 case YieldRuleType.CloserToBayYields:
                     return new MountainRightOfWayPolicy();
+                case YieldRuleType.UphillYieldsToDownhill:
+                    return new UphillYieldsToDownhillPolicy();
+                case YieldRuleType.SmallerYieldsToLarger:
+                    return new SmallerYieldsToLargerPolicy();
                 case YieldRuleType.AiAlwaysYields:
                 default:
                     return new AiAlwaysYieldsPolicy();

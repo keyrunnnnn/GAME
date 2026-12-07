@@ -42,9 +42,9 @@ namespace HillDrive.Editor
                     if (imp == null) continue;
 
                     bool dirty = false;
-                    if (imp.meshCompression != ModelImporterMeshCompression.High)
+                    if (imp.meshCompression != ModelImporterMeshCompression.Off)
                     {
-                        imp.meshCompression = ModelImporterMeshCompression.High;
+                        imp.meshCompression = ModelImporterMeshCompression.Off;
                         dirty = true;
                     }
                     if (imp.isReadable)
@@ -67,7 +67,7 @@ namespace HillDrive.Editor
             {
                 AssetDatabase.StopAssetEditing();
             }
-            Debug.Log($"[MenuOptimizationUtility] Optimized {changed}/{modelGuids.Length} vehicle models (High MeshCompression, Read/Write OFF).");
+            Debug.Log($"[MenuOptimizationUtility] Optimized {changed}/{modelGuids.Length} vehicle models (MeshCompression Off, Read/Write OFF).");
         }
 
         private static void OptimizeVehicleTextures()

@@ -194,6 +194,8 @@ namespace HillDrive.InputSystem
                 {
                     if (targetCar.IsReversing)
                         rImg.color = new Color(0.95f, 0.22f, 0.15f, 0.95f);
+                    else if (isMovingForwardFast)
+                        rImg.color = new Color(0.50f, 0.30f, 0.15f, 0.40f);
                     else if (wantsReverse)
                         rImg.color = new Color(0.95f, 0.55f, 0.12f, 0.95f);
                     else
@@ -291,13 +293,12 @@ namespace HillDrive.InputSystem
 
                 if (kb.wKey.isPressed || kb.upArrowKey.isPressed) throttle = 1f;
                 if (kb.sKey.isPressed || kb.downArrowKey.isPressed) brake = 1f;
-                if (kb.spaceKey.isPressed) handbrake = true;
+                if (kb.spaceKey.isPressed) brake = 1f;
                 if (kb.rKey.wasPressedThisFrame) resetKey = true;
                 if (kb.cKey.wasPressedThisFrame) camKey = true;
                 if (kb.lKey.wasPressedThisFrame) lightKey = true;
                 if (kb.vKey.wasPressedThisFrame) weatherKey = true;
                 if (kb.hKey.wasPressedThisFrame) hornKey = true;
-                if (kb.digit4Key.wasPressedThisFrame) lowRangeKey = true;
                 return;
             }
 #endif
@@ -308,13 +309,12 @@ namespace HillDrive.InputSystem
             float legacyV = UnityEngine.Input.GetAxisRaw("Vertical");
             if (legacyV > 0.05f) throttle = legacyV;
             else if (legacyV < -0.05f) brake = -legacyV;
-            if (UnityEngine.Input.GetKey(KeyCode.Space)) handbrake = true;
+            if (UnityEngine.Input.GetKey(KeyCode.Space)) brake = 1f;
             if (UnityEngine.Input.GetKeyDown(KeyCode.R)) resetKey = true;
             if (UnityEngine.Input.GetKeyDown(KeyCode.C)) camKey = true;
             if (UnityEngine.Input.GetKeyDown(KeyCode.L)) lightKey = true;
             if (UnityEngine.Input.GetKeyDown(KeyCode.V)) weatherKey = true;
             if (UnityEngine.Input.GetKeyDown(KeyCode.H)) hornKey = true;
-            if (UnityEngine.Input.GetKeyDown(KeyCode.Alpha4)) lowRangeKey = true;
 #endif
         }
 

@@ -227,7 +227,26 @@ namespace HillDrive.Gameplay.Traffic
 
             Vector3 local = roadSpline.transform.InverseTransformPoint(worldPos);
             SplineUtility.GetNearestPoint(roadSpline.Spline, local, out _, out float t);
-            return Mathf.Clamp01(t) * TotalLength;
+            return TToS(t);
+        }
+
+        public float TToS(float t)
+        {
+            if (TotalLength <= 1f) return 0f;
+            t = Mathf.Clamp01(t);
+            if (_sampleT == null || _sampleT.Length < 2)
+                return t * TotalLength;
+
+            int idx = Array.BinarySearch(_sampleT, t);
+            if (idx >= 0) return _sampleS[idx];
+            int next = ~idx;
+            if (next <= 0) return 0f;
+            if (next >= _sampleT.Length) return TotalLength;
+
+            float t0 = _sampleT[next - 1];
+            float t1 = _sampleT[next];
+            float frac = (t1 > t0 + 0.00001f) ? (t - t0) / (t1 - t0) : 0f;
+            return Mathf.Lerp(_sampleS[next - 1], _sampleS[next], frac);
         }
 
         [ContextMenu("Auto-Generate Passing Bays (80-150m)")]

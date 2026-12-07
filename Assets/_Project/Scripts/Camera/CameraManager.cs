@@ -25,10 +25,15 @@ namespace HillDrive.CameraSystem
                 ? modes[activeIndex].displayName
                 : "CHASE";
 
+        private const string CameraPrefKey = "HillDrive_CameraMode";
         private ICarCameraRig _activeRig;
 
         private void Awake()
         {
+            if (modes != null && modes.Length > 0)
+            {
+                activeIndex = Mathf.Clamp(PlayerPrefs.GetInt(CameraPrefKey, activeIndex), 0, modes.Length - 1);
+            }
             ApplyActiveMode();
         }
 
@@ -55,6 +60,7 @@ namespace HillDrive.CameraSystem
         {
             if (modes == null || modes.Length == 0) return;
             activeIndex = (activeIndex + 1) % modes.Length;
+            PlayerPrefs.SetInt(CameraPrefKey, activeIndex);
             ApplyActiveMode();
         }
 
@@ -62,6 +68,7 @@ namespace HillDrive.CameraSystem
         {
             if (modes == null || modes.Length == 0) return;
             activeIndex = Mathf.Clamp(index, 0, modes.Length - 1);
+            PlayerPrefs.SetInt(CameraPrefKey, activeIndex);
             ApplyActiveMode();
         }
 

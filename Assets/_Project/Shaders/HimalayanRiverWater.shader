@@ -3,17 +3,17 @@ Shader "HillDrive/HimalayanRiverWater"
     Properties
     {
         _WaterMap ("River Rapids Texture", 2D) = "white" {}
-        _ShallowColor ("Shallow Glacial Teal", Color) = (0.16, 0.56, 0.58, 0.90)
-        _DeepColor ("Deep River Emerald", Color) = (0.05, 0.24, 0.29, 0.96)
-        _FoamColor ("Whitewater Foam Color", Color) = (0.92, 0.97, 0.99, 1.0)
-        _SkyReflectColor ("Sky Reflection Tint", Color) = (0.58, 0.80, 0.94, 1.0)
-        _FlowSpeed ("Flow Speed (X, Z)", Vector) = (0.05, 0.22, 0, 0)
-        _RippleScale ("Ripple Tiling", Float) = 0.045
-        _RippleStrength ("Ripple Normal Strength", Range(0.05, 1.0)) = 0.35
-        _FoamIntensity ("Foam Streak Intensity", Range(0.0, 1.5)) = 0.55
-        _SpecularPower ("Sun Specular Power", Range(8.0, 256.0)) = 96.0
-        _SpecularIntensity ("Sun Specular Intensity", Range(0.0, 2.0)) = 0.70
-        _FresnelPower ("Fresnel Power", Range(1.0, 8.0)) = 3.0
+        _ShallowColor ("Shallow Glacial Teal", Color) = (0.10, 0.44, 0.46, 0.92)
+        _DeepColor ("Deep River Emerald", Color) = (0.03, 0.16, 0.22, 0.97)
+        _FoamColor ("Whitewater Foam Color", Color) = (0.88, 0.94, 0.97, 1.0)
+        _SkyReflectColor ("Sky Reflection Tint", Color) = (0.52, 0.74, 0.90, 1.0)
+        _FlowSpeed ("Flow Speed (X, Z)", Vector) = (0.04, 0.28, 0, 0)
+        _RippleScale ("Ripple Tiling", Float) = 0.055
+        _RippleStrength ("Ripple Normal Strength", Range(0.05, 1.0)) = 0.48
+        _FoamIntensity ("Foam Streak Intensity", Range(0.0, 1.5)) = 0.62
+        _SpecularPower ("Sun Specular Power", Range(8.0, 256.0)) = 140.0
+        _SpecularIntensity ("Sun Specular Intensity", Range(0.0, 2.0)) = 1.15
+        _FresnelPower ("Fresnel Power", Range(1.0, 8.0)) = 2.6
     }
 
     SubShader
@@ -141,23 +141,24 @@ Shader "HillDrive/HimalayanRiverWater"
                 float3 L = normalize(mainLight.direction);
                 float3 H = normalize(L + V);
 
-                // Blend procedural glacial teal-emerald with rapids texture
-                float depthMix = saturate(n1 * 0.65 + 0.25);
+                // Blend rich glacial emerald-teal with subtle rapids texture (avoid neon cyan washout)
+                float depthMix = saturate(n1 * 0.55 + n2 * 0.25 + 0.12);
                 half3 waterCol = lerp(_DeepColor.rgb, _ShallowColor.rgb, depthMix);
-                waterCol = lerp(waterCol, rapidsTex * mainLight.color, 0.68h);
+                waterCol = lerp(waterCol, rapidsTex * mainLight.color * 0.82h, 0.36h);
 
                 // Fresnel sky reflection
                 float fresnel = pow(1.0 - saturate(dot(N, V)), _FresnelPower);
-                waterCol = lerp(waterCol, _SkyReflectColor.rgb * mainLight.color, fresnel * 0.48);
+                waterCol = lerp(waterCol, _SkyReflectColor.rgb * mainLight.color, fresnel * 0.58);
 
                 // Whitewater foam streaks along flow direction
-                float streak = ValueNoise(float2(wp.x * 2.5, wp.y * 0.55 + t * _FlowSpeed.y * 2.2));
-                float foamMask = smoothstep(0.70, 0.90, streak * 0.7 + wave * 0.5);
-                waterCol = lerp(waterCol, _FoamColor.rgb, foamMask * _FoamIntensity * 0.45);
+                float streak = ValueNoise(float2(wp.x * 2.8, wp.y * 0.45 + t * _FlowSpeed.y * 2.4));
+                float foamMask = smoothstep(0.68, 0.88, streak * 0.65 + wave * 0.55);
+                waterCol = lerp(waterCol, _FoamColor.rgb * mainLight.color, foamMask * _FoamIntensity * 0.50);
 
-                // Sun specular sparkle
-                float spec = pow(saturate(dot(N, H)), _SpecularPower) * _SpecularIntensity;
-                waterCol += mainLight.color * spec;
+                // Crisp sun specular sparkle + broad water sheen
+                float specSharp = pow(saturate(dot(N, H)), _SpecularPower) * _SpecularIntensity;
+                float specBroad = pow(saturate(dot(N, H)), 18.0) * 0.14;
+                waterCol += mainLight.color * (specSharp + specBroad);
 
                 half alpha = lerp(_DeepColor.a, _ShallowColor.a, depthMix);
                 alpha = saturate(alpha + foamMask * 0.15 + fresnel * 0.1);

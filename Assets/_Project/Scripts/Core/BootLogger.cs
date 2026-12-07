@@ -3,14 +3,15 @@ using UnityEngine;
 namespace HillDrive.Core
 {
     /// <summary>
-    /// Disables verbose Unity debug logging in Release builds (Task 0.5).
+    /// Phase 0.5: Disables verbose Unity logging in Release (non-development) builds
+    /// while keeping Editor and Development APK logs active.
     /// </summary>
     public static class BootLogger
     {
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void ConfigureLogging()
         {
-#if !DEVELOPMENT_BUILD && !UNITY_EDITOR
+#if !UNITY_EDITOR && !DEVELOPMENT_BUILD
             Debug.unityLogger.logEnabled = false;
 #endif
         }

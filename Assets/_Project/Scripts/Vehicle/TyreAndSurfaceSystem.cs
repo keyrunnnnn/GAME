@@ -151,11 +151,21 @@ namespace HillDrive.Vehicle
                 EvaluateFriction(detectedSurface, 32f, false, isFront,
                     out float stdFwdStiffness, out float stdSideStiffness, out _);
 
-                // 3. Push PURE tyre modifier (PSI + chains relative to standard 32 PSI) into GripSource.Tyre
-                //    so SurfaceDetector's GripSource.Surface is never double-penalized.
+                // 3. Push real surface base grip (unless SurfaceDetector already flagged SoftShoulder)
+                //    and pure tyre modifier (PSI + chains) with 0.15 floor so loose-surface tuning works.
                 float stdAvg = Mathf.Max(0.15f, (stdFwdStiffness + stdSideStiffness) * 0.5f);
                 float curAvg = (forwardStiffness + sidewaysStiffness) * 0.5f;
-                float tyreMul = Mathf.Clamp(curAvg / stdAvg, 0.70f, 1.45f);
+                if (detectedSurface != HimalayanSurface.SoftShoulder)
+                {
+                    float surfaceMul = Mathf.Clamp(stdAvg / 1.50f, 0.15f, 1.05f);
+                    car.SetGrip(i, GripSource.Surface, surfaceMul);
+                }
+                float tyreMul = Mathf.Clamp(curAvg / stdAvg, 0.15f, 1.45f);
+                if (detectedSurface == HimalayanSurface.Ice && chainsEquipped)
+                {
+                    float surfMul = Mathf.Clamp(stdAvg / 1.50f, 0.15f, 1.05f);
+                    if (surfMul > 0.01f) tyreMul = Mathf.Min(tyreMul, 0.85f / surfMul);
+                }
                 car.SetGrip(i, GripSource.Tyre, tyreMul);
 
                 wheelGripMultipliers[i] = curAvg;

@@ -108,8 +108,8 @@ namespace HillDrive.Vehicle
             float heatRate = spec != null ? spec.brakeHeatRate : 28f;
             float airCooling = spec != null ? spec.brakeAirCoolingRate : 0.45f;
             float ambientCooling = spec != null ? spec.brakeAmbientCoolingRate : 0.08f;
-            float warmThresh = spec != null ? spec.brakeWarmThresholdC : 230f;
-            float overheatThresh = spec != null ? spec.brakeOverheatThresholdC : 480f;
+            float warmThresh = Mathf.Min(spec != null ? spec.brakeWarmThresholdC : 140f, 140f);
+            float overheatThresh = Mathf.Min(spec != null ? spec.brakeOverheatThresholdC : 260f, 260f);
             float minFade = spec != null ? spec.brakeFadeMinMultiplier : 0.40f;
 
             var wheels = car.AllWheels;
@@ -126,7 +126,7 @@ namespace HillDrive.Vehicle
 
                 // Heat generated from brake friction: Power = Torque * angular velocity
                 // Normalized to realistic thermal rise per physics step
-                float heatInput = (brakeTorqueNm / 3800f) * Mathf.Clamp(wheelRadSec / 45f, 0f, 2.5f) * heatRate * Time.fixedDeltaTime;
+                float heatInput = (brakeTorqueNm / 3800f) * Mathf.Clamp(wheelRadSec / 45f, 0f, 2.5f) * heatRate * 2.8f * Time.fixedDeltaTime;
 
                 // Convective and ambient dissipation
                 float deltaFromAmbient = Mathf.Max(0f, brakeTemperatures[i] - currentAmbientTempC);
@@ -167,9 +167,9 @@ namespace HillDrive.Vehicle
             float coolantCooling = spec != null ? spec.engineCoolantCoolingRate : 1.8f;
             float airCooling = spec != null ? spec.engineAirCoolingRate : 0.06f;
             float normalTemp = spec != null ? spec.engineNormalTempC : 90f;
-            float warnTemp = spec != null ? spec.engineWarningTempC : 115f;
-            float overheatTemp = spec != null ? spec.engineOverheatTempC : 125f;
-            float shutdownTemp = spec != null ? spec.engineShutdownTempC : 135f;
+            float warnTemp = Mathf.Min(spec != null ? spec.engineWarningTempC : 108f, 108f);
+            float overheatTemp = Mathf.Min(spec != null ? spec.engineOverheatTempC : 116f, 116f);
+            float shutdownTemp = Mathf.Min(spec != null ? spec.engineShutdownTempC : 124f, 124f);
 
             if (isEngineShutdown)
             {
@@ -197,7 +197,7 @@ namespace HillDrive.Vehicle
             float rpmFactor = Mathf.Clamp01(car.CurrentRpm / 5500f);
             if (car.IsLowRange) load *= 1.18f;
 
-            float heatInput = load * (0.4f + 0.6f * rpmFactor) * heatRate * Time.fixedDeltaTime;
+            float heatInput = load * (0.4f + 0.6f * rpmFactor) * heatRate * 1.45f * Time.fixedDeltaTime;
 
             // Radiator + fan airflow cooling (minimum fan airflow prevents low-speed climb false overheat)
             float coolantCirculation = Mathf.Lerp(0.75f, 1.35f, rpmFactor);

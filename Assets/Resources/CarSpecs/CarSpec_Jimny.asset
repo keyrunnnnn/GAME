@@ -1,4 +1,4 @@
-%YAML 1.1
+﻿%YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
 --- !u!114 &11400000
 MonoBehaviour:
@@ -128,7 +128,7 @@ MonoBehaviour:
   maxTyrePressurePsi: 40
   supportsChains: 1
   fuelTankCapacityLiters: 40
-  fullTankDurationSeconds: 460
+  fullTankDurationSeconds: 1850
   driverEyeOffset: {x: -0.33, y: 0.63, z: -0.05}
   cockpitFov: 65
   engineIdleClip: {fileID: 0}
@@ -136,3 +136,4 @@ MonoBehaviour:
   engineHighClip: {fileID: 0}
   brakeSquealClip: {fileID: 0}
   hornClip: {fileID: 0}
+

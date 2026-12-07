@@ -206,13 +206,11 @@ namespace HillDrive.UI
                 });
             }
 
-            // Phase 5: Hide 2WD/4WD/4H/4L/DiffLock UI (all cars use permanent AWD)
+            // Phase 5: Hide 2WD/4WD/4H/4L/DiffLock/HDC UI (all cars use permanent AWD)
             if (lowRangeButton != null) lowRangeButton.gameObject.SetActive(false);
             if (mode4WdButton != null) mode4WdButton.gameObject.SetActive(false);
             if (diffLockButton != null) diffLockButton.gameObject.SetActive(false);
-
-            if (hdcButton != null)
-                hdcButton.onClick.AddListener(() => { if (car != null) car.ToggleHillDescentAssist(); RefreshModeLabels(); });
+            if (hdcButton != null) hdcButton.gameObject.SetActive(false);
 
             if (sensitivitySlider != null && inputProvider != null)
             {
@@ -447,14 +445,14 @@ namespace HillDrive.UI
                 {
                     if (waterWading.IsEngineFlooded)
                     {
-                        waterWadingText.text = "⚠️ ENGINE FLOODED / STALLED (WATER > 0.60m)";
+                        waterWadingText.text = "! ENGINE FLOODED / STALLED (WATER > 0.60m)";
                         waterWadingText.color = new Color(1f, 0.22f, 0.22f);
                     }
                     else
                     {
                         float depth = waterWading.CurrentMaxWaterDepth;
                         float maxD = waterWading.wadeDepthThreshold;
-                        waterWadingText.text = $"RIVER WADING: {depth:F2}m / {maxD:F2}m  |  USE 4L";
+                        waterWadingText.text = $"RIVER WADING: {depth:F2}m / {maxD:F2}m  |  GO SLOW";
                         waterWadingText.color = depth > (maxD * 0.8f) ? new Color(1f, 0.75f, 0.15f) : new Color(0.35f, 0.85f, 1f);
                     }
                 }
@@ -588,6 +586,8 @@ namespace HillDrive.UI
                 string activeName = SceneManager.GetActiveScene().name;
                 if (activeName == "HillDrive") mapLabel.text = "SWITCH MAP: NAINITAL";
                 else if (activeName == "HaldwaniNainital") mapLabel.text = "SWITCH MAP: UTTARAKHAND";
+                else if (activeName == "UttarakhandRoute") mapLabel.text = "SWITCH MAP: DEVPRAYAG";
+                else if (activeName == "DevprayagRoute") mapLabel.text = "SWITCH MAP: BUGYAL PASS";
                 else mapLabel.text = "SWITCH MAP: FOOTHILLS";
             }
 
@@ -605,14 +605,16 @@ namespace HillDrive.UI
             string next = "HillDrive";
             if (cur == "HillDrive") next = "HaldwaniNainital";
             else if (cur == "HaldwaniNainital") next = "UttarakhandRoute";
-            else if (cur == "UttarakhandRoute") next = "HillDrive";
+            else if (cur == "UttarakhandRoute") next = "DevprayagRoute";
+            else if (cur == "DevprayagRoute") next = "JoshimathBugyalRoute";
+            else if (cur == "JoshimathBugyalRoute") next = "HillDrive";
             SceneManager.LoadScene(next);
         }
 
         private void HandleHazardEntered(RoadHazardType hazard)
         {
             string msg = hazard == RoadHazardType.MudSlide
-                ? "MUD SLIDE ZONE - REDUCED GRIP (TRY 4L)"
+                ? "MUD SLIDE ZONE - REDUCED GRIP"
                 : "WATER STREAM CROSSING - SLIPPERY!";
             ShowBanner(msg, 2.4f);
         }

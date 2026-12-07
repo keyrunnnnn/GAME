@@ -82,7 +82,7 @@ namespace HillDrive.Vehicle
             for (int i = 0; i < allMrs.Length; i++)
             {
                 var mr = allMrs[i];
-                if (mr == null) continue;
+                if (mr == null || !mr.enabled) continue;
                 string n = mr.name.ToLowerInvariant();
                 if (n.Contains("spare") || n.Contains("steering") || n.Contains("volante") || n.Contains("movsteer")) continue;
                 if (n.Contains("wheel") || n.Contains("tyre") || n.Contains("tire") || n.Contains("rim") || n.Contains("roda") || n.Contains("ruot"))
@@ -103,7 +103,7 @@ namespace HillDrive.Vehicle
                 for (int i = 0; i < allMrs.Length; i++)
                 {
                     var mr = allMrs[i];
-                    if (mr == null) continue;
+                    if (mr == null || !mr.enabled) continue;
                     string n = mr.name.ToLowerInvariant();
                     if (n.Contains("door") || n.Contains("mirror") || n.Contains("light") || n.Contains("glass") ||
                         n.Contains("seat") || n.Contains("bumper") || n.Contains("bonnet") || n.Contains("boot") ||

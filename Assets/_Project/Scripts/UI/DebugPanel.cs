@@ -17,6 +17,7 @@ namespace HillDrive.UI
     /// </summary>
     public class DebugPanel : MonoBehaviour
     {
+#if DEVELOPMENT_BUILD || UNITY_EDITOR
         [Header("Target References")]
         [SerializeField] private CarController car;
         [SerializeField] private VehicleThermalSystem thermalSystem;
@@ -287,5 +288,8 @@ namespace HillDrive.UI
             GUILayout.EndScrollView();
             GUI.DragWindow(new Rect(0, 0, 10000, 24));
         }
+#else
+        public void BindCar(CarController newCar) { }
+#endif
     }
 }

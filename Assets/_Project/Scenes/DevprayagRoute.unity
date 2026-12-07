@@ -15,18 +15,18 @@ RenderSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 10
   m_Fog: 1
-  m_FogColor: {r: 0.75, g: 0.82, b: 0.88, a: 1}
+  m_FogColor: {r: 0.7, g: 0.82, b: 0.94, a: 1}
   m_FogMode: 3
-  m_FogDensity: 0.00165
+  m_FogDensity: 0.00055
   m_LinearFogStart: 0
   m_LinearFogEnd: 300
-  m_AmbientSkyColor: {r: 0.58, g: 0.7, b: 0.82, a: 1}
-  m_AmbientEquatorColor: {r: 0.56, g: 0.62, b: 0.68, a: 1}
-  m_AmbientGroundColor: {r: 0.32, g: 0.28, b: 0.24, a: 1}
+  m_AmbientSkyColor: {r: 0.72, g: 0.86, b: 1, a: 1}
+  m_AmbientEquatorColor: {r: 0.84, g: 0.87, b: 0.9, a: 1}
+  m_AmbientGroundColor: {r: 0.46, g: 0.43, b: 0.38, a: 1}
   m_AmbientIntensity: 1
   m_AmbientMode: 1
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
-  m_SkyboxMaterial: {fileID: 10304, guid: 0000000000000000f000000000000000, type: 0}
+  m_SkyboxMaterial: {fileID: 2100000, guid: 364592f1b6ac3eb4099e4b9e4bcbd7b2, type: 2}
   m_HaloStrength: 0.5
   m_FlareStrength: 1
   m_FlareFadeSpeed: 3
@@ -170,6 +170,10 @@ PrefabInstance:
     - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
       propertyPath: m_Name
       value: StoneParapetWall
+      objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1442,6 +1446,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: StoneParapetWall
       objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1503,6 +1511,10 @@ PrefabInstance:
     - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
       propertyPath: m_Name
       value: StoneParapetWall
+      objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1756,6 +1768,39 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 36258200}
   m_Mesh: {fileID: 4300000, guid: 8e32ddce1ea81d54aaca7b91728f22a3, type: 2}
+--- !u!1 &43037732
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 43037733}
+  m_Layer: 0
+  m_Name: FuelPickups
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &43037733
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 43037732}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1856296572}
+  - {fileID: 984042093}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &46893855
 GameObject:
   m_ObjectHideFlags: 0
@@ -5122,6 +5167,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: StoneParapetWall
       objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5405,6 +5454,10 @@ PrefabInstance:
     - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
       propertyPath: m_Name
       value: StoneParapetWall
+      objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -5859,6 +5912,10 @@ PrefabInstance:
     - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
       propertyPath: m_Name
       value: StoneParapetWall
+      objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -6558,8 +6615,8 @@ Light:
   m_Enabled: 1
   serializedVersion: 13
   m_Type: 1
-  m_Color: {r: 1, g: 0.93, b: 0.82, a: 1}
-  m_Intensity: 1.45
+  m_Color: {r: 1, g: 0.97, b: 0.9, a: 1}
+  m_Intensity: 1.85
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -6568,9 +6625,9 @@ Light:
     m_Type: 2
     m_Resolution: -1
     m_CustomResolution: -1
-    m_Strength: 1
-    m_Bias: 0.05
-    m_NormalBias: 0.4
+    m_Strength: 0.56
+    m_Bias: 0.04
+    m_NormalBias: 0.35
     m_NearPlane: 0.2
     m_CullingMatrixOverride:
       e00: 1
@@ -6621,7 +6678,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 182518139}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.12083147, y: 0.8639763, z: -0.24774122, w: 0.4213894}
+  m_LocalRotation: {x: 0.3798468, y: -0.3972992, z: 0.18526368, w: 0.8145841}
   m_LocalPosition: {x: 0, y: 3, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -6679,6 +6736,10 @@ PrefabInstance:
     - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
       propertyPath: m_Name
       value: StoneParapetWall
+      objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -7033,6 +7094,10 @@ PrefabInstance:
     - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
       propertyPath: m_Name
       value: StoneParapetWall
+      objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -7832,6 +7897,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: StoneParapetWall
       objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -8107,6 +8176,10 @@ PrefabInstance:
     - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
       propertyPath: m_Name
       value: StoneParapetWall
+      objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -8955,6 +9028,10 @@ PrefabInstance:
     - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
       propertyPath: m_Name
       value: StoneParapetWall
+      objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -9895,6 +9972,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: StoneParapetWall
       objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -10681,6 +10762,10 @@ PrefabInstance:
     - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
       propertyPath: m_Name
       value: StoneParapetWall
+      objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -11482,7 +11567,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 324226343}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: BRO_Sign_3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -12780,6 +12865,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: StoneParapetWall
       objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -13115,6 +13204,10 @@ PrefabInstance:
     - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
       propertyPath: m_Name
       value: StoneParapetWall
+      objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -13572,6 +13665,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: StoneParapetWall
       objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -13633,6 +13730,10 @@ PrefabInstance:
     - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
       propertyPath: m_Name
       value: StoneParapetWall
+      objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -14305,6 +14406,7 @@ GameObject:
   - component: {fileID: 439872089}
   - component: {fileID: 439872091}
   - component: {fileID: 439872090}
+  - component: {fileID: 439872092}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -14457,6 +14559,50 @@ MonoBehaviour:
   maxFovSpeedKmh: 100
   positionSmooth: 35
   rotationSmooth: 24
+--- !u!114 &439872092
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 439872085}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a79441f348de89743a2939f4d699eac1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalCameraData
+  m_RenderShadows: 1
+  m_RequiresDepthTextureOption: 2
+  m_RequiresOpaqueTextureOption: 2
+  m_CameraType: 0
+  m_Cameras: []
+  m_RendererIndex: -1
+  m_VolumeLayerMask:
+    serializedVersion: 2
+    m_Bits: 1
+  m_VolumeTrigger: {fileID: 0}
+  m_VolumeFrameworkUpdateModeOption: 2
+  m_RenderPostProcessing: 1
+  m_Antialiasing: 1
+  m_AntialiasingQuality: 2
+  m_StopNaN: 0
+  m_Dithering: 0
+  m_ClearDepth: 1
+  m_AllowXRRendering: 1
+  m_AllowHDROutput: 1
+  m_UseScreenCoordOverride: 0
+  m_ScreenSizeOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_ScreenCoordScaleBias: {x: 0, y: 0, z: 0, w: 0}
+  m_RequiresDepthTexture: 0
+  m_RequiresColorTexture: 0
+  m_TaaSettings:
+    m_Quality: 3
+    m_FrameInfluence: 0.1
+    m_JitterScale: 1
+    m_MipBias: 0
+    m_VarianceClampScale: 0.9
+    m_ContrastAdaptiveSharpening: 0
+  m_Version: 2
 --- !u!1 &441096601
 GameObject:
   m_ObjectHideFlags: 0
@@ -14688,6 +14834,10 @@ PrefabInstance:
     - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
       propertyPath: m_Name
       value: StoneParapetWall
+      objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -15130,6 +15280,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: StoneParapetWall
       objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -15481,7 +15635,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 473138399}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: BRO_Sign_9
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -15971,7 +16125,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 508538251}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: BRO_Sign_17
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -16138,6 +16292,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: StoneParapetWall
       objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -16247,6 +16405,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: StoneParapetWall
       objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -16266,7 +16428,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 524797247}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: BRO_Sign_5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -16342,6 +16504,10 @@ PrefabInstance:
     - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
       propertyPath: m_Name
       value: StoneParapetWall
+      objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -16728,6 +16894,10 @@ PrefabInstance:
     - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
       propertyPath: m_Name
       value: StoneParapetWall
+      objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -17405,7 +17575,7 @@ Terrain:
   serializedVersion: 6
   m_TerrainData: {fileID: 15600000, guid: 18d4e0b2aeee439489e3c29821b23946, type: 2}
   m_TreeDistance: 420
-  m_TreeBillboardDistance: 95
+  m_TreeBillboardDistance: 1200
   m_TreeCrossFadeLength: 25
   m_TreeMaximumFullLODCount: 120
   m_DetailObjectDistance: 80
@@ -17414,14 +17584,14 @@ Terrain:
   m_SplatMapDistance: 1000
   m_HeightmapMinimumLODSimplification: 0
   m_HeightmapMaximumLOD: 0
-  m_ShadowCastingMode: 2
+  m_ShadowCastingMode: 1
   m_DrawHeightmap: 1
   m_DrawInstanced: 0
   m_DrawTreesAndFoliage: 1
   m_StaticShadowCaster: 0
   m_IgnoreQualitySettings: 0
   m_ReflectionProbeUsage: 1
-  m_MaterialTemplate: {fileID: 2100000, guid: 594ea882c5a793440b60ff72d896021e, type: 2}
+  m_MaterialTemplate: {fileID: 2100000, guid: 0eb2f4d78df641a40aa9f029064edf7b, type: 2}
   m_BakeLightProbesForTrees: 1
   m_PreserveTreePrototypeLayers: 0
   m_DeringLightProbesForTrees: 1
@@ -17611,6 +17781,10 @@ PrefabInstance:
     - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
       propertyPath: m_Name
       value: StoneParapetWall
+      objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -18550,6 +18724,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: StoneParapetWall
       objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -18674,6 +18852,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: StoneParapetWall
       objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -18797,6 +18979,10 @@ PrefabInstance:
     - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
       propertyPath: m_Name
       value: StoneParapetWall
+      objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -19229,6 +19415,10 @@ PrefabInstance:
     - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
       propertyPath: m_Name
       value: StoneParapetWall
+      objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -19729,6 +19919,10 @@ PrefabInstance:
     - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
       propertyPath: m_Name
       value: StoneParapetWall
+      objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -20378,7 +20572,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 678213012}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: BRO_Sign_8
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -21575,81 +21769,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 707229251}
   m_Mesh: {fileID: -3801202460384071414, guid: 2a351b6abe704224aa742f9e50b824a8, type: 3}
---- !u!1 &709256832
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 709256833}
-  - component: {fileID: 709256835}
-  - component: {fileID: 709256834}
-  m_Layer: 0
-  m_Name: CliffEdgeVignette
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 0
---- !u!224 &709256833
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 709256832}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1840884471}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &709256834
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 709256832}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
-  m_Color: {r: 0.95, g: 0.15, b: 0.15, a: 0}
-  m_RaycastTarget: 0
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 0
-  m_PreserveAspect: 0
-  m_FillCenter: 1
-  m_FillMethod: 4
-  m_FillAmount: 1
-  m_FillClockwise: 1
-  m_FillOrigin: 0
-  m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
---- !u!222 &709256835
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 709256832}
-  m_CullTransparentMesh: 1
 --- !u!1001 &713047141
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -22481,7 +22600,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: GARAGE
+  m_text: MAIN MENU
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -22623,6 +22742,71 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5296316176092893424, guid: d6dd11c5d5fca764892d496d806654dd, type: 3}
   m_PrefabInstance: {fileID: 749480388}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &760402902
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 760402904}
+  - component: {fileID: 760402903}
+  m_Layer: 0
+  m_Name: HimalayanSkyReflectionProbe
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!215 &760402903
+ReflectionProbe:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 760402902}
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Type: 0
+  m_Mode: 1
+  m_RefreshMode: 0
+  m_TimeSlicingMode: 2
+  m_Resolution: 128
+  m_UpdateFrequency: 0
+  m_BoxSize: {x: 20000, y: 5000, z: 20000}
+  m_BoxOffset: {x: 0, y: 0, z: 0}
+  m_NearClip: 0.3
+  m_FarClip: 1000
+  m_ShadowDistance: 100
+  m_ClearFlags: 1
+  m_BackGroundColor: {r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}
+  m_CullingMask:
+    serializedVersion: 2
+    m_Bits: 0
+  m_IntensityMultiplier: 1.05
+  m_BlendDistance: 1
+  m_HDR: 1
+  m_BoxProjection: 0
+  m_RenderDynamicObjects: 0
+  m_UseOcclusionCulling: 1
+  m_Importance: 1
+  m_CustomBakedTexture: {fileID: 0}
+--- !u!4 &760402904
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 760402902}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 200, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &761195070
 GameObject:
   m_ObjectHideFlags: 0
@@ -23156,6 +23340,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: StoneParapetWall
       objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -23535,6 +23723,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: StoneParapetWall
       objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -23718,6 +23910,10 @@ PrefabInstance:
     - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
       propertyPath: m_Name
       value: StoneParapetWall
+      objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -24207,6 +24403,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: StoneParapetWall
       objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -24378,7 +24578,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 812595084}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: BRO_Sign_10
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -24924,6 +25124,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: StoneParapetWall
       objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -25075,6 +25279,10 @@ PrefabInstance:
     - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
       propertyPath: m_Name
       value: StoneParapetWall
+      objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -25469,6 +25677,10 @@ PrefabInstance:
     - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
       propertyPath: m_Name
       value: StoneParapetWall
+      objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -26113,6 +26325,53 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 909651364}
   m_Mesh: {fileID: 4300000, guid: 8e32ddce1ea81d54aaca7b91728f22a3, type: 2}
+--- !u!1 &909704671
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 909704673}
+  - component: {fileID: 909704672}
+  m_Layer: 0
+  m_Name: QualityPresetController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &909704672
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 909704671}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b27dd9d07836d0842a721d8ecbd3c5e4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HillDrive.Environment.QualityPresetController
+  currentPreset: 1
+  sceneTerrain: {fileID: 0}
+  urpAsset: {fileID: 0}
+--- !u!4 &909704673
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 909704671}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &911020074
 GameObject:
   m_ObjectHideFlags: 0
@@ -26613,6 +26872,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: StoneParapetWall
       objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -26674,6 +26937,10 @@ PrefabInstance:
     - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
       propertyPath: m_Name
       value: StoneParapetWall
+      objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -26860,6 +27127,10 @@ PrefabInstance:
     - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
       propertyPath: m_Name
       value: StoneParapetWall
+      objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -27204,6 +27475,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: StoneParapetWall
       objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -27266,6 +27541,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: StoneParapetWall
       objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -27327,6 +27606,10 @@ PrefabInstance:
     - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
       propertyPath: m_Name
       value: StoneParapetWall
+      objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -27902,6 +28185,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: StoneParapetWall
       objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -28374,6 +28661,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: StoneParapetWall
       objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -28383,6 +28674,68 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 7930986602852903417, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
   m_PrefabInstance: {fileID: 981224476}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &984042092
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 43037733}
+    m_Modifications:
+    - target: {fileID: 5267020054444266483, guid: d9cc35631640f1e40859ecb3a836a88a, type: 3}
+      propertyPath: m_Name
+      value: FuelJerrycan_2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7608967598850761619, guid: d9cc35631640f1e40859ecb3a836a88a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 1204.012
+      objectReference: {fileID: 0}
+    - target: {fileID: 7608967598850761619, guid: d9cc35631640f1e40859ecb3a836a88a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 79.590355
+      objectReference: {fileID: 0}
+    - target: {fileID: 7608967598850761619, guid: d9cc35631640f1e40859ecb3a836a88a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 1294.9384
+      objectReference: {fileID: 0}
+    - target: {fileID: 7608967598850761619, guid: d9cc35631640f1e40859ecb3a836a88a, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.9887558
+      objectReference: {fileID: 0}
+    - target: {fileID: 7608967598850761619, guid: d9cc35631640f1e40859ecb3a836a88a, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.05505609
+      objectReference: {fileID: 0}
+    - target: {fileID: 7608967598850761619, guid: d9cc35631640f1e40859ecb3a836a88a, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.13882037
+      objectReference: {fileID: 0}
+    - target: {fileID: 7608967598850761619, guid: d9cc35631640f1e40859ecb3a836a88a, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.0077298214
+      objectReference: {fileID: 0}
+    - target: {fileID: 7608967598850761619, guid: d9cc35631640f1e40859ecb3a836a88a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7608967598850761619, guid: d9cc35631640f1e40859ecb3a836a88a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7608967598850761619, guid: d9cc35631640f1e40859ecb3a836a88a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: d9cc35631640f1e40859ecb3a836a88a, type: 3}
+--- !u!4 &984042093 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7608967598850761619, guid: d9cc35631640f1e40859ecb3a836a88a, type: 3}
+  m_PrefabInstance: {fileID: 984042092}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &985639911
 GameObject:
@@ -28604,7 +28957,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 988459703}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: BRO_Sign_6
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -28908,7 +29261,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 994202776}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: _BRO_SignBoards
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -29590,7 +29943,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1011470823}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: BRO_Sign_7
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -30065,6 +30418,10 @@ PrefabInstance:
     - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
       propertyPath: m_Name
       value: StoneParapetWall
+      objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -30546,6 +30903,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1061572591}
+  - component: {fileID: 1061572592}
   m_Layer: 0
   m_Name: SafeAreaRoot
   m_TagString: Untagged
@@ -30591,6 +30949,18 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1061572592
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1061572590}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af0c237fd55495945ad9d75279054664, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HillDrive.UI.SafeAreaFitter
 --- !u!1001 &1061778172
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -30642,6 +31012,10 @@ PrefabInstance:
     - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
       propertyPath: m_Name
       value: StoneParapetWall
+      objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -30845,7 +31219,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1066101817}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: BRO_Sign_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -31232,6 +31606,10 @@ PrefabInstance:
     - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
       propertyPath: m_Name
       value: StoneParapetWall
+      objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -31749,7 +32127,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1104713324}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: BRO_Sign_16
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -33290,6 +33668,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: StoneParapetWall
       objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -34181,6 +34563,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: StoneParapetWall
       objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -34787,6 +35173,10 @@ PrefabInstance:
     - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
       propertyPath: m_Name
       value: StoneParapetWall
+      objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -35918,6 +36308,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: StoneParapetWall
       objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -35980,6 +36374,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: StoneParapetWall
       objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -36041,6 +36439,10 @@ PrefabInstance:
     - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
       propertyPath: m_Name
       value: StoneParapetWall
+      objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -36526,6 +36928,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: StoneParapetWall
       objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -36593,7 +36999,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u26A0\uFE0F CAUTION: CLIFF EDGE!"
+  m_text: '! CAUTION: CLIFF EDGE!'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -36868,7 +37274,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Core.Runtime::UnityEngine.Rendering.Volume
   m_IsGlobal: 1
-  priority: 0
+  priority: 10
   blendDistance: 0
   weight: 1
   sharedProfile: {fileID: 11400000, guid: 3cea7b291a035244198d1317f43708be, type: 2}
@@ -37961,6 +38367,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: StoneParapetWall
       objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -38292,6 +38702,10 @@ PrefabInstance:
     - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
       propertyPath: m_Name
       value: StoneParapetWall
+      objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -38658,6 +39072,10 @@ PrefabInstance:
     - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
       propertyPath: m_Name
       value: StoneParapetWall
+      objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -39222,6 +39640,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: StoneParapetWall
       objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -39737,6 +40159,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: StoneParapetWall
       objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -39888,6 +40314,10 @@ PrefabInstance:
     - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
       propertyPath: m_Name
       value: StoneParapetWall
+      objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -40849,6 +41279,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: StoneParapetWall
       objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -41229,6 +41663,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: StoneParapetWall
       objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -41429,7 +41867,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1429950012}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: BRO_Sign_0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -41505,6 +41943,10 @@ PrefabInstance:
     - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
       propertyPath: m_Name
       value: StoneParapetWall
+      objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -41769,6 +42211,10 @@ PrefabInstance:
     - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
       propertyPath: m_Name
       value: StoneParapetWall
+      objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -42401,6 +42847,10 @@ PrefabInstance:
     - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
       propertyPath: m_Name
       value: StoneParapetWall
+      objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -43320,6 +43770,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: StoneParapetWall
       objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -43690,6 +44144,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: StoneParapetWall
       objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -43903,6 +44361,10 @@ PrefabInstance:
     - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
       propertyPath: m_Name
       value: StoneParapetWall
+      objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -44404,6 +44866,10 @@ PrefabInstance:
     - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
       propertyPath: m_Name
       value: StoneParapetWall
+      objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -44948,6 +45414,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: StoneParapetWall
       objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -45292,7 +45762,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1571032969}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: BRO_Sign_15
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -45368,6 +45838,10 @@ PrefabInstance:
     - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
       propertyPath: m_Name
       value: StoneParapetWall
+      objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -45520,6 +45994,10 @@ PrefabInstance:
     - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
       propertyPath: m_Name
       value: StoneParapetWall
+      objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -46374,7 +46852,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1595724030}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: BRO_Sign_13
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -46901,6 +47379,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: StoneParapetWall
       objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -47052,6 +47534,10 @@ PrefabInstance:
     - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
       propertyPath: m_Name
       value: StoneParapetWall
+      objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -47294,6 +47780,10 @@ PrefabInstance:
     - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
       propertyPath: m_Name
       value: StoneParapetWall
+      objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -48577,6 +49067,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: StoneParapetWall
       objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -48995,6 +49489,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: StoneParapetWall
       objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -49056,6 +49554,10 @@ PrefabInstance:
     - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
       propertyPath: m_Name
       value: StoneParapetWall
+      objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -49330,6 +49832,10 @@ PrefabInstance:
     - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
       propertyPath: m_Name
       value: StoneParapetWall
+      objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -49635,6 +50141,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: StoneParapetWall
       objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -49786,6 +50296,10 @@ PrefabInstance:
     - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
       propertyPath: m_Name
       value: StoneParapetWall
+      objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -50670,6 +51184,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: StoneParapetWall
       objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -50731,6 +51249,10 @@ PrefabInstance:
     - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
       propertyPath: m_Name
       value: StoneParapetWall
+      objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -51190,7 +51712,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: R
+  m_text: REV
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -51369,7 +51891,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1807358138}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: BRO_Sign_12
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -52114,6 +52636,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: StoneParapetWall
       objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -52175,6 +52701,10 @@ PrefabInstance:
     - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
       propertyPath: m_Name
       value: StoneParapetWall
+      objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -52411,6 +52941,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: StoneParapetWall
       objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -52545,7 +53079,6 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1061572591}
-  - {fileID: 709256833}
   - {fileID: 1486420935}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -52625,7 +53158,7 @@ MonoBehaviour:
   audioLabel: {fileID: 769247896}
   qualityButton: {fileID: 0}
   qualityLabel: {fileID: 0}
-  qualityController: {fileID: 0}
+  qualityController: {fileID: 909704672}
   mainMenuButton: {fileID: 985639913}
   steeringWheelGraphicRoot: {fileID: 1747052176}
   summitModalRoot: {fileID: 350497862}
@@ -52649,7 +53182,7 @@ MonoBehaviour:
   screenFadeCanvasGroup: {fileID: 1486420936}
   warningPanelRoot: {fileID: 2136837921}
   warningText: {fileID: 1297006387}
-  warningBorderVignette: {fileID: 709256834}
+  warningBorderVignette: {fileID: 0}
   cautionColor: {r: 1, g: 0.72, b: 0.12, a: 0.95}
   dangerColor: {r: 0.95, g: 0.18, b: 0.18, a: 0.98}
 --- !u!114 &1840884474
@@ -53262,6 +53795,68 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1855138709}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1001 &1856296571
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 43037733}
+    m_Modifications:
+    - target: {fileID: 5267020054444266483, guid: d9cc35631640f1e40859ecb3a836a88a, type: 3}
+      propertyPath: m_Name
+      value: FuelJerrycan_1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7608967598850761619, guid: d9cc35631640f1e40859ecb3a836a88a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 817.00146
+      objectReference: {fileID: 0}
+    - target: {fileID: 7608967598850761619, guid: d9cc35631640f1e40859ecb3a836a88a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 88.86087
+      objectReference: {fileID: 0}
+    - target: {fileID: 7608967598850761619, guid: d9cc35631640f1e40859ecb3a836a88a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 865.00867
+      objectReference: {fileID: 0}
+    - target: {fileID: 7608967598850761619, guid: d9cc35631640f1e40859ecb3a836a88a, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.8211059
+      objectReference: {fileID: 0}
+    - target: {fileID: 7608967598850761619, guid: d9cc35631640f1e40859ecb3a836a88a, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.035547
+      objectReference: {fileID: 0}
+    - target: {fileID: 7608967598850761619, guid: d9cc35631640f1e40859ecb3a836a88a, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.5691349
+      objectReference: {fileID: 0}
+    - target: {fileID: 7608967598850761619, guid: d9cc35631640f1e40859ecb3a836a88a, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.024638766
+      objectReference: {fileID: 0}
+    - target: {fileID: 7608967598850761619, guid: d9cc35631640f1e40859ecb3a836a88a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7608967598850761619, guid: d9cc35631640f1e40859ecb3a836a88a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7608967598850761619, guid: d9cc35631640f1e40859ecb3a836a88a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: d9cc35631640f1e40859ecb3a836a88a, type: 3}
+--- !u!4 &1856296572 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7608967598850761619, guid: d9cc35631640f1e40859ecb3a836a88a, type: 3}
+  m_PrefabInstance: {fileID: 1856296571}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1859292140
 GameObject:
   m_ObjectHideFlags: 0
@@ -53541,7 +54136,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1863849462}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: BRO_Sign_4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -54891,6 +55486,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: StoneParapetWall
       objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -55222,6 +55821,10 @@ PrefabInstance:
     - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
       propertyPath: m_Name
       value: StoneParapetWall
+      objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -55725,6 +56328,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: StoneParapetWall
       objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -55876,6 +56483,10 @@ PrefabInstance:
     - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
       propertyPath: m_Name
       value: StoneParapetWall
+      objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -56077,7 +56688,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1935466293}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: BRO_Sign_11
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -56616,6 +57227,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: StoneParapetWall
       objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -56768,6 +57383,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: StoneParapetWall
       objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -56829,6 +57448,10 @@ PrefabInstance:
     - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
       propertyPath: m_Name
       value: StoneParapetWall
+      objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -57133,6 +57756,10 @@ PrefabInstance:
     - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
       propertyPath: m_Name
       value: StoneParapetWall
+      objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -57838,6 +58465,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: StoneParapetWall
       objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -58182,6 +58813,10 @@ PrefabInstance:
     - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
       propertyPath: m_Name
       value: StoneParapetWall
+      objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -58570,6 +59205,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: StoneParapetWall
       objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -58631,6 +59270,10 @@ PrefabInstance:
     - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
       propertyPath: m_Name
       value: StoneParapetWall
+      objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -58845,6 +59488,10 @@ PrefabInstance:
     - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
       propertyPath: m_Name
       value: StoneParapetWall
+      objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -59860,6 +60507,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: StoneParapetWall
       objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -60039,7 +60690,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2104649759}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: BRO_Sign_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -60737,6 +61388,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: StoneParapetWall
       objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -60798,6 +61453,10 @@ PrefabInstance:
     - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
       propertyPath: m_Name
       value: StoneParapetWall
+      objectReference: {fileID: 0}
+    - target: {fileID: 8567229174249137762, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
+      propertyPath: m_Layer
+      value: 12
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -60894,7 +61553,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2139932187}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: BRO_Sign_14
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -61102,3 +61761,6 @@ SceneRoots:
   - {fileID: 173848234}
   - {fileID: 1306456613}
   - {fileID: 994202776}
+  - {fileID: 43037733}
+  - {fileID: 909704673}
+  - {fileID: 760402904}

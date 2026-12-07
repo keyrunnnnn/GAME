@@ -276,6 +276,10 @@ namespace HillDrive.Vehicle
             antiRollStiffnessRear = carSpec.antiRollStiffnessRear;
             if (carSpec.gearRatios != null && carSpec.gearRatios.Length > 0)
                 gearRatios = carSpec.gearRatios;
+            if (carSpec.reverseGearRatio > 0.1f)
+                reverseGearRatio = carSpec.reverseGearRatio;
+            if (carSpec.finalDriveRatio > 0.1f)
+                finalDriveRatio = carSpec.finalDriveRatio;
             idleRpm = carSpec.idleRpm;
             maxRpm = carSpec.maxRpm;
             upshiftRpm = carSpec.upshiftRpm;

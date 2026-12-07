@@ -67,14 +67,15 @@ namespace HillDrive.Environment
                     QualitySettings.vSyncCount = 0;
                     if (urpAsset != null)
                     {
-                        urpAsset.shadowDistance = 35f;
-                        urpAsset.renderScale = 0.80f;
+                        urpAsset.shadowDistance = 45f;
+                        urpAsset.renderScale = 0.85f;
+                        urpAsset.msaaSampleCount = 1;
                     }
                     if (sceneTerrain != null)
                     {
                         sceneTerrain.heightmapPixelError = 9f;
-                        sceneTerrain.treeDistance = 220f;
-                        sceneTerrain.treeBillboardDistance = 100f;
+                        sceneTerrain.treeDistance = 240f;
+                        sceneTerrain.treeBillboardDistance = 1000f;
                         sceneTerrain.detailObjectDistance = 50f;
                         sceneTerrain.basemapDistance = 380f;
                     }
@@ -85,14 +86,15 @@ namespace HillDrive.Environment
                     QualitySettings.vSyncCount = 0;
                     if (urpAsset != null)
                     {
-                        urpAsset.shadowDistance = 55f;
-                        urpAsset.renderScale = 0.90f;
+                        urpAsset.shadowDistance = 75f;
+                        urpAsset.renderScale = 0.95f;
+                        urpAsset.msaaSampleCount = 2;
                     }
                     if (sceneTerrain != null)
                     {
                         sceneTerrain.heightmapPixelError = 6f;
-                        sceneTerrain.treeDistance = 320f;
-                        sceneTerrain.treeBillboardDistance = 130f;
+                        sceneTerrain.treeDistance = 360f;
+                        sceneTerrain.treeBillboardDistance = 1000f;
                         sceneTerrain.detailObjectDistance = 75f;
                         sceneTerrain.basemapDistance = 480f;
                     }
@@ -103,14 +105,15 @@ namespace HillDrive.Environment
                     QualitySettings.vSyncCount = 0;
                     if (urpAsset != null)
                     {
-                        urpAsset.shadowDistance = 80f;
+                        urpAsset.shadowDistance = 110f;
                         urpAsset.renderScale = 1.0f;
+                        urpAsset.msaaSampleCount = 4;
                     }
                     if (sceneTerrain != null)
                     {
                         sceneTerrain.heightmapPixelError = 4.5f;
-                        sceneTerrain.treeDistance = 450f;
-                        sceneTerrain.treeBillboardDistance = 160f;
+                        sceneTerrain.treeDistance = 480f;
+                        sceneTerrain.treeBillboardDistance = 1000f;
                         sceneTerrain.detailObjectDistance = 110f;
                         sceneTerrain.basemapDistance = 600f;
                     }

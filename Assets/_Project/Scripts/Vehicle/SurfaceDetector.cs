@@ -172,7 +172,8 @@ namespace HillDrive.Vehicle
 
             // 1. Calculate Nearest Spline Reference and Road Geometry
             SampleRoadGeometry(out Vector3 splinePos, out Vector3 flatFwd, out Vector3 flatRight, out Vector3 khaiDir, out float safeHalfWidth, out float normalizedT);
-            bool inSheerCut = UttarakhandRouteConfig.IsSheerCutNormalized(normalizedT);
+            bool allowSheerCut = routeConfig != null || UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "UttarakhandRoute";
+            bool inSheerCut = allowSheerCut && UttarakhandRouteConfig.IsSheerCutNormalized(normalizedT);
             _lastKhaiDirection = khaiDir;
             _lastRoadY = splinePos.y;
 
@@ -370,7 +371,8 @@ namespace HillDrive.Vehicle
             // Calculate dynamic safe road half width (no soft shoulder on sheer-cut cliff sections!)
             float baseW = routeConfig != null ? routeConfig.singleLaneBaseWidth : 3.5f;
             float shoulderW = (routeConfig != null ? routeConfig.softShoulderWidthMeters : 0.85f);
-            if (UttarakhandRouteConfig.IsSheerCutNormalized(normalizedT)) shoulderW = 0.0f;
+            bool allowSheerCut = routeConfig != null || UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "UttarakhandRoute";
+            if (allowSheerCut && UttarakhandRouteConfig.IsSheerCutNormalized(normalizedT)) shoulderW = 0.0f;
             safeHalfWidth = (baseW * 0.5f) + shoulderW;
         }
 

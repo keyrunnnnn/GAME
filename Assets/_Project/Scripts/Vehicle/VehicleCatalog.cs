@@ -247,6 +247,14 @@ namespace HillDrive.Vehicle
 
         private static readonly Dictionary<string, CarSpecSO> _specCache = new Dictionary<string, CarSpecSO>(16);
         private static bool _indexMigrated;
+        private const string VehicleIdPrefKey = "HillDrive_SelectedCarId";
+
+        public static void SaveSelectedIndex(int idx)
+        {
+            idx = Mathf.Clamp(idx, 0, Vehicles.Length - 1);
+            PlayerPrefs.SetInt(VehiclePrefKey, idx);
+            PlayerPrefs.SetString(VehicleIdPrefKey, Vehicles[idx].Id);
+        }
 
         public static int GetSavedIndex()
         {
@@ -260,6 +268,16 @@ namespace HillDrive.Vehicle
                     int mapped = (oldIdx >= 0 && oldIdx < LegacyV1ToV2Index.Length) ? LegacyV1ToV2Index[oldIdx] : 0;
                     PlayerPrefs.SetInt(VehiclePrefKey, mapped);
                     PlayerPrefs.SetInt(CatalogVersionPrefKey, CurrentCatalogVersion);
+                }
+            }
+
+            string savedId = PlayerPrefs.GetString(VehicleIdPrefKey, "");
+            if (!string.IsNullOrEmpty(savedId))
+            {
+                for (int i = 0; i < Vehicles.Length; i++)
+                {
+                    if (Vehicles[i].Id == savedId && Vehicles[i].IsAvailable)
+                        return i;
                 }
             }
 

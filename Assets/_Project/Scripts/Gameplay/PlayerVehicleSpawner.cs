@@ -45,17 +45,19 @@ namespace HillDrive.Gameplay
             InitialSpawnRotation = spawnRot;
             HasInitialSpawn = true;
 
-            if (idx == 0 && existingCar != null)
-            {
-                existingCar.tag = "Player";
-                BindAllSystems(existingCar);
-                ConfigureCarComponents(existingCar, "TharCar");
-                return;
-            }
-
+            if (idx < 0 || idx >= VehicleCatalog.Vehicles.Length) idx = 0;
             var spec = VehicleCatalog.Vehicles[idx];
             GameObject prefab = Resources.Load<GameObject>(spec.ResourcePath);
-            if (prefab == null) return;
+            if (prefab == null)
+            {
+                if (existingCar != null)
+                {
+                    existingCar.tag = "Player";
+                    BindAllSystems(existingCar);
+                    ConfigureCarComponents(existingCar, spec.Id);
+                }
+                return;
+            }
 
             if (existingCar != null)
             {
@@ -70,7 +72,22 @@ namespace HillDrive.Gameplay
 
             BindAllSystems(newCar);
             ConfigureCarComponents(newCar, spec.Id);
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            _spawnedLabel = $"Spawned: {spec.Id}";
+            Debug.Log($"[HD/Spawner] {_spawnedLabel}");
+#endif
         }
+
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        private string _spawnedLabel;
+        private void OnGUI()
+        {
+            if (string.IsNullOrEmpty(_spawnedLabel)) return;
+            GUI.color = new Color(1f, 1f, 1f, 0.7f);
+            GUI.Label(new Rect(10, Screen.height - 26, 260, 22), _spawnedLabel);
+            GUI.color = Color.white;
+        }
+#endif
 
         private void BindAllSystems(CarController car)
         {
@@ -113,6 +130,9 @@ namespace HillDrive.Gameplay
 
             var tyres = targetCar.GetComponent<TyreAndSurfaceSystem>();
             if (tyres == null) tyres = targetCar.gameObject.AddComponent<TyreAndSurfaceSystem>();
+
+            if (targetCar.GetComponent<CarContactShadow>() == null)
+                targetCar.gameObject.AddComponent<CarContactShadow>();
 
             var carSpec = VehicleCatalog.LoadCarSpec(specId);
             if (carSpec != null)

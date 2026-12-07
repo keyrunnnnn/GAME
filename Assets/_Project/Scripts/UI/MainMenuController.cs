@@ -32,7 +32,10 @@ namespace HillDrive.UI
         [SerializeField] private Button startExpeditionButton;
         [SerializeField] private Button selectRouteButton;
         [SerializeField] private Button settingsButton;
+        [SerializeField] private Button customizeButton;
         [SerializeField] private Button quitButton;
+        [SerializeField] private GameObject rightMenuPanel;
+        [SerializeField] private VehicleCustomizeUI customizePanel;
 
         [Header("Route Selection Drawer / Cards")]
         [SerializeField] private GameObject routeSelectionDrawer;
@@ -40,17 +43,19 @@ namespace HillDrive.UI
         [SerializeField] private Button playUttarakhandButton;
         [SerializeField] private Button playNainitalButton;
         [SerializeField] private Button playFoothillsButton;
+        [SerializeField] private Button playDevprayagButton;
+        [SerializeField] private Button playBugyalButton;
         [SerializeField] private TextMeshProUGUI uttarakhandBestText;
         [SerializeField] private TextMeshProUGUI nainitalBestText;
         [SerializeField] private TextMeshProUGUI foothillsBestText;
+        [SerializeField] private TextMeshProUGUI devprayagBestText;
+        [SerializeField] private TextMeshProUGUI bugyalBestText;
 
         [Header("Settings Drawer")]
         [SerializeField] private GameObject settingsDrawer;
         [SerializeField] private Button closeSettingsDrawerButton;
         [SerializeField] private Button toggleSteeringSideButton;
         [SerializeField] private TextMeshProUGUI steeringSideLabel;
-        [SerializeField] private Button toggleQualityButton;
-        [SerializeField] private TextMeshProUGUI qualityLabel;
 
         [Header("Performance & Caching")]
         [SerializeField] private int maxPooledPreviews = 4;
@@ -73,7 +78,6 @@ namespace HillDrive.UI
         private string _baseTagline = "";
 
         private const string SteerSidePrefKey = "HillDrive_SteeringSide"; // 0 = Right (default), 1 = Left
-        private const string QualityPrefKey = "HillDrive_QualityPreset";
 
 #if DEVELOPMENT_BUILD || UNITY_EDITOR
         private bool _showDevPerf;
@@ -111,6 +115,9 @@ namespace HillDrive.UI
             if (settingsButton != null)
                 settingsButton.onClick.AddListener(ToggleSettingsDrawer);
 
+            if (customizeButton != null)
+                customizeButton.onClick.AddListener(OpenCustomizePanel);
+
             if (closeSettingsDrawerButton != null)
                 closeSettingsDrawerButton.onClick.AddListener(() => settingsDrawer?.SetActive(false));
 
@@ -123,6 +130,10 @@ namespace HillDrive.UI
                 playNainitalButton.onClick.AddListener(() => LoadMapScene("HaldwaniNainital"));
             if (playFoothillsButton != null)
                 playFoothillsButton.onClick.AddListener(() => LoadMapScene("HillDrive"));
+            if (playDevprayagButton != null)
+                playDevprayagButton.onClick.AddListener(() => LoadMapScene("DevprayagRoute"));
+            if (playBugyalButton != null)
+                playBugyalButton.onClick.AddListener(() => LoadMapScene("JoshimathBugyalRoute"));
 
             if (prevVehicleButton != null)
                 prevVehicleButton.onClick.AddListener(() => StepVehicle(-1));
@@ -131,8 +142,9 @@ namespace HillDrive.UI
 
             if (toggleSteeringSideButton != null)
                 toggleSteeringSideButton.onClick.AddListener(CycleSteeringSide);
-            if (toggleQualityButton != null)
-                toggleQualityButton.onClick.AddListener(CycleQualityPreset);
+
+            if (previewTurntable != null && previewTurntable.GetComponent<InteractiveTurntable>() == null)
+                previewTurntable.gameObject.AddComponent<InteractiveTurntable>();
 
             ClearTurntableChildren();
             RefreshShowcaseDisplay();
@@ -151,11 +163,6 @@ namespace HillDrive.UI
 
         private void Update()
         {
-            if (previewTurntable != null)
-            {
-                previewTurntable.Rotate(Vector3.up, 16f * Time.deltaTime, Space.World);
-            }
-
 #if DEVELOPMENT_BUILD || UNITY_EDITOR
             _fpsFrames++;
             _fpsTimer += Time.unscaledDeltaTime;
@@ -347,26 +354,39 @@ namespace HillDrive.UI
             }
         }
 
+        private AsyncOperation _sceneLoadOp;
+        private string _loadingSceneName;
+
         private void RefreshShowcaseDisplay()
         {
             if (_vehicleIdx < 0 || _vehicleIdx >= VehicleCatalog.Vehicles.Length) return;
             var spec = VehicleCatalog.Vehicles[_vehicleIdx];
             _baseTagline = spec.Tagline;
-            if (vehicleNameLabel != null) vehicleNameLabel.text = spec.DisplayName;
+            int availPos = 0, availTotal = 0;
+            for (int i = 0; i < VehicleCatalog.Vehicles.Length; i++)
+            {
+                if (!VehicleCatalog.Vehicles[i].IsAvailable) continue;
+                availTotal++;
+                if (i == _vehicleIdx) availPos = availTotal;
+            }
+            if (vehicleNameLabel != null) vehicleNameLabel.text = $"{spec.DisplayName}  ({availPos}/{availTotal})";
             if (vehicleTaglineLabel != null) vehicleTaglineLabel.text = _baseTagline;
         }
 
         private void LoadMapScene(string sceneName)
         {
+            if (_sceneLoadOp != null) return;
             FlushPrefsIfDirty();
             RestoreRenderScale();
-            SceneManager.LoadScene(sceneName);
+            _loadingSceneName = sceneName;
+            _sceneLoadOp = SceneManager.LoadSceneAsync(sceneName);
         }
 
         private void FlushPrefsIfDirty()
         {
             if (!_prefsDirty) return;
             HillDrive.Core.GameSettings.VehicleIndex = _vehicleIdx;
+            VehicleCatalog.SaveSelectedIndex(_vehicleIdx);
             HillDrive.Core.GameSettings.FlushIfDirty("MainMenu");
             _prefsDirty = false;
         }
@@ -432,14 +452,19 @@ namespace HillDrive.UI
             RefreshSettingsLabels();
         }
 
-        private void CycleQualityPreset()
+        public void OpenCustomizePanel()
         {
-            int q = QualitySettings.GetQualityLevel();
-            q = (q + 1) % QualitySettings.names.Length;
-            QualitySettings.SetQualityLevel(q, true);
-            PlayerPrefs.SetInt(QualityPrefKey, q);
-            _prefsDirty = true;
-            RefreshSettingsLabels();
+            if (routeSelectionDrawer != null) routeSelectionDrawer.SetActive(false);
+            if (settingsDrawer != null) settingsDrawer.SetActive(false);
+            if (rightMenuPanel != null) rightMenuPanel.SetActive(false);
+            if (customizePanel != null)
+            {
+                string carId = VehicleCatalog.Vehicles[_vehicleIdx].Id;
+                customizePanel.OpenForVehicle(carId, _activePreview, () =>
+                {
+                    if (rightMenuPanel != null) rightMenuPanel.SetActive(true);
+                });
+            }
         }
 
         private void RefreshSettingsLabels()
@@ -447,9 +472,6 @@ namespace HillDrive.UI
             int side = PlayerPrefs.GetInt(SteerSidePrefKey, 0);
             if (steeringSideLabel != null)
                 steeringSideLabel.text = side == 1 ? "STEERING: LEFT SIDE" : "STEERING: RIGHT SIDE (RECOMMENDED)";
-
-            if (qualityLabel != null)
-                qualityLabel.text = $"GRAPHICS: {QualitySettings.names[QualitySettings.GetQualityLevel()].ToUpper()}";
         }
 
         private void RefreshBestTimes()
@@ -458,10 +480,14 @@ namespace HillDrive.UI
             float bestNaini = PlayerPrefs.GetFloat("HillDrive_BestClimbSeconds_HaldwaniNainital", 0f);
             float bestHill = PlayerPrefs.GetFloat("HillDrive_BestClimbSeconds_HillDrive",
                 PlayerPrefs.GetFloat("HillDrive_BestClimbSeconds", 0f));
+            float bestDev = PlayerPrefs.GetFloat("HillDrive_BestClimbSeconds_DevprayagRoute", 0f);
+            float bestBugyal = PlayerPrefs.GetFloat("HillDrive_BestClimbSeconds_JoshimathBugyalRoute", 0f);
 
             if (uttarakhandBestText != null) uttarakhandBestText.text = FormatBest("BEST", bestUk);
             if (nainitalBestText != null) nainitalBestText.text = FormatBest("BEST", bestNaini);
             if (foothillsBestText != null) foothillsBestText.text = FormatBest("BEST", bestHill);
+            if (devprayagBestText != null) devprayagBestText.text = FormatBest("BEST", bestDev);
+            if (bugyalBestText != null) bugyalBestText.text = FormatBest("BEST", bestBugyal);
         }
 
         private static string FormatBest(string prefix, float secs)
@@ -472,9 +498,19 @@ namespace HillDrive.UI
             return $"{prefix}: {m:00}:{s:00}";
         }
 
-#if DEVELOPMENT_BUILD || UNITY_EDITOR
         private void OnGUI()
         {
+            if (_sceneLoadOp != null)
+            {
+                GUI.color = new Color(0.05f, 0.07f, 0.1f, 0.92f);
+                GUI.DrawTexture(new Rect(0, 0, Screen.width, Screen.height), Texture2D.whiteTexture);
+                GUI.color = Color.white;
+                int pct = Mathf.RoundToInt(Mathf.Clamp01(_sceneLoadOp.progress / 0.9f) * 100f);
+                var style = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontSize = 26, fontStyle = FontStyle.Bold };
+                GUI.Label(new Rect(0, Screen.height * 0.45f, Screen.width, 60), $"Loading {_loadingSceneName}... {pct}%", style);
+                return;
+            }
+#if DEVELOPMENT_BUILD || UNITY_EDITOR
             if (_perfStyle == null)
             {
                 _perfStyle = new GUIStyle(GUI.skin.label)
@@ -495,7 +531,7 @@ namespace HillDrive.UI
                 GUI.Box(new Rect(Screen.width - 520, 60, 505, 36), "");
                 GUI.Label(new Rect(Screen.width - 510, 64, 490, 30), _perfDisplayText, _perfStyle);
             }
-        }
 #endif
+        }
     }
 }

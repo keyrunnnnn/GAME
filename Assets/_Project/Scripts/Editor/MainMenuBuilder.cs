@@ -105,7 +105,7 @@ namespace HillDrive.Editor
             var startBtnRect = CreateRect("StartExpeditionBtn", menuPanel, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -130f), new Vector2(410f, 96f));
             startBtnRect.gameObject.AddComponent<Image>().color = new Color(0.18f, 0.65f, 0.32f, 1f);
             var startBtn = startBtnRect.gameObject.AddComponent<Button>();
-            CreateTmp("Txt", startBtnRect, "▶  START GAME", 32, Color.white);
+            CreateTmp("Txt", startBtnRect, ">  START GAME", 32, Color.white);
 
             // Button 2: SELECT ROUTE
             var routeBtnRect = CreateRect("SelectRouteBtn", menuPanel, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -245f), new Vector2(410f, 85f));
@@ -135,13 +135,13 @@ namespace HillDrive.Editor
             var closeRouteBtnRect = CreateRect("CloseRouteBtn", routeDrawer, new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-80f, -65f), new Vector2(80f, 80f));
             closeRouteBtnRect.gameObject.AddComponent<Image>().color = new Color(0.25f, 0.15f, 0.15f, 1f);
             var closeRouteBtn = closeRouteBtnRect.gameObject.AddComponent<Button>();
-            CreateTmp("X", closeRouteBtnRect, "✕", 36, Color.white);
+            CreateTmp("X", closeRouteBtnRect, "X", 36, Color.white);
 
             var (btnUk, ukBest) = CreateMapCard(routeDrawer, "Card_Uttarakhand", new Vector2(-540f, -20f),
-                "UTTARAKHAND ROUTE (7.35 km)", "Main Map • Alaknanda Gorge\nNarrow Road • Traffic • 4L Crawl", new Color(0.85f, 0.45f, 0.10f), 480f);
+                "UTTARAKHAND ROUTE (7.35 km)", "Main Map - Alaknanda Gorge\nNarrow Road - Traffic - Dynamic Weather", new Color(0.85f, 0.45f, 0.10f), 480f);
 
             var (btnNaini, nainiBest) = CreateMapCard(routeDrawer, "Card_Nainital", new Vector2(0f, -20f),
-                "HALDWANI → NAINITAL (NH-109)", "3.8 km GPS Route • Hairpins\nJeolikote • Forest Road • Naini Lake", new Color(0.16f, 0.42f, 0.68f), 480f);
+                "HALDWANI -> NAINITAL (NH-109)", "3.8 km GPS Route - Hairpins\nJeolikote - Forest Road - Naini Lake", new Color(0.16f, 0.42f, 0.68f), 480f);
 
             var (btnHill, hillBest) = CreateMapCard(routeDrawer, "Card_Foothills", new Vector2(540f, -20f),
                 "HIMALAYAN FOOTHILLS", "4.6 km Mountain Ascent\nCliff Drops • Tight Hairpin Bends", new Color(0.16f, 0.52f, 0.30f), 480f);
@@ -161,7 +161,7 @@ namespace HillDrive.Editor
             var closeSetBtnRect = CreateRect("CloseSetBtn", setPanel, new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-45f, -45f), new Vector2(65f, 65f));
             closeSetBtnRect.gameObject.AddComponent<Image>().color = new Color(0.25f, 0.15f, 0.15f, 1f);
             var closeSetBtn = closeSetBtnRect.gameObject.AddComponent<Button>();
-            CreateTmp("X", closeSetBtnRect, "✕", 32, Color.white);
+            CreateTmp("X", closeSetBtnRect, "X", 32, Color.white);
 
             var steerSideBtnRect = CreateRect("SteerSideBtn", setPanel, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, 60f), new Vector2(600f, 90f));
             steerSideBtnRect.gameObject.AddComponent<Image>().color = new Color(0.18f, 0.25f, 0.35f, 1f);

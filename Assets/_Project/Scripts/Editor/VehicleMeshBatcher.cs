@@ -48,6 +48,132 @@ namespace HillDrive.Editor
             Debug.Log($"[HD/Opt] VehicleMeshBatcher complete: Renderers {totalBefore} -> {totalAfter}; Traffic small-part shadows disabled={trafficShadowOff}");
         }
 
+        [MenuItem("HillDrive/Optimize/Batch Jimny Wheels")]
+        public static void BatchJimnyWheels()
+        {
+            string[] jimnyPaths =
+            {
+                "Assets/Resources/Vehicles/JimnyCar.prefab",
+                "Assets/Resources/Prefabs/Showcase/Showcase_JimnyCar.prefab"
+            };
+            string[] cornerNames = { "FL", "FR", "RL", "RR" };
+
+            foreach (string prefabPath in jimnyPaths)
+            {
+                if (!File.Exists(prefabPath)) continue;
+                GameObject root = PrefabUtility.LoadPrefabContents(prefabPath);
+                if (root == null) continue;
+
+                try
+                {
+                    Transform vm = root.transform.Find("VisualModel");
+                    if (vm == null || vm.Find("_BatchedWheels") != null) continue;
+
+                    MeshRenderer[] allMrs = vm.GetComponentsInChildren<MeshRenderer>(true);
+                    HashSet<MeshRenderer> wheelMrs = CollectExcludedWheelRenderers(root, vm, allMrs);
+                    if (wheelMrs.Count < 20) continue;
+
+                    // Temporarily enable Read/Write on source model
+                    var flipped = new List<(ModelImporter mi, bool prev)>();
+                    var seenPaths = new HashSet<string>();
+                    foreach (var mr in wheelMrs)
+                    {
+                        var mf = mr.GetComponent<MeshFilter>();
+                        if (mf == null || mf.sharedMesh == null || mf.sharedMesh.isReadable) continue;
+                        string ap = AssetDatabase.GetAssetPath(mf.sharedMesh);
+                        if (string.IsNullOrEmpty(ap) || !seenPaths.Add(ap)) continue;
+                        if (AssetImporter.GetAtPath(ap) is ModelImporter mi && !mi.isReadable)
+                        {
+                            flipped.Add((mi, mi.isReadable));
+                            mi.isReadable = true;
+                            mi.SaveAndReimport();
+                        }
+                    }
+
+                    try
+                    {
+                        var buckets = new Dictionary<Material, List<CombineInstance>>[4];
+                        for (int q = 0; q < 4; q++) buckets[q] = new Dictionary<Material, List<CombineInstance>>();
+
+                        Matrix4x4 vmW2L = vm.worldToLocalMatrix;
+                        var disabled = new List<MeshRenderer>();
+
+                        foreach (var mr in wheelMrs)
+                        {
+                            if (!mr.enabled) continue;
+                            var mf = mr.GetComponent<MeshFilter>();
+                            if (mf == null || mf.sharedMesh == null || !mf.sharedMesh.isReadable) continue;
+                            var mats = mr.sharedMaterials;
+                            if (mats == null || mats.Length == 0) continue;
+
+                            Vector3 lc = root.transform.InverseTransformPoint(mr.bounds.center);
+                            int q = (lc.z >= 0f ? 0 : 2) + (lc.x >= 0f ? 1 : 0);
+                            Matrix4x4 matLocal = vmW2L * mr.transform.localToWorldMatrix;
+
+                            int subCount = Mathf.Min(mf.sharedMesh.subMeshCount, mats.Length);
+                            for (int s = 0; s < subCount; s++)
+                            {
+                                if (mats[s] == null) continue;
+                                if (!buckets[q].TryGetValue(mats[s], out var list))
+                                {
+                                    list = new List<CombineInstance>();
+                                    buckets[q][mats[s]] = list;
+                                }
+                                list.Add(new CombineInstance { mesh = mf.sharedMesh, subMeshIndex = s, transform = matLocal });
+                            }
+                            disabled.Add(mr);
+                        }
+
+                        string prefabName = Path.GetFileNameWithoutExtension(prefabPath);
+                        string meshDir = $"{OutputRoot}/{prefabName}_Wheels";
+                        EnsureFolderExists(meshDir);
+
+                        var batchRoot = new GameObject("_BatchedWheels");
+                        batchRoot.transform.SetParent(vm, false);
+                        batchRoot.layer = vm.gameObject.layer;
+
+                        int created = 0;
+                        for (int q = 0; q < 4; q++)
+                        {
+                            int mIdx = 0;
+                            foreach (var kvp in buckets[q])
+                            {
+                                var combined = new Mesh { name = $"Wheel_{cornerNames[q]}_{mIdx}", indexFormat = IndexFormat.UInt16 };
+                                combined.CombineMeshes(kvp.Value.ToArray(), true, true, false);
+                                combined.RecalculateBounds();
+                                combined.UploadMeshData(true);
+
+                                string assetPath = AssetDatabase.GenerateUniqueAssetPath($"{meshDir}/{combined.name}.asset");
+                                AssetDatabase.CreateAsset(combined, assetPath);
+
+                                var go = new GameObject($"Wheel_{cornerNames[q]}_{mIdx++}");
+                                go.transform.SetParent(batchRoot.transform, false);
+                                go.layer = vm.gameObject.layer;
+                                go.AddComponent<MeshFilter>().sharedMesh = combined;
+                                var mr = go.AddComponent<MeshRenderer>();
+                                mr.sharedMaterial = kvp.Key;
+                                mr.shadowCastingMode = ShadowCastingMode.Off;
+                                created++;
+                            }
+                        }
+
+                        foreach (var mr in disabled) mr.enabled = false;
+                        PrefabUtility.SaveAsPrefabAsset(root, prefabPath);
+                        Debug.Log($"[HD/Opt] Batched {prefabName} wheels: {disabled.Count} wheel MRs -> {created} combined wheel meshes");
+                    }
+                    finally
+                    {
+                        foreach (var (mi, prev) in flipped) { mi.isReadable = prev; mi.SaveAndReimport(); }
+                    }
+                }
+                finally
+                {
+                    PrefabUtility.UnloadPrefabContents(root);
+                }
+            }
+            AssetDatabase.SaveAssets();
+        }
+
         private static (int before, int after) BatchPrefab(string prefabPath)
         {
             GameObject root = PrefabUtility.LoadPrefabContents(prefabPath);

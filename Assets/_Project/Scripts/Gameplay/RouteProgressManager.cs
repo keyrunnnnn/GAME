@@ -35,6 +35,9 @@ namespace HillDrive.Gameplay
         public int CurrentCheckpointIndex { get; private set; }
         public int TotalCheckpoints => _checkpoints.Count;
         public bool SummitReached { get; private set; }
+        public int RespawnCount { get; private set; }
+        public int LastEarnedStars { get; private set; }
+        public int BestStars { get; private set; }
 
         public event Action<int, int> OnCheckpointReached;
         public event Action<float, bool> OnSummitCompleted;
@@ -92,8 +95,14 @@ namespace HillDrive.Gameplay
                 car.ResetCar();
             }
             var fuel = car.GetComponent<FuelSystem>();
-            if (fuel != null) fuel.EnsureMinimumFuel(0.35f);
+            if (fuel != null && fuel.Fuel01 <= 0.01f)
+            {
+                // Emergency limp reserve only when completely dry, with a 15s time penalty so falling/resetting is never a free refuel
+                fuel.EnsureMinimumFuel(0.08f);
+                ElapsedSeconds += 15f;
+            }
             _upsideDownTimer = 0f;
+            RespawnCount++;
             OnAutoRespawned?.Invoke();
         }
 
@@ -214,14 +223,22 @@ namespace HillDrive.Gameplay
                     if (CurrentCheckpointIndex == _checkpoints.Count - 1 && !SummitReached)
                     {
                         SummitReached = true;
+                        float parSeconds = Mathf.Max(120f, TotalRouteMeters / 7.2f);
+                        LastEarnedStars = (ElapsedSeconds <= parSeconds && RespawnCount == 0) ? 3
+                            : (ElapsedSeconds <= parSeconds * 1.45f && RespawnCount <= 2) ? 2 : 1;
+
+                        string starKey = $"HillDrive_Stars_{SceneManager.GetActiveScene().name}";
+                        BestStars = Mathf.Max(PlayerPrefs.GetInt(starKey, 0), LastEarnedStars);
+                        PlayerPrefs.SetInt(starKey, BestStars);
+
                         bool isNewBest = BestTimeSeconds <= 0.1f || ElapsedSeconds < BestTimeSeconds;
                         if (isNewBest)
                         {
                             BestTimeSeconds = ElapsedSeconds;
                             PlayerPrefs.SetFloat(SceneBestTimeKey, BestTimeSeconds);
-                            HillDrive.Core.GameSettings.MarkDirty();
-                            HillDrive.Core.GameSettings.FlushIfDirty("Summit");
                         }
+                        HillDrive.Core.GameSettings.MarkDirty();
+                        HillDrive.Core.GameSettings.FlushIfDirty("Summit");
                         OnSummitCompleted?.Invoke(ElapsedSeconds, isNewBest);
                     }
                 }

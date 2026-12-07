@@ -3107,7 +3107,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2649886915087518804}
-  m_Mesh: {fileID: 4300000, guid: cefc445bcb08a5d45afb8cd6f5f40a74, type: 2}
+  m_Mesh: {fileID: 4300000, guid: ef4b033fe58679c449af5c5e551459bf, type: 2}
 --- !u!23 &1882295579377561885
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -3263,6 +3263,7 @@ GameObject:
   - component: {fileID: 687821748410291394}
   - component: {fileID: 7963519931362779677}
   - component: {fileID: 743641152382376636}
+  - component: {fileID: 4281082339774572961}
   m_Layer: 8
   m_Name: TharCar
   m_TagString: Untagged
@@ -3630,6 +3631,128 @@ MonoBehaviour:
   tireSmokeParticles: {fileID: 7408003044699904048}
   dirtDustParticles: {fileID: 3313950333198299236}
   slipThreshold: 0.35
+--- !u!205 &4281082339774572961
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2761351844468651978}
+  serializedVersion: 3
+  m_LocalReferencePoint: {x: -0.000024974346, y: 0.9532664, z: -0.057526648}
+  m_Size: 4.0457277
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.03
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 8316675865129187771}
+    - renderer: {fileID: 953599034585499164}
+    - renderer: {fileID: 5335210185850172721}
+    - renderer: {fileID: 2202299369798555211}
+    - renderer: {fileID: 3852572035046073658}
+    - renderer: {fileID: 6028889718535578399}
+    - renderer: {fileID: 1913240252818309185}
+    - renderer: {fileID: 3208977839858756225}
+    - renderer: {fileID: 2668819856825907115}
+    - renderer: {fileID: 4433870199851479093}
+    - renderer: {fileID: 7504029553287633690}
+    - renderer: {fileID: 1738990988788807798}
+    - renderer: {fileID: 2182944550962954297}
+    - renderer: {fileID: 5004835245728802730}
+    - renderer: {fileID: 3258924464080404870}
+    - renderer: {fileID: 6515713176309418411}
+    - renderer: {fileID: 7525760554722748877}
+    - renderer: {fileID: 8142872784543584238}
+    - renderer: {fileID: 3333465287679140786}
+    - renderer: {fileID: 2198212027172395072}
+    - renderer: {fileID: 582133141792425511}
+    - renderer: {fileID: 3045725503105590230}
+    - renderer: {fileID: 513944883825382890}
+    - renderer: {fileID: 4372135813646756026}
+    - renderer: {fileID: 6776465894454138372}
+    - renderer: {fileID: 3628882936505694889}
+    - renderer: {fileID: 3101789279257042378}
+    - renderer: {fileID: 8547136740797712310}
+    - renderer: {fileID: 5663837980026991293}
+    - renderer: {fileID: 1978156152261505122}
+    - renderer: {fileID: 7701103926234769611}
+    - renderer: {fileID: 9007913851904208568}
+    - renderer: {fileID: 8241690009894937330}
+    - renderer: {fileID: 3087983804158570481}
+    - renderer: {fileID: 6860324774117248460}
+    - renderer: {fileID: 5688453191507673308}
+    - renderer: {fileID: 589269008793843025}
+    - renderer: {fileID: 652744311128305754}
+    - renderer: {fileID: 7323492670869028129}
+    - renderer: {fileID: 5550689275242934288}
+    - renderer: {fileID: 5623617653335924630}
+    - renderer: {fileID: 1201497447082420788}
+    - renderer: {fileID: 3340676874622660036}
+    - renderer: {fileID: 4267857763461699617}
+    - renderer: {fileID: 413409289444200024}
+    - renderer: {fileID: 8532824900401483210}
+    - renderer: {fileID: 675347838033743129}
+    - renderer: {fileID: 920068699139120269}
+    - renderer: {fileID: 317432956918770780}
+    - renderer: {fileID: 8862147150319117619}
+    - renderer: {fileID: 1334579754193214501}
+    - renderer: {fileID: 730535334905107136}
+    - renderer: {fileID: 4436104959236757668}
+    - renderer: {fileID: 5949539858156124177}
+    - renderer: {fileID: 6825960240509905590}
+    - renderer: {fileID: 4055698934198306585}
+    - renderer: {fileID: 7130812710535889232}
+    - renderer: {fileID: 412665070596808938}
+    - renderer: {fileID: 1892955227132796401}
+    - renderer: {fileID: 1284584330985763105}
+    - renderer: {fileID: 5285397493608415196}
+    - renderer: {fileID: 732917779194240089}
+    - renderer: {fileID: 7605873976631333963}
+    - renderer: {fileID: 2462072935397744081}
+    - renderer: {fileID: 4514108596154132585}
+    - renderer: {fileID: 9201531020812269908}
+    - renderer: {fileID: 716137651570369694}
+    - renderer: {fileID: 8171622477519873128}
+    - renderer: {fileID: 3947998065148957627}
+    - renderer: {fileID: 1085033231616609608}
+    - renderer: {fileID: 1882295579377561885}
+    - renderer: {fileID: 4599551846708456598}
+    - renderer: {fileID: 3807878496223774809}
+    - renderer: {fileID: 4081124274264125847}
+    - renderer: {fileID: 6400018565429802311}
+    - renderer: {fileID: 8816783812893512062}
+    - renderer: {fileID: 7963312824699154767}
+    - renderer: {fileID: 6854226485375533631}
+    - renderer: {fileID: 8062377940581421430}
+    - renderer: {fileID: 9208264015340664312}
+    - renderer: {fileID: 793436674854392239}
+    - renderer: {fileID: 7963336412545093190}
+    - renderer: {fileID: 8753858439390344408}
+    - renderer: {fileID: 4894560741082168579}
+    - renderer: {fileID: 7638402232045773597}
+    - renderer: {fileID: 7519062162373124816}
+    - renderer: {fileID: 3300470352596711748}
+    - renderer: {fileID: 6799007794189536434}
+    - renderer: {fileID: 3114338825368225973}
+    - renderer: {fileID: 1217117444233365030}
+    - renderer: {fileID: 2481303654878014514}
+    - renderer: {fileID: 3142459680790672942}
+    - renderer: {fileID: 2467697964703878855}
+    - renderer: {fileID: 2862191520156910641}
+    - renderer: {fileID: 2016565962275299810}
+    - renderer: {fileID: 8221898365559263158}
+    - renderer: {fileID: 3671523934073846187}
+    - renderer: {fileID: 1507496536448178622}
+    - renderer: {fileID: 1970658775288517409}
+    - renderer: {fileID: 5217578319860941442}
+    - renderer: {fileID: 1838239833258206360}
+    - renderer: {fileID: 331898675148670462}
+    - renderer: {fileID: 4749858226826812556}
+  m_Enabled: 1
+  m_GlobalIlluminationLOD: 0
 --- !u!1 &2775525500108844296
 GameObject:
   m_ObjectHideFlags: 0

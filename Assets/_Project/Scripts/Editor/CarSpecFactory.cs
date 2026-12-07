@@ -1,4 +1,4 @@
-#if UNITY_EDITOR
+﻿#if UNITY_EDITOR
 using UnityEditor;
 using UnityEngine;
 using HillDrive.Vehicle;
@@ -20,7 +20,7 @@ namespace HillDrive.Editor
             {
                 spec.carId = "TharCar";
                 spec.displayName = "Mahindra Thar 4x4";
-                spec.tagline = "2400 Nm • Balanced Himalayan Climber";
+                spec.tagline = "2400 Nm â€¢ Balanced Himalayan Climber";
                 spec.resourcePrefabPath = "Vehicles/TharCar";
                 spec.massKg = 1750f;
                 spec.centerOfMassOffset = new Vector3(0f, -0.45f, 0.08f);
@@ -46,7 +46,7 @@ namespace HillDrive.Editor
             {
                 spec.carId = "BoleroCar";
                 spec.displayName = "Mahindra Bolero";
-                spec.tagline = "2750 Nm • Heavy Pahadi Torque Legend";
+                spec.tagline = "2750 Nm â€¢ Heavy Pahadi Torque Legend";
                 spec.resourcePrefabPath = "Vehicles/BoleroCar";
                 spec.massKg = 1880f;
                 spec.centerOfMassOffset = new Vector3(0f, -0.48f, 0.12f);
@@ -72,7 +72,7 @@ namespace HillDrive.Editor
             {
                 spec.carId = "AltoCar";
                 spec.displayName = "Maruti Alto 800";
-                spec.tagline = "1150 Nm • Agile Mountain Taxi Legend";
+                spec.tagline = "1150 Nm â€¢ Agile Mountain Taxi Legend";
                 spec.resourcePrefabPath = "Vehicles/AltoCar";
                 spec.massKg = 780f;
                 spec.centerOfMassOffset = new Vector3(0f, -0.32f, 0.02f);
@@ -98,7 +98,7 @@ namespace HillDrive.Editor
             {
                 spec.carId = "WranglerCar";
                 spec.displayName = "Jeep Wrangler Rubicon";
-                spec.tagline = "2650 Nm • Extreme Rock & Mud Crawler";
+                spec.tagline = "2650 Nm â€¢ Extreme Rock & Mud Crawler";
                 spec.resourcePrefabPath = "Vehicles/WranglerCar";
                 spec.massKg = 1820f;
                 spec.centerOfMassOffset = new Vector3(0f, -0.46f, 0.08f);
@@ -121,7 +121,7 @@ namespace HillDrive.Editor
             {
                 spec.carId = "DusterCar";
                 spec.displayName = "Renault Duster AWD";
-                spec.tagline = "2250 Nm • Nimble & Fast Mountain SUV";
+                spec.tagline = "2250 Nm â€¢ Nimble & Fast Mountain SUV";
                 spec.resourcePrefabPath = "Vehicles/DusterCar";
                 spec.massKg = 1480f;
                 spec.centerOfMassOffset = new Vector3(0f, -0.40f, 0.05f);
@@ -144,7 +144,7 @@ namespace HillDrive.Editor
             {
                 spec.carId = "G63Car";
                 spec.displayName = "Mercedes-AMG G63";
-                spec.tagline = "3250 Nm • Twin-Turbo Mountain Beast";
+                spec.tagline = "3250 Nm â€¢ Twin-Turbo Mountain Beast";
                 spec.resourcePrefabPath = "Vehicles/G63Car";
                 spec.massKg = 2350f;
                 spec.centerOfMassOffset = new Vector3(0f, -0.52f, 0.10f);
@@ -170,7 +170,7 @@ namespace HillDrive.Editor
             {
                 spec.carId = "ScorpioCar";
                 spec.displayName = "Mahindra Scorpio Classic";
-                spec.tagline = "2550 Nm • Rugged Mountain Cruiser";
+                spec.tagline = "2550 Nm â€¢ Rugged Mountain Cruiser";
                 spec.resourcePrefabPath = "Vehicles/ScorpioCar";
                 spec.massKg = 1820f;
                 spec.centerOfMassOffset = new Vector3(0f, -0.46f, 0.10f);
@@ -197,7 +197,7 @@ namespace HillDrive.Editor
             {
                 spec.carId = "ScorpioNCar";
                 spec.displayName = "Mahindra Scorpio N";
-                spec.tagline = "2800 Nm • Modern 4XPLOR Beast";
+                spec.tagline = "2800 Nm â€¢ Modern 4XPLOR Beast";
                 spec.resourcePrefabPath = "Vehicles/ScorpioNCar";
                 spec.massKg = 1880f;
                 spec.centerOfMassOffset = new Vector3(0f, -0.47f, 0.10f);
@@ -215,7 +215,7 @@ namespace HillDrive.Editor
                 spec.engineOverheatTempC = 125f;
                 spec.engineShutdownTempC = 135f;
                 spec.fuelTankCapacityLiters = 57f;
-                spec.fullTankDurationSeconds = 450f;
+                spec.fullTankDurationSeconds = 1700f;
                 spec.driverEyeOffset = new Vector3(-0.36f, 0.70f, -0.08f);
             });
 
@@ -224,7 +224,7 @@ namespace HillDrive.Editor
             {
                 spec.carId = "DefenderCar";
                 spec.displayName = "Land Rover Defender";
-                spec.tagline = "3100 Nm • Luxury All-Terrain Expedition King";
+                spec.tagline = "3100 Nm â€¢ Luxury All-Terrain Expedition King";
                 spec.resourcePrefabPath = "Vehicles/DefenderCar";
                 spec.massKg = 2100f;
                 spec.centerOfMassOffset = new Vector3(0f, -0.48f, 0.08f);
@@ -242,7 +242,7 @@ namespace HillDrive.Editor
                 spec.engineOverheatTempC = 128f;
                 spec.engineShutdownTempC = 138f;
                 spec.fuelTankCapacityLiters = 85f;
-                spec.fullTankDurationSeconds = 430f;
+                spec.fullTankDurationSeconds = 1750f;
                 spec.driverEyeOffset = new Vector3(-0.36f, 0.72f, -0.06f);
             });
 
@@ -251,7 +251,7 @@ namespace HillDrive.Editor
             {
                 spec.carId = "FortunerCar";
                 spec.displayName = "Toyota Fortuner 4x4";
-                spec.tagline = "2900 Nm • Unbreakable Mountain Giant";
+                spec.tagline = "2900 Nm â€¢ Unbreakable Mountain Giant";
                 spec.resourcePrefabPath = "Vehicles/FortunerCar";
                 spec.massKg = 2180f;
                 spec.centerOfMassOffset = new Vector3(0f, -0.49f, 0.08f);
@@ -269,7 +269,7 @@ namespace HillDrive.Editor
                 spec.engineOverheatTempC = 128f;
                 spec.engineShutdownTempC = 138f;
                 spec.fuelTankCapacityLiters = 80f;
-                spec.fullTankDurationSeconds = 430f;
+                spec.fullTankDurationSeconds = 1750f;
                 spec.driverEyeOffset = new Vector3(-0.36f, 0.72f, -0.06f);
             });
 
@@ -278,7 +278,7 @@ namespace HillDrive.Editor
             {
                 spec.carId = "HiluxCar";
                 spec.displayName = "Toyota Hilux Adventure";
-                spec.tagline = "3000 Nm • Indestructible Expedition Truck";
+                spec.tagline = "3000 Nm â€¢ Indestructible Expedition Truck";
                 spec.resourcePrefabPath = "Vehicles/HiluxCar";
                 spec.massKg = 2220f;
                 spec.centerOfMassOffset = new Vector3(0f, -0.50f, 0.12f);
@@ -296,7 +296,7 @@ namespace HillDrive.Editor
                 spec.engineOverheatTempC = 128f;
                 spec.engineShutdownTempC = 138f;
                 spec.fuelTankCapacityLiters = 80f;
-                spec.fullTankDurationSeconds = 430f;
+                spec.fullTankDurationSeconds = 1750f;
                 spec.driverEyeOffset = new Vector3(-0.36f, 0.74f, -0.06f);
             });
 
@@ -305,7 +305,7 @@ namespace HillDrive.Editor
             {
                 spec.carId = "GypsyCar";
                 spec.displayName = "Suzuki Gypsy 4x4";
-                spec.tagline = "1850 Nm • High-Altitude Rally Champion";
+                spec.tagline = "1850 Nm â€¢ High-Altitude Rally Champion";
                 spec.resourcePrefabPath = "Vehicles/GypsyCar";
                 spec.massKg = 1020f;
                 spec.centerOfMassOffset = new Vector3(0f, -0.36f, 0.04f);
@@ -323,7 +323,7 @@ namespace HillDrive.Editor
                 spec.engineOverheatTempC = 122f;
                 spec.engineShutdownTempC = 132f;
                 spec.fuelTankCapacityLiters = 40f;
-                spec.fullTankDurationSeconds = 460f;
+                spec.fullTankDurationSeconds = 1850f;
                 spec.driverEyeOffset = new Vector3(-0.33f, 0.62f, -0.05f);
             });
 
@@ -332,7 +332,7 @@ namespace HillDrive.Editor
             {
                 spec.carId = "JimnyCar";
                 spec.displayName = "Suzuki Jimny AllGrip";
-                spec.tagline = "1950 Nm • Agile Mountain Pass Squeezer";
+                spec.tagline = "1950 Nm â€¢ Agile Mountain Pass Squeezer";
                 spec.resourcePrefabPath = "Vehicles/JimnyCar";
                 spec.massKg = 1090f;
                 spec.centerOfMassOffset = new Vector3(0f, -0.37f, 0.04f);
@@ -350,7 +350,7 @@ namespace HillDrive.Editor
                 spec.engineOverheatTempC = 122f;
                 spec.engineShutdownTempC = 132f;
                 spec.fuelTankCapacityLiters = 40f;
-                spec.fullTankDurationSeconds = 460f;
+                spec.fullTankDurationSeconds = 1850f;
                 spec.driverEyeOffset = new Vector3(-0.33f, 0.63f, -0.05f);
             });
 
@@ -359,7 +359,7 @@ namespace HillDrive.Editor
             {
                 spec.carId = "RaptorCar";
                 spec.displayName = "Ford Raptor / Endeavour";
-                spec.tagline = "3400 Nm • High-Power Offroad Dominator";
+                spec.tagline = "3400 Nm â€¢ High-Power Offroad Dominator";
                 spec.resourcePrefabPath = "Vehicles/RaptorCar";
                 spec.massKg = 2450f;
                 spec.centerOfMassOffset = new Vector3(0f, -0.52f, 0.12f);
@@ -377,7 +377,7 @@ namespace HillDrive.Editor
                 spec.engineOverheatTempC = 128f;
                 spec.engineShutdownTempC = 138f;
                 spec.fuelTankCapacityLiters = 98f;
-                spec.fullTankDurationSeconds = 380f;
+                spec.fullTankDurationSeconds = 1550f;
                 spec.driverEyeOffset = new Vector3(-0.38f, 0.76f, -0.08f);
             });
 
@@ -386,7 +386,7 @@ namespace HillDrive.Editor
             {
                 spec.carId = "SafariCar";
                 spec.displayName = "Tata Safari 4x4";
-                spec.tagline = "2600 Nm • Premium Pahadi Cruiser";
+                spec.tagline = "2600 Nm â€¢ Premium Pahadi Cruiser";
                 spec.resourcePrefabPath = "Vehicles/SafariCar";
                 spec.massKg = 1825f;
                 spec.centerOfMassOffset = new Vector3(0f, -0.46f, 0.09f);
@@ -404,7 +404,7 @@ namespace HillDrive.Editor
                 spec.engineOverheatTempC = 125f;
                 spec.engineShutdownTempC = 135f;
                 spec.fuelTankCapacityLiters = 57f;
-                spec.fullTankDurationSeconds = 450f;
+                spec.fullTankDurationSeconds = 1700f;
                 spec.driverEyeOffset = new Vector3(-0.35f, 0.69f, -0.06f);
             });
 
@@ -413,7 +413,7 @@ namespace HillDrive.Editor
             {
                 spec.carId = "IsuzuCar";
                 spec.displayName = "Isuzu D-Max V-Cross";
-                spec.tagline = "2950 Nm • Rugged Himalayan Pickup";
+                spec.tagline = "2950 Nm â€¢ Rugged Himalayan Pickup";
                 spec.resourcePrefabPath = "Vehicles/IsuzuCar";
                 spec.massKg = 2050f;
                 spec.centerOfMassOffset = new Vector3(0f, -0.49f, 0.10f);
@@ -459,3 +459,4 @@ namespace HillDrive.Editor
     }
 }
 #endif
+

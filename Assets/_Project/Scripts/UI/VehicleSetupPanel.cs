@@ -125,9 +125,9 @@ namespace HillDrive.UI
             if (chainsButton != null) chainsButton.onClick.AddListener(OnChainsClicked);
             if (hillStartButton != null) hillStartButton.onClick.AddListener(OnHillStartClicked);
             if (chockButton != null) chockButton.onClick.AddListener(OnChockClicked);
-            if (mode4WdButton != null) mode4WdButton.onClick.AddListener(On4WdModeClicked);
-            if (diffLockButton != null) diffLockButton.onClick.AddListener(OnDiffLockClicked);
-            if (hdcButton != null) hdcButton.onClick.AddListener(OnHdcClicked);
+            if (mode4WdButton != null) mode4WdButton.gameObject.SetActive(false);
+            if (diffLockButton != null) diffLockButton.gameObject.SetActive(false);
+            if (hdcButton != null) hdcButton.gameObject.SetActive(false);
         }
 
         private void SyncValuesFromVehicle()
