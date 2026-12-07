@@ -70903,6 +70903,966 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5008077242073441660, guid: 42efc33f3cf0ec84ea92d4b887a5b5ba, type: 3}
   m_PrefabInstance: {fileID: 1021201309}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1021343791
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1021343795}
+  - component: {fileID: 1021343794}
+  - component: {fileID: 1021343793}
+  - component: {fileID: 1021343792}
+  m_Layer: 0
+  m_Name: ModernTrafficSystem
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1021343792
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1021343791}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 766499d55523d094e82784469a3750ef, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HillDrive.Gameplay.Traffic.EncounterDirector
+  roadData: {fileID: 1021343794}
+  playerCar: {fileID: 0}
+  hornAudioClip: {fileID: 0}
+  trafficPrefabs: []
+  mapTrafficConfig: {fileID: 0}
+  maxActiveVehicles: 8
+  minSpawnAhead: 65
+  maxSpawnAhead: 155
+  minSpawnBehind: 75
+  maxSpawnBehind: 165
+  despawnDistance: 260
+  spawnCheckInterval: 2.5
+  oncomingProbability: 0.75
+  defaultCruiseSpeedMs: 7.5
+--- !u!114 &1021343793
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1021343791}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91db7f53b905d8c4681cb06a435be8bc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HillDrive.Gameplay.Traffic.PassingBayRegistry
+  roadSpline: {fileID: 0}
+  mountainTerrain: {fileID: 0}
+  bayIntervalMeters: 190
+  bayStartOffsetMeters: 20
+  bayEndOffsetMeters: 65
+  bayWidth: 5.5
+  cachedBays: []
+--- !u!114 &1021343794
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1021343791}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 04419a89ae23d174691b2624ebb4291d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HillDrive.Gameplay.Traffic.RoadData
+  roadSpline: {fileID: 1736811983}
+  mountainTerrain: {fileID: 2146731931}
+  minBaySpacingMeters: 90
+  maxBaySpacingMeters: 135
+  bayLengthMeters: 26
+  defaultBayWidth: 5.6
+  defaultPocketOffset: 1.85
+  baseRoadWidth: 3.5
+  drawAlways: 1
+  sTickIntervalMeters: 50
+  passingBays:
+  - bayIndex: 0
+    sStart: 52
+    sEnd: 78
+    sCenter: 65
+    side: -1
+    width: 5.6
+    pocketLateralOffset: 1.85
+    maxVehicleClass: 4
+    centerPosition: {x: 323.6661, y: 168.58533, z: 331.64844}
+    hillsideDirection: {x: -0.18190119, y: -0, z: 0.98331684}
+    tuckPath:
+    - s: 52
+      lateralOffset: -0
+      worldPosition: {x: 310.93887, y: 167.41689, z: 329.30777}
+    - s: 59.15
+      lateralOffset: -1.332
+      worldPosition: {x: 317.69003, y: 168.05873, z: 331.90042}
+    - s: 65
+      lateralOffset: -1.85
+      worldPosition: {x: 323.3296, y: 168.58533, z: 333.46756}
+    - s: 70.85
+      lateralOffset: -1.332
+      worldPosition: {x: 329.1676, y: 169.11299, z: 334.02383}
+    - s: 78
+      lateralOffset: -0
+      worldPosition: {x: 336.40823, y: 169.75581, z: 334.02103}
+  - bayIndex: 1
+    sStart: 148.5358
+    sEnd: 174.5358
+    sCenter: 161.5358
+    side: 1
+    width: 5.6
+    pocketLateralOffset: 1.85
+    maxVehicleClass: 4
+    centerPosition: {x: 417.9994, y: 177.27464, z: 350.29114}
+    hillsideDirection: {x: 0.2109693, y: 0, z: -0.9774927}
+    tuckPath:
+    - s: 148.5358
+      lateralOffset: 0
+      worldPosition: {x: 405.32663, y: 176.10313, z: 347.59836}
+    - s: 155.68579
+      lateralOffset: 1.332
+      worldPosition: {x: 412.57065, y: 176.74695, z: 347.76572}
+    - s: 161.5358
+      lateralOffset: 1.85
+      worldPosition: {x: 418.38968, y: 177.27464, z: 348.4828}
+    - s: 167.3858
+      lateralOffset: 1.332
+      worldPosition: {x: 423.97815, y: 177.8016, z: 350.22824}
+    - s: 174.5358
+      lateralOffset: 0
+      worldPosition: {x: 430.643, y: 178.44547, z: 353.068}
+  - bayIndex: 2
+    sStart: 267.87827
+    sEnd: 293.87827
+    sCenter: 280.87827
+    side: -1
+    width: 5.6
+    pocketLateralOffset: 1.85
+    maxVehicleClass: 4
+    centerPosition: {x: 533.2382, y: 188.014, z: 379.31564}
+    hillsideDirection: {x: -0.26748142, y: -0, z: 0.963563}
+    tuckPath:
+    - s: 267.87827
+      lateralOffset: -0
+      worldPosition: {x: 520.7522, y: 186.84608, z: 375.88217}
+    - s: 275.02826
+      lateralOffset: -1.332
+      worldPosition: {x: 527.2674, y: 187.48842, z: 379.04724}
+    - s: 280.87827
+      lateralOffset: -1.85
+      worldPosition: {x: 532.7434, y: 188.014, z: 381.09824}
+    - s: 286.72827
+      lateralOffset: -1.332
+      worldPosition: {x: 538.4928, y: 188.53955, z: 382.16348}
+    - s: 293.87827
+      lateralOffset: -0
+      worldPosition: {x: 545.70557, y: 189.18163, z: 382.81042}
+  - bayIndex: 3
+    sStart: 431.0331
+    sEnd: 457.0331
+    sCenter: 444.0331
+    side: 1
+    width: 5.6
+    pocketLateralOffset: 1.85
+    maxVehicleClass: 4
+    centerPosition: {x: 687.8325, y: 202.69579, z: 429.16467}
+    hillsideDirection: {x: 0.35860932, y: 0, z: -0.9334877}
+    tuckPath:
+    - s: 431.0331
+      lateralOffset: 0
+      worldPosition: {x: 675.71625, y: 201.52124, z: 424.58954}
+    - s: 438.1831
+      lateralOffset: 1.332
+      worldPosition: {x: 682.8533, y: 202.16666, z: 425.84134}
+    - s: 444.0331
+      lateralOffset: 1.85
+      worldPosition: {x: 688.496, y: 202.69579, z: 427.4377}
+    - s: 449.88312
+      lateralOffset: 1.332
+      worldPosition: {x: 693.738, y: 203.2232, z: 430.01505}
+    - s: 457.0331
+      lateralOffset: 0
+      worldPosition: {x: 699.9088, y: 203.86702, z: 433.8141}
+  - bayIndex: 4
+    sStart: 545.75464
+    sEnd: 571.75464
+    sCenter: 558.75464
+    side: 1
+    width: 5.6
+    pocketLateralOffset: 1.85
+    maxVehicleClass: 4
+    centerPosition: {x: 794.0705, y: 212.8996, z: 471.21503}
+    hillsideDirection: {x: 0.39945224, y: 0, z: -0.916754}
+    tuckPath:
+    - s: 545.75464
+      lateralOffset: 0
+      worldPosition: {x: 782.1638, y: 211.74608, z: 466.12302}
+    - s: 552.90466
+      lateralOffset: 1.332
+      worldPosition: {x: 789.2451, y: 212.38013, z: 467.67975}
+    - s: 558.75464
+      lateralOffset: 1.85
+      worldPosition: {x: 794.8095, y: 212.8996, z: 469.51904}
+    - s: 564.6046
+      lateralOffset: 1.332
+      worldPosition: {x: 799.94196, y: 213.41948, z: 472.3419}
+    - s: 571.75464
+      lateralOffset: 0
+      worldPosition: {x: 805.89764, y: 214.05638, z: 476.47855}
+  - bayIndex: 5
+    sStart: 661.6684
+    sEnd: 687.6684
+    sCenter: 674.6684
+    side: 1
+    width: 5.6
+    pocketLateralOffset: 1.85
+    maxVehicleClass: 4
+    centerPosition: {x: 892.06067, y: 223.39375, z: 530.9445}
+    hillsideDirection: {x: 0.69079083, y: 0, z: -0.72305465}
+    tuckPath:
+    - s: 661.6684
+      lateralOffset: 0
+      worldPosition: {x: 882.5159, y: 222.2665, z: 522.195}
+    - s: 668.8184
+      lateralOffset: 1.332
+      worldPosition: {x: 888.7097, y: 222.89919, z: 525.9781}
+    - s: 674.6684
+      lateralOffset: 1.85
+      worldPosition: {x: 893.3386, y: 223.39375, z: 529.6069}
+    - s: 680.5184
+      lateralOffset: 1.332
+      worldPosition: {x: 897.1751, y: 223.87231, z: 534.07}
+    - s: 687.6684
+      lateralOffset: 0
+      worldPosition: {x: 901.2201, y: 224.44144, z: 540.11035}
+  - bayIndex: 6
+    sStart: 814.90625
+    sEnd: 840.90625
+    sCenter: 827.90625
+    side: -1
+    width: 5.6
+    pocketLateralOffset: 1.85
+    maxVehicleClass: 4
+    centerPosition: {x: 872.95105, y: 237.22188, z: 641.6119}
+    hillsideDirection: {x: -0.43388128, y: 0, z: -0.90097004}
+    tuckPath:
+    - s: 814.90625
+      lateralOffset: -0
+      worldPosition: {x: 884.5586, y: 236.29413, z: 635.8321}
+    - s: 822.0563
+      lateralOffset: -1.332
+      worldPosition: {x: 877.6043, y: 236.81314, z: 637.8581}
+    - s: 827.90625
+      lateralOffset: -1.85
+      worldPosition: {x: 872.1484, y: 237.22188, z: 639.94507}
+    - s: 833.7562
+      lateralOffset: -1.332
+      worldPosition: {x: 867.11346, y: 237.6171, z: 642.9159}
+    - s: 840.90625
+      lateralOffset: -0
+      worldPosition: {x: 861.21625, y: 238.08267, z: 647.1374}
+  - bayIndex: 7
+    sStart: 950.7334
+    sEnd: 976.7334
+    sCenter: 963.7334
+    side: -1
+    width: 5.6
+    pocketLateralOffset: 1.85
+    maxVehicleClass: 4
+    centerPosition: {x: 742.9408, y: 243.5842, z: 678.3215}
+    hillsideDirection: {x: -0.1760178, y: 0, z: -0.984387}
+    tuckPath:
+    - s: 950.7334
+      lateralOffset: -0
+      worldPosition: {x: 755.7322, y: 243.17888, z: 676.01624}
+    - s: 957.8834
+      lateralOffset: -1.332
+      worldPosition: {x: 748.46173, y: 243.40643, z: 675.97833}
+    - s: 963.7334
+      lateralOffset: -1.85
+      worldPosition: {x: 742.6152, y: 243.5842, z: 676.50037}
+    - s: 969.5834
+      lateralOffset: -1.332
+      worldPosition: {x: 736.95355, y: 243.75433, z: 678.0375}
+    - s: 976.7334
+      lateralOffset: -0
+      worldPosition: {x: 730.1514, y: 243.95206, z: 680.60486}
+  - bayIndex: 8
+    sStart: 1105.2803
+    sEnd: 1131.2803
+    sCenter: 1118.2803
+    side: -1
+    width: 5.6
+    pocketLateralOffset: 1.85
+    maxVehicleClass: 4
+    centerPosition: {x: 592.4477, y: 244.79605, z: 712.89923}
+    hillsideDirection: {x: -0.25341967, y: 0, z: -0.96735644}
+    tuckPath:
+    - s: 1105.2803
+      lateralOffset: -0
+      worldPosition: {x: 605.0163, y: 245.02156, z: 709.59686}
+    - s: 1112.4303
+      lateralOffset: -1.332
+      worldPosition: {x: 597.7668, y: 244.90414, z: 710.1277}
+    - s: 1118.2803
+      lateralOffset: -1.85
+      worldPosition: {x: 591.9789, y: 244.79605, z: 711.1096}
+    - s: 1124.1302
+      lateralOffset: -1.332
+      worldPosition: {x: 586.45013, y: 244.67772, z: 713.09344}
+    - s: 1131.2803
+      lateralOffset: -0
+      worldPosition: {x: 579.87445, y: 244.52008, z: 716.1965}
+  - bayIndex: 9
+    sStart: 1239.2869
+    sEnd: 1265.2869
+    sCenter: 1252.2869
+    side: -1
+    width: 5.6
+    pocketLateralOffset: 1.85
+    maxVehicleClass: 4
+    centerPosition: {x: 465.29285, y: 240.19382, z: 754.17914}
+    hillsideDirection: {x: -0.44791877, y: 0, z: -0.89407426}
+    tuckPath:
+    - s: 1239.2869
+      lateralOffset: -0
+      worldPosition: {x: 477.05884, y: 240.78201, z: 748.6951}
+    - s: 1246.4369
+      lateralOffset: -1.332
+      worldPosition: {x: 469.98734, y: 240.46162, z: 750.4257}
+    - s: 1252.2869
+      lateralOffset: -1.85
+      worldPosition: {x: 464.4642, y: 240.19382, z: 752.5251}
+    - s: 1258.1368
+      lateralOffset: -1.332
+      worldPosition: {x: 459.46033, y: 239.92056, z: 755.7089}
+    - s: 1265.2869
+      lateralOffset: -0
+      worldPosition: {x: 453.8969, y: 239.58273, z: 760.3941}
+  - bayIndex: 10
+    sStart: 1400.4796
+    sEnd: 1426.4796
+    sCenter: 1413.4796
+    side: 1
+    width: 5.6
+    pocketLateralOffset: 1.85
+    maxVehicleClass: 4
+    centerPosition: {x: 418.35715, y: 229.94482, z: 876.92694}
+    hillsideDirection: {x: 0.6210623, y: 0, z: -0.7837612}
+    tuckPath:
+    - s: 1400.4796
+      lateralOffset: 0
+      worldPosition: {x: 408.6647, y: 230.97742, z: 868.3232}
+    - s: 1407.6296
+      lateralOffset: 1.332
+      worldPosition: {x: 414.74127, y: 230.38829, z: 872.19244}
+    - s: 1413.4796
+      lateralOffset: 1.85
+      worldPosition: {x: 419.5061, y: 229.94482, z: 875.477}
+    - s: 1419.3296
+      lateralOffset: 1.332
+      worldPosition: {x: 423.79437, y: 229.5406, z: 879.3859}
+    - s: 1426.4796
+      lateralOffset: 0
+      worldPosition: {x: 428.85565, y: 229.105, z: 884.5497}
+  - bayIndex: 11
+    sStart: 1550.2496
+    sEnd: 1576.2496
+    sCenter: 1563.2496
+    side: -1
+    width: 5.6
+    pocketLateralOffset: 1.85
+    maxVehicleClass: 4
+    centerPosition: {x: 556.21234, y: 234.9441, z: 930.1837}
+    hillsideDirection: {x: -0.17311287, y: -0, z: 0.984902}
+    tuckPath:
+    - s: 1550.2496
+      lateralOffset: -0
+      worldPosition: {x: 543.4964, y: 233.68758, z: 927.8656}
+    - s: 1557.3997
+      lateralOffset: -1.332
+      worldPosition: {x: 550.2556, y: 234.37311, z: 930.47327}
+    - s: 1563.2496
+      lateralOffset: -1.85
+      worldPosition: {x: 555.8921, y: 234.9441, z: 932.0058}
+    - s: 1569.0996
+      lateralOffset: -1.332
+      worldPosition: {x: 561.72504, y: 235.52528, z: 932.4906}
+    - s: 1576.2496
+      lateralOffset: -0
+      worldPosition: {x: 568.9698, y: 236.24643, z: 932.35895}
+  - bayIndex: 12
+    sStart: 1719.5105
+    sEnd: 1745.5105
+    sCenter: 1732.5105
+    side: -1
+    width: 5.6
+    pocketLateralOffset: 1.85
+    maxVehicleClass: 4
+    centerPosition: {x: 721.8981, y: 251.92598, z: 960.01587}
+    hillsideDirection: {x: -0.22156939, y: -0, z: 0.9751446}
+    tuckPath:
+    - s: 1719.5105
+      lateralOffset: -0
+      worldPosition: {x: 709.284, y: 250.75381, z: 957.1377}
+    - s: 1726.6605
+      lateralOffset: -1.332
+      worldPosition: {x: 715.9254, y: 251.39857, z: 960.02246}
+    - s: 1732.5105
+      lateralOffset: -1.85
+      worldPosition: {x: 721.48816, y: 251.92598, z: 961.8199}
+    - s: 1738.3605
+      lateralOffset: -1.332
+      worldPosition: {x: 727.2913, y: 252.45435, z: 962.6053}
+    - s: 1745.5105
+      lateralOffset: -0
+      worldPosition: {x: 734.5293, y: 253.09927, z: 962.8769}
+  - bayIndex: 13
+    sStart: 1846.2308
+    sEnd: 1872.2308
+    sCenter: 1859.2308
+    side: -1
+    width: 5.6
+    pocketLateralOffset: 1.85
+    maxVehicleClass: 4
+    centerPosition: {x: 844.9099, y: 263.36215, z: 988.2387}
+    hillsideDirection: {x: -0.23481756, y: -0, z: 0.97203946}
+    tuckPath:
+    - s: 1846.2308
+      lateralOffset: -0
+      worldPosition: {x: 832.32007, y: 262.18848, z: 985.22485}
+    - s: 1853.3809
+      lateralOffset: -1.332
+      worldPosition: {x: 838.93506, y: 262.83392, z: 988.1713}
+    - s: 1859.2308
+      lateralOffset: -1.85
+      worldPosition: {x: 844.4755, y: 263.36215, z: 990.037}
+    - s: 1865.0808
+      lateralOffset: -1.332
+      worldPosition: {x: 850.2577, y: 263.8905, z: 990.90686}
+    - s: 1872.2308
+      lateralOffset: -0
+      worldPosition: {x: 857.4871, y: 264.53604, z: 991.3075}
+  - bayIndex: 14
+    sStart: 1998.7465
+    sEnd: 2024.7465
+    sCenter: 2011.7465
+    side: 1
+    width: 5.6
+    pocketLateralOffset: 1.85
+    maxVehicleClass: 4
+    centerPosition: {x: 990.9258, y: 277.1007, z: 1029.9037}
+    hillsideDirection: {x: 0.3008938, y: 0, z: -0.9536577}
+    tuckPath:
+    - s: 1998.7465
+      lateralOffset: 0
+      worldPosition: {x: 978.57996, y: 275.95044, z: 1025.9966}
+    - s: 2005.8965
+      lateralOffset: 1.332
+      worldPosition: {x: 985.77057, y: 276.58423, z: 1026.8788}
+    - s: 2011.7465
+      lateralOffset: 1.85
+      worldPosition: {x: 991.4824, y: 277.1007, z: 1028.1394}
+    - s: 2017.5964
+      lateralOffset: 1.332
+      worldPosition: {x: 996.88434, y: 277.61572, z: 1030.3867}
+    - s: 2024.7465
+      lateralOffset: 0
+      worldPosition: {x: 1003.27594, y: 278.2435, z: 1033.8033}
+  - bayIndex: 15
+    sStart: 2162.0295
+    sEnd: 2188.0295
+    sCenter: 2175.0295
+    side: 1
+    width: 5.6
+    pocketLateralOffset: 1.85
+    maxVehicleClass: 4
+    centerPosition: {x: 1137.5792, y: 291.7621, z: 1096.8583}
+    hillsideDirection: {x: 0.689089, y: 0, z: -0.7246768}
+    tuckPath:
+    - s: 2162.0295
+      lateralOffset: 0
+      worldPosition: {x: 1127.9194, y: 290.5124, z: 1088.2552}
+    - s: 2169.1794
+      lateralOffset: 1.332
+      worldPosition: {x: 1134.188, y: 291.19275, z: 1091.9093}
+    - s: 2175.0295
+      lateralOffset: 1.85
+      worldPosition: {x: 1138.854, y: 291.7621, z: 1095.5176}
+    - s: 2180.8796
+      lateralOffset: 1.332
+      worldPosition: {x: 1142.6848, y: 292.338, z: 1099.9885}
+    - s: 2188.0295
+      lateralOffset: 0
+      worldPosition: {x: 1146.6665, y: 293.04868, z: 1106.0607}
+  - bayIndex: 16
+    sStart: 2334.6062
+    sEnd: 2360.6062
+    sCenter: 2347.6062
+    side: -1
+    width: 5.6
+    pocketLateralOffset: 1.85
+    maxVehicleClass: 4
+    centerPosition: {x: 1105.1605, y: 293.38974, z: 1220.513}
+    hillsideDirection: {x: -0.41360208, y: 0, z: -0.91045773}
+    tuckPath:
+    - s: 2334.6062
+      lateralOffset: -0
+      worldPosition: {x: 1116.8884, y: 294.29376, z: 1214.9794}
+    - s: 2341.756
+      lateralOffset: -1.332
+      worldPosition: {x: 1109.8936, y: 293.79037, z: 1216.8602}
+    - s: 2347.6062
+      lateralOffset: -1.85
+      worldPosition: {x: 1104.3954, y: 293.38974, z: 1218.8286}
+    - s: 2353.4563
+      lateralOffset: -1.332
+      worldPosition: {x: 1099.2948, y: 293.00226, z: 1221.6781}
+    - s: 2360.6062
+      lateralOffset: -0
+      worldPosition: {x: 1093.2831, y: 292.54843, z: 1225.7238}
+  - bayIndex: 17
+    sStart: 2471.0586
+    sEnd: 2497.0586
+    sCenter: 2484.0586
+    side: -1
+    width: 5.6
+    pocketLateralOffset: 1.85
+    maxVehicleClass: 4
+    centerPosition: {x: 972.776, y: 282.78757, z: 1248.871}
+    hillsideDirection: {x: -0.11025451, y: 0, z: -0.9939034}
+    tuckPath:
+    - s: 2471.0586
+      lateralOffset: -0
+      worldPosition: {x: 985.6584, y: 283.75812, z: 1247.4191}
+    - s: 2478.2085
+      lateralOffset: -1.332
+      worldPosition: {x: 978.4231, y: 283.21802, z: 1246.9006}
+    - s: 2484.0586
+      lateralOffset: -1.85
+      worldPosition: {x: 972.572, y: 282.78757, z: 1247.0322}
+    - s: 2489.9087
+      lateralOffset: -1.332
+      worldPosition: {x: 966.8311, y: 282.368, z: 1248.1876}
+    - s: 2497.0586
+      lateralOffset: -0
+      worldPosition: {x: 959.8865, y: 281.87146, z: 1250.2913}
+  - bayIndex: 18
+    sStart: 2586.2466
+    sEnd: 2612.2466
+    sCenter: 2599.2466
+    side: 1
+    width: 5.6
+    pocketLateralOffset: 1.85
+    maxVehicleClass: 4
+    centerPosition: {x: 858.9636, y: 278.19086, z: 1265.2407}
+    hillsideDirection: {x: 0.22546944, y: -0, z: 0.97425026}
+    tuckPath:
+    - s: 2586.2466
+      lateralOffset: 0
+      worldPosition: {x: 871.6518, y: 278.1219, z: 1262.4868}
+    - s: 2593.3965
+      lateralOffset: 1.332
+      worldPosition: {x: 864.93134, y: 278.13043, z: 1265.2529}
+    - s: 2599.2466
+      lateralOffset: 1.85
+      worldPosition: {x: 859.38074, y: 278.19086, z: 1267.0431}
+    - s: 2605.0967
+      lateralOffset: 1.332
+      worldPosition: {x: 853.5404, y: 278.30188, z: 1267.8428}
+    - s: 2612.2466
+      lateralOffset: 0
+      worldPosition: {x: 846.2668, y: 278.5003, z: 1268.086}
+  - bayIndex: 19
+    sStart: 2715.208
+    sEnd: 2741.208
+    sCenter: 2728.208
+    side: -1
+    width: 5.6
+    pocketLateralOffset: 1.85
+    maxVehicleClass: 4
+    centerPosition: {x: 733.5786, y: 287.8125, z: 1293.4531}
+    hillsideDirection: {x: -0.28290296, y: 0, z: -0.9591485}
+    tuckPath:
+    - s: 2715.208
+      lateralOffset: -0
+      worldPosition: {x: 746.0165, y: 286.39798, z: 1289.981}
+    - s: 2722.358
+      lateralOffset: -1.332
+      worldPosition: {x: 738.80145, y: 287.16974, z: 1290.5658}
+    - s: 2728.208
+      lateralOffset: -1.85
+      worldPosition: {x: 733.05524, y: 287.8125, z: 1291.6787}
+    - s: 2734.058
+      lateralOffset: -1.332
+      worldPosition: {x: 727.61053, y: 288.46576, z: 1293.8705}
+    - s: 2741.208
+      lateralOffset: -0
+      worldPosition: {x: 721.2543, y: 289.27182, z: 1297.3245}
+  - bayIndex: 20
+    sStart: 2847.5142
+    sEnd: 2873.5142
+    sCenter: 2860.5142
+    side: -1
+    width: 5.6
+    pocketLateralOffset: 1.85
+    maxVehicleClass: 4
+    centerPosition: {x: 633.54114, y: 301.5116, z: 1371.6974}
+    hillsideDirection: {x: -0.9276775, y: 0, z: -0.37338254}
+    tuckPath:
+    - s: 2847.5142
+      lateralOffset: -0
+      worldPosition: {x: 639.28516, y: 300.3476, z: 1360.1044}
+    - s: 2854.664
+      lateralOffset: -1.332
+      worldPosition: {x: 634.7225, y: 301.00418, z: 1365.7877}
+    - s: 2860.5142
+      lateralOffset: -1.85
+      worldPosition: {x: 631.82495, y: 301.5116, z: 1371.0066}
+    - s: 2866.3643
+      lateralOffset: -1.332
+      worldPosition: {x: 630.3211, y: 301.9796, z: 1376.8145}
+    - s: 2873.5142
+      lateralOffset: -0
+      worldPosition: {x: 629.9959, y: 302.4723, z: 1384.1602}
+  - bayIndex: 21
+    sStart: 3015.894
+    sEnd: 3041.894
+    sCenter: 3028.894
+    side: -1
+    width: 5.6
+    pocketLateralOffset: 1.85
+    maxVehicleClass: 4
+    centerPosition: {x: 748.46765, y: 299.3844, z: 1467.036}
+    hillsideDirection: {x: -0.18005937, y: -0, z: 0.98365575}
+    tuckPath:
+    - s: 3015.894
+      lateralOffset: -0
+      worldPosition: {x: 735.74713, y: 298.48938, z: 1464.4471}
+    - s: 3023.044
+      lateralOffset: -1.332
+      worldPosition: {x: 742.46515, y: 298.96378, z: 1467.241}
+    - s: 3028.894
+      lateralOffset: -1.85
+      worldPosition: {x: 748.1345, y: 299.3844, z: 1468.8557}
+    - s: 3034.7441
+      lateralOffset: -1.332
+      worldPosition: {x: 754.00165, y: 299.82993, z: 1469.3564}
+    - s: 3041.894
+      lateralOffset: -0
+      worldPosition: {x: 761.2462, y: 300.40253, z: 1469.157}
+  - bayIndex: 22
+    sStart: 3146.856
+    sEnd: 3172.856
+    sCenter: 3159.856
+    side: -1
+    width: 5.6
+    pocketLateralOffset: 1.85
+    maxVehicleClass: 4
+    centerPosition: {x: 878.1813, y: 312.1116, z: 1478.8068}
+    hillsideDirection: {x: -0.05654537, y: -0, z: 0.99840003}
+    tuckPath:
+    - s: 3146.856
+      lateralOffset: -0
+      worldPosition: {x: 865.276, y: 310.73996, z: 1478.0796}
+    - s: 3154.0059
+      lateralOffset: -1.332
+      worldPosition: {x: 872.298, y: 311.49457, z: 1479.809}
+    - s: 3159.856
+      lateralOffset: -1.85
+      worldPosition: {x: 878.07666, y: 312.1116, z: 1480.6538}
+    - s: 3165.706
+      lateralOffset: -1.332
+      worldPosition: {x: 883.9118, y: 312.7273, z: 1480.4675}
+    - s: 3172.856
+      lateralOffset: -0
+      worldPosition: {x: 891.08826, y: 313.47766, z: 1479.5503}
+  - bayIndex: 23
+    sStart: 3288.5356
+    sEnd: 3314.5356
+    sCenter: 3301.5356
+    side: -1
+    width: 5.6
+    pocketLateralOffset: 1.85
+    maxVehicleClass: 4
+    centerPosition: {x: 1018.7891, y: 325.63147, z: 1489.3995}
+    hillsideDirection: {x: -0.049583856, y: -0, z: 0.99877}
+    tuckPath:
+    - s: 3288.5356
+      lateralOffset: -0
+      worldPosition: {x: 1005.85956, y: 324.48474, z: 1488.7086}
+    - s: 3295.6855
+      lateralOffset: -1.332
+      worldPosition: {x: 1012.90027, y: 325.11594, z: 1490.4315}
+    - s: 3301.5356
+      lateralOffset: -1.85
+      worldPosition: {x: 1018.6974, y: 325.63147, z: 1491.2473}
+    - s: 3307.3857
+      lateralOffset: -1.332
+      worldPosition: {x: 1024.5437, y: 326.14618, z: 1491.0104}
+    - s: 3314.5356
+      lateralOffset: -0
+      worldPosition: {x: 1031.7335, y: 326.776, z: 1490.0033}
+  - bayIndex: 24
+    sStart: 3406.2854
+    sEnd: 3432.2854
+    sCenter: 3419.2854
+    side: 1
+    width: 5.6
+    pocketLateralOffset: 1.85
+    maxVehicleClass: 4
+    centerPosition: {x: 1135.966, y: 335.99854, z: 1494.8916}
+    hillsideDirection: {x: 0.07204285, y: 0, z: -0.99740154}
+    tuckPath:
+    - s: 3406.2854
+      lateralOffset: 0
+      worldPosition: {x: 1123.0399, y: 334.84387, z: 1494.0345}
+    - s: 3413.4353
+      lateralOffset: 1.332
+      worldPosition: {x: 1130.2351, y: 335.4779, z: 1493.1584}
+    - s: 3419.2854
+      lateralOffset: 1.85
+      worldPosition: {x: 1136.0992, y: 335.99854, z: 1493.0464}
+    - s: 3425.1355
+      lateralOffset: 1.332
+      worldPosition: {x: 1141.8827, y: 336.52002, z: 1494.001}
+    - s: 3432.2854
+      lateralOffset: 0
+      worldPosition: {x: 1148.85, y: 337.15652, z: 1495.9121}
+  - bayIndex: 25
+    sStart: 3525.9424
+    sEnd: 3551.9424
+    sCenter: 3538.9424
+    side: 1
+    width: 5.6
+    pocketLateralOffset: 1.85
+    maxVehicleClass: 4
+    centerPosition: {x: 1251.2163, y: 347.0024, z: 1520.8335}
+    hillsideDirection: {x: 0.49032563, y: 0, z: -0.87153935}
+    tuckPath:
+    - s: 3525.9424
+      lateralOffset: 0
+      worldPosition: {x: 1239.7194, y: 345.8214, z: 1514.8663}
+    - s: 3533.0923
+      lateralOffset: 1.332
+      worldPosition: {x: 1246.7117, y: 346.48718, z: 1516.8721}
+    - s: 3538.9424
+      lateralOffset: 1.85
+      worldPosition: {x: 1252.1234, y: 347.0024, z: 1519.2212}
+    - s: 3544.7925
+      lateralOffset: 1.332
+      worldPosition: {x: 1256.9412, y: 347.49622, z: 1522.6266}
+    - s: 3551.9424
+      lateralOffset: 0
+      worldPosition: {x: 1262.2897, y: 348.07678, z: 1527.5585}
+  - bayIndex: 26
+    sStart: 3669.1448
+    sEnd: 3695.1448
+    sCenter: 3682.1448
+    side: 1
+    width: 5.6
+    pocketLateralOffset: 1.85
+    maxVehicleClass: 4
+    centerPosition: {x: 1268.0203, y: 360.88977, z: 1624.6843}
+    hillsideDirection: {x: 0.5759047, y: -0, z: 0.8175168}
+    tuckPath:
+    - s: 3669.1448
+      lateralOffset: 0
+      worldPosition: {x: 1278.394, y: 359.78632, z: 1616.9207}
+    - s: 3676.2947
+      lateralOffset: 1.332
+      worldPosition: {x: 1273.5447, y: 360.41724, z: 1622.3344}
+    - s: 3682.1448
+      lateralOffset: 1.85
+      worldPosition: {x: 1269.0857, y: 360.88977, z: 1626.1968}
+    - s: 3687.9949
+      lateralOffset: 1.332
+      worldPosition: {x: 1263.9587, y: 361.3203, z: 1629.0946}
+    - s: 3695.1448
+      lateralOffset: 0
+      worldPosition: {x: 1257.2461, y: 361.78763, z: 1631.8975}
+  - bayIndex: 27
+    sStart: 3798.952
+    sEnd: 3824.952
+    sCenter: 3811.952
+    side: 1
+    width: 5.6
+    pocketLateralOffset: 1.85
+    maxVehicleClass: 4
+    centerPosition: {x: 1146.963, y: 358.94653, z: 1665.7288}
+    hillsideDirection: {x: 0.14164495, y: -0, z: 0.9899175}
+    tuckPath:
+    - s: 3798.952
+      lateralOffset: 0
+      worldPosition: {x: 1159.7991, y: 359.8281, z: 1663.8861}
+    - s: 3806.1018
+      lateralOffset: 1.332
+      worldPosition: {x: 1152.9266, y: 359.3503, z: 1666.2219}
+    - s: 3811.952
+      lateralOffset: 1.85
+      worldPosition: {x: 1147.2251, y: 358.94653, z: 1667.56}
+    - s: 3817.802
+      lateralOffset: 1.332
+      worldPosition: {x: 1141.3763, y: 358.53177, z: 1667.8782}
+    - s: 3824.952
+      lateralOffset: 0
+      worldPosition: {x: 1134.1328, y: 358.01205, z: 1667.5968}
+  - bayIndex: 28
+    sStart: 3914.3318
+    sEnd: 3940.3318
+    sCenter: 3927.3318
+    side: -1
+    width: 5.6
+    pocketLateralOffset: 1.85
+    maxVehicleClass: 4
+    centerPosition: {x: 1043.8699, y: 350.14874, z: 1707.506}
+    hillsideDirection: {x: -0.81100047, y: 0, z: -0.5850456}
+    tuckPath:
+    - s: 3914.3318
+      lateralOffset: -0
+      worldPosition: {x: 1052.0966, y: 351.11765, z: 1697.4937}
+    - s: 3921.4817
+      lateralOffset: -1.332
+      worldPosition: {x: 1046.3801, y: 350.58746, z: 1702.0323}
+    - s: 3927.3318
+      lateralOffset: -1.85
+      worldPosition: {x: 1042.3695, y: 350.14874, z: 1706.4237}
+    - s: 3933.182
+      lateralOffset: -1.332
+      worldPosition: {x: 1039.4675, y: 349.7117, z: 1711.6161}
+    - s: 3940.3318
+      lateralOffset: -0
+      worldPosition: {x: 1036.9696, y: 349.18903, z: 1718.4747}
+  - bayIndex: 29
+    sStart: 4061.8774
+    sEnd: 4087.8774
+    sCenter: 4074.8774
+    side: -1
+    width: 5.6
+    pocketLateralOffset: 1.85
+    maxVehicleClass: 4
+    centerPosition: {x: 1113.0157, y: 355.8578, z: 1797.6514}
+    hillsideDirection: {x: -0.21111234, y: -0, z: 0.9774618}
+    tuckPath:
+    - s: 4061.8774
+      lateralOffset: -0
+      worldPosition: {x: 1100.4272, y: 354.6037, z: 1794.6616}
+    - s: 4069.0273
+      lateralOffset: -1.332
+      worldPosition: {x: 1107.0297, y: 355.29547, z: 1797.6665}
+    - s: 4074.8774
+      lateralOffset: -1.85
+      worldPosition: {x: 1112.6252, y: 355.8578, z: 1799.4597}
+    - s: 4080.7275
+      lateralOffset: -1.332
+      worldPosition: {x: 1118.464, y: 356.41562, z: 1800.1362}
+    - s: 4087.8774
+      lateralOffset: -0
+      worldPosition: {x: 1125.7258, y: 357.08942, z: 1800.126}
+  - bayIndex: 30
+    sStart: 4220.724
+    sEnd: 4246.724
+    sCenter: 4233.724
+    side: -1
+    width: 5.6
+    pocketLateralOffset: 1.85
+    maxVehicleClass: 4
+    centerPosition: {x: 1270.3463, y: 370.31805, z: 1794.4463}
+    hillsideDirection: {x: 0.13922468, y: -0, z: 0.99026084}
+    tuckPath:
+    - s: 4220.724
+      lateralOffset: -0
+      worldPosition: {x: 1257.5143, y: 369.16202, z: 1796.1923}
+    - s: 4227.874
+      lateralOffset: -1.332
+      worldPosition: {x: 1264.7568, y: 369.79834, z: 1796.5658}
+    - s: 4233.724
+      lateralOffset: -1.85
+      worldPosition: {x: 1270.6039, y: 370.31805, z: 1796.2783}
+    - s: 4239.574
+      lateralOffset: -1.332
+      worldPosition: {x: 1276.3081, y: 370.83792, z: 1794.9424}
+    - s: 4246.724
+      lateralOffset: -0
+      worldPosition: {x: 1283.1687, y: 371.47305, z: 1792.5916}
+  - bayIndex: 31
+    sStart: 4394.628
+    sEnd: 4420.628
+    sCenter: 4407.628
+    side: 1
+    width: 5.6
+    pocketLateralOffset: 1.85
+    maxVehicleClass: 4
+    centerPosition: {x: 1441.0214, y: 385.87268, z: 1765.076}
+    hillsideDirection: {x: -0.2106459, y: 0, z: -0.9775624}
+    tuckPath:
+    - s: 4394.628
+      lateralOffset: 0
+      worldPosition: {x: 1428.3588, y: 384.70154, z: 1767.751}
+    - s: 4401.778
+      lateralOffset: 1.332
+      worldPosition: {x: 1435.0308, y: 385.344, z: 1764.9938}
+    - s: 4407.628
+      lateralOffset: 1.85
+      worldPosition: {x: 1440.6317, y: 385.87268, z: 1763.2676}
+    - s: 4413.478
+      lateralOffset: 1.332
+      worldPosition: {x: 1446.414, y: 386.39816, z: 1762.5415}
+    - s: 4420.628
+      lateralOffset: 0
+      worldPosition: {x: 1453.6758, y: 387.04428, z: 1762.3013}
+  - bayIndex: 32
+    sStart: 4552.888
+    sEnd: 4578.888
+    sCenter: 4565.888
+    side: -1
+    width: 5.6
+    pocketLateralOffset: 1.85
+    maxVehicleClass: 4
+    centerPosition: {x: 1594.0354, y: 400.08707, z: 1727.4612}
+    hillsideDirection: {x: 0.25610325, y: -0, z: 0.9666494}
+    tuckPath:
+    - s: 4552.888
+      lateralOffset: -0
+      worldPosition: {x: 1581.553, y: 398.92484, z: 1730.7568}
+    - s: 4560.038
+      lateralOffset: -1.332
+      worldPosition: {x: 1588.7744, y: 399.56552, z: 1730.2308}
+    - s: 4565.888
+      lateralOffset: -1.85
+      worldPosition: {x: 1594.5092, y: 400.08707, z: 1729.2495}
+    - s: 4571.7383
+      lateralOffset: -1.332
+      worldPosition: {x: 1600.0459, y: 400.61493, z: 1727.2446}
+    - s: 4578.888
+      lateralOffset: -0
+      worldPosition: {x: 1606.5745, y: 401.25488, z: 1724.1292}
+--- !u!4 &1021343795
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1021343791}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1021984414
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -155450,3 +156410,4 @@ SceneRoots:
   - {fileID: 1672347745}
   - {fileID: 443421697}
   - {fileID: 1134911570}
+  - {fileID: 1021343795}

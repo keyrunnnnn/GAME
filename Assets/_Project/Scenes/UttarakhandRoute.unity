@@ -53682,6 +53682,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HillDrive.Vehicle.CarCustomizationApplier
   bodyMaterial: {fileID: 2100000, guid: 029ffc4cbbadd2b419e4fd33c5eda7ae, type: 2}
   carController: {fileID: 179789193}
+  vehicleIdOverride: 
 --- !u!114 &179789200
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -177143,6 +177144,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HillDrive.Vehicle.CarCustomizationApplier
   bodyMaterial: {fileID: 2100000, guid: 029ffc4cbbadd2b419e4fd33c5eda7ae, type: 2}
   carController: {fileID: 552867973}
+  vehicleIdOverride: 
 --- !u!114 &552867980
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -280543,6 +280545,7 @@ MonoBehaviour:
   - {fileID: 4052495360293087955, guid: e8577f9a24a8ec3439510a5f6f008e90, type: 3}
   - {fileID: 8574583419427876899, guid: a4f291d6e8a34b3499d30286aa8b4549, type: 3}
   - {fileID: 8835947210850044317, guid: d13c3d56b2653954bbbabb2102e7132e, type: 3}
+  mapTrafficConfig: {fileID: 11400000, guid: 95bc2b9f827ecaf4395341d0a062df1b, type: 2}
   maxActiveVehicles: 8
   minSpawnAhead: 65
   maxSpawnAhead: 155
@@ -402458,6 +402461,7 @@ GameObject:
   - component: {fileID: 1318510694}
   - component: {fileID: 1318510695}
   - component: {fileID: 1318510696}
+  - component: {fileID: 1318510697}
   m_Layer: 0
   m_Name: GameSystems
   m_TagString: Untagged
@@ -404000,6 +404004,25 @@ MonoBehaviour:
     - s: 7277.847
       lateralOffset: 0
       worldPosition: {x: 2174.3213, y: 426.0689, z: 1622.4056}
+--- !u!114 &1318510697
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1318510693}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91db7f53b905d8c4681cb06a435be8bc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HillDrive.Gameplay.Traffic.PassingBayRegistry
+  roadSpline: {fileID: 0}
+  mountainTerrain: {fileID: 0}
+  bayIntervalMeters: 190
+  bayStartOffsetMeters: 20
+  bayEndOffsetMeters: 65
+  bayWidth: 5.5
+  cachedBays: []
 --- !u!1 &1318608259
 GameObject:
   m_ObjectHideFlags: 0

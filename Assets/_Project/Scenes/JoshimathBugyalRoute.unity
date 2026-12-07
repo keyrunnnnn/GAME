@@ -33063,10 +33063,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 766499d55523d094e82784469a3750ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HillDrive.Gameplay.Traffic.EncounterDirector
-  roadData: {fileID: 0}
+  roadData: {fileID: 1442612750}
   playerCar: {fileID: 0}
   hornAudioClip: {fileID: 0}
   trafficPrefabs: []
+  mapTrafficConfig: {fileID: 0}
   maxActiveVehicles: 8
   minSpawnAhead: 65
   maxSpawnAhead: 155

@@ -18,6 +18,7 @@ namespace HillDrive.Gameplay.Traffic
         [SerializeField] private CarController playerCar;
         [SerializeField] private AudioClip hornAudioClip;
         [SerializeField] private GameObject[] trafficPrefabs;
+        [SerializeField] private MapTrafficConfigSO mapTrafficConfig;
 
         [Header("Streaming & Pool Bounds")]
         [SerializeField] private int maxActiveVehicles = 8;
@@ -45,8 +46,19 @@ namespace HillDrive.Gameplay.Traffic
 
         private void Awake()
         {
+            ApplyTrafficConfig();
             RetireLegacyTrafficManager();
             EnsureDependencies();
+        }
+
+        public void ApplyTrafficConfig()
+        {
+            if (mapTrafficConfig == null) return;
+            maxActiveVehicles = Mathf.Max(1, Mathf.RoundToInt(mapTrafficConfig.maxActiveTraffic * mapTrafficConfig.trafficDensity));
+            oncomingProbability = Mathf.Clamp01(mapTrafficConfig.oncomingPercentage);
+            defaultCruiseSpeedMs = ((mapTrafficConfig.minSpeedKmh + mapTrafficConfig.maxSpeedKmh) * 0.5f) / 3.6f;
+            maxSpawnAhead = Mathf.Max(minSpawnAhead + 20f, mapTrafficConfig.spawnDistanceMeters);
+            despawnDistance = Mathf.Max(maxSpawnAhead + 30f, mapTrafficConfig.despawnDistanceMeters);
         }
 
         private void Start()
