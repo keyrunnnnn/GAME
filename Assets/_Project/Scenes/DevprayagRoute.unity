@@ -23737,6 +23737,67 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7930986602852903417, guid: ada7c29e6dff8544da00c4dabddb4082, type: 3}
   m_PrefabInstance: {fileID: 774339267}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &779991200
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 779991202}
+  - component: {fileID: 779991201}
+  m_Layer: 0
+  m_Name: HimalayanAmbienceController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &779991201
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 779991200}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4cf126ff73a55394e8d5e8d4466e4aea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HillDrive.Environment.HimalayanAmbienceController
+  windLoopClip: {fileID: 0}
+  birdsLoopClip: {fileID: 0}
+  riverRumbleClip: {fileID: 0}
+  shoulderCrunchClip: {fileID: 0}
+  edgeWarningClip: {fileID: 0}
+  car: {fileID: 0}
+  surfaceDetector: {fileID: 0}
+  riverMaxAltitude: 110
+  riverCutoffAltitude: 185
+  windMaxAltitude: 280
+  windMinAltitude: 100
+  birdsMaxAltitude: 215
+  maxWindVolume: 0.65
+  maxBirdsVolume: 0.4
+  maxRiverVolume: 0.55
+  maxShoulderCrunchVolume: 0.45
+  edgeWarningVolume: 0.7
+--- !u!4 &779991202
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 779991200}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &780543980
 GameObject:
   m_ObjectHideFlags: 0
@@ -62283,3 +62344,4 @@ SceneRoots:
   - {fileID: 909704673}
   - {fileID: 760402904}
   - {fileID: 1268223897}
+  - {fileID: 779991202}

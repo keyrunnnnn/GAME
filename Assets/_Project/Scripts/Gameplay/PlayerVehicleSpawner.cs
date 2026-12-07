@@ -134,6 +134,9 @@ namespace HillDrive.Gameplay
             if (targetCar.GetComponent<CarContactShadow>() == null)
                 targetCar.gameObject.AddComponent<CarContactShadow>();
 
+            if (targetCar.GetComponent<HillDrive.Audio.VehicleAudioController>() == null)
+                targetCar.gameObject.AddComponent<HillDrive.Audio.VehicleAudioController>();
+
             var carSpec = VehicleCatalog.LoadCarSpec(specId);
             if (carSpec != null)
             {

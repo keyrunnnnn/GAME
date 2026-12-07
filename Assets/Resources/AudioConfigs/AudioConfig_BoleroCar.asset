@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a02e2a58395dbd248a02ccd29eabf778, type: 3}
+  m_Name: AudioConfig_BoleroCar
+  m_EditorClassIdentifier: Assembly-CSharp::HillDrive.Audio.VehicleAudioConfigSO
+  carId: BoleroCar
+  characterType: 1
+  usesGenericPlaceholderClip: 1
+  idleRpm: 750
+  maxRpm: 4600
+  minPitch: 0.68
+  maxPitch: 1.75
+  engineVolume: 0.82
+  throttleLoadBoost: 0.18
+  idleOrLowClip: {fileID: 8300000, guid: cfcf671b915345840ad91fee4ee6f1af, type: 3}
+  highRpmClip: {fileID: 0}
+  ignitionClip: {fileID: 8300000, guid: 290a82b79aa59714f9e36ca1ebadcf52, type: 3}
+  gearShiftClip: {fileID: 8300000, guid: 8935505a83a6b064d9dda3d6ec0a36d6, type: 3}
+  brakeSkidClip: {fileID: 8300000, guid: 9d722f34c7bf0e14db897c5003764e63, type: 3}
+  gravelDirtClip: {fileID: 8300000, guid: c9d2190daa9f24c4db8af9203a797900, type: 3}
+  hornClip: {fileID: 8300000, guid: c4d6c9e5978eead49bc9870d9928993d, type: 3}
