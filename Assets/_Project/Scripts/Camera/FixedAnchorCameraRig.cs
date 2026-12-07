@@ -27,6 +27,31 @@ namespace HillDrive.CameraSystem
         public void SetTarget(CarController target)
         {
             targetCar = target;
+            if (targetCar == null) return;
+
+            var renderers = targetCar.GetComponentsInChildren<Renderer>(true);
+            if (renderers != null && renderers.Length > 0)
+            {
+                Bounds localBounds = new Bounds(Vector3.zero, Vector3.zero);
+                bool hasBounds = false;
+                Transform carT = targetCar.transform;
+                for (int i = 0; i < renderers.Length; i++)
+                {
+                    if (renderers[i] == null) continue;
+                    Vector3 localCenter = carT.InverseTransformPoint(renderers[i].bounds.center);
+                    Vector3 ext = renderers[i].bounds.extents;
+                    Bounds rb = new Bounds(localCenter, ext * 2f);
+                    if (!hasBounds) { localBounds = rb; hasBounds = true; }
+                    else localBounds.Encapsulate(rb);
+                }
+
+                if (hasBounds)
+                {
+                    float eyeY = Mathf.Clamp(localBounds.max.y * 0.78f, 1.15f, 1.72f);
+                    float eyeZ = Mathf.Clamp(localBounds.max.z * 0.42f, 0.72f, 1.25f);
+                    localAnchorOffset = new Vector3(0f, eyeY, eyeZ);
+                }
+            }
         }
 
         public void Configure(CarController target, Vector3 anchorOffset, Vector3 eulerOffset, float fovBase, float fovMax)

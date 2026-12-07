@@ -62,6 +62,7 @@ namespace HillDrive.InputSystem
         private const string SensPrefKey = "HillDrive_SteerSens";
         private float _sensitivityMultiplier = 1f;
         private float _buttonSteerSmooth;
+        private float _smoothedSteer;
 
         public float SensitivityMultiplier => _sensitivityMultiplier;
         public SteeringControlMode CurrentSteerMode => steerMode;
@@ -242,7 +243,14 @@ namespace HillDrive.InputSystem
                 }
             }
 
-            targetCar.SetInputs(steer, throttle, brake, handbrake);
+            // Speed-dependent steering damping + smoothing for mobile touch/tilt
+            float speedT = Mathf.Clamp01((targetCar.SpeedKmh - 25f) / 75f);
+            float speedDamp = Mathf.Lerp(1.0f, 0.68f, speedT);
+            float targetSteer = Mathf.Clamp(steer * speedDamp, -1f, 1f);
+            float smoothRate = Mathf.Lerp(10f, 16f, Mathf.Clamp01((_sensitivityMultiplier - 0.5f) / 1.3f));
+            _smoothedSteer = Mathf.MoveTowards(_smoothedSteer, targetSteer, Time.deltaTime * smoothRate);
+
+            targetCar.SetInputs(_smoothedSteer, throttle, brake, handbrake);
         }
 
         private float ReadSteerInput()
