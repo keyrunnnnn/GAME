@@ -240,6 +240,20 @@ namespace HillDrive.Gameplay
                         HillDrive.Core.GameSettings.MarkDirty();
                         HillDrive.Core.GameSettings.FlushIfDirty("Summit");
                         OnSummitCompleted?.Invoke(ElapsedSeconds, isNewBest);
+
+                        var prog = HillDrive.Progression.PlayerProgressionManager.Instance;
+                        if (prog != null)
+                        {
+                            int earnedCoins = 100 + LastEarnedStars * 50;
+                            int earnedXp = 150 + LastEarnedStars * 50;
+                            prog.AddCoins(earnedCoins);
+                            prog.AddXP(earnedXp);
+                            prog.AddDriveStats(TotalDistanceMeters / 1000f, ElapsedSeconds);
+                        }
+                        HillDrive.Progression.MissionManager.Instance?.RecordRouteCompleted(
+                            UnityEngine.SceneManagement.SceneManager.GetActiveScene().name,
+                            ElapsedSeconds,
+                            RespawnCount);
                     }
                 }
             }
