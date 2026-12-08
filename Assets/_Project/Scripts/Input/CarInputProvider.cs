@@ -78,8 +78,22 @@ namespace HillDrive.InputSystem
         private void Start()
         {
             ApplySteeringSideLayout();
+            PositionHornOppositeSteering(PlayerPrefs.GetInt(SteerSidePrefKey, 0));
             UpdateControlVisuals();
             EnableAccelerometerIfNeeded();
+        }
+
+        private void PositionHornOppositeSteering(int steerSide)
+        {
+            if (hornButton == null) return;
+            var rt = hornButton.GetComponent<RectTransform>();
+            if (rt == null) return;
+            // Place horn on the opposite side of steering (steerSide 0 = Right -> Horn on Left; 1 = Left -> Horn on Right)
+            bool hornOnLeft = (steerSide == 0);
+            rt.anchorMin = new Vector2(hornOnLeft ? 0f : 1f, 0f);
+            rt.anchorMax = new Vector2(hornOnLeft ? 0f : 1f, 0f);
+            rt.pivot = new Vector2(0.5f, 0.5f);
+            rt.anchoredPosition = new Vector2(hornOnLeft ? 130f : -130f, 430f);
         }
 
         public void ApplySteeringSideLayout()
