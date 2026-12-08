@@ -1,6 +1,6 @@
 # 01. Architecture & Script Inventory
 
-**Last Updated:** 2026-12-08 (`feature/complete-game-upgrade-pass`, commit `203cf52`)
+**Last Updated:** 2026-12-08 (`fix/autopilot-all-v2`)
 
 ## 1. Script Inventory by System
 

@@ -1,6 +1,6 @@
 # 02. Vehicle Physics & Wheel Synchronization
 
-**Last Updated:** 2026-12-08 (`feature/full-autopilot-stabilization`, commit `17ff670`)
+**Last Updated:** 2026-12-08 (`fix/autopilot-all-v2`) — `CarController.cs` reduced to `855` lines after removing dead legacy drivetrain block (`A1`).
 
 ## 1. `Rigidbody` & Project Physics Settings
 - **Project Time (`ProjectSettings/TimeManager.asset`):** `Fixed Timestep = 0.02 s` (`50 Hz`), `Maximum Allowed Timestep = 0.3333 s`.

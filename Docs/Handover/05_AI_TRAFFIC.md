@@ -1,6 +1,6 @@
 # 05 — Unified AI Traffic & Roadside Obstacles
 
-**Last Updated:** 2026-12-08 (`feature/full-autopilot-stabilization`, commit `17ff670`)
+**Last Updated:** 2026-12-08 (`fix/autopilot-all-v2`) — Traffic config untouched.
 
 **Status Summary:**
 - **Unified Kinematic Traffic Architecture (`EncounterDirector` + `KinematicTrafficAgent` + `RoadData` + `PassingBayRegistry` + `MapTrafficConfigSO`):** **`WORKING` across all 5 gameplay maps!**

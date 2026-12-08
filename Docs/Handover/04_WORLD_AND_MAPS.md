@@ -1,6 +1,6 @@
 # 04. World & Maps
 
-**Last Updated:** 2026-12-08 (`feature/full-autopilot-stabilization`, commit `17ff670`)
+**Last Updated:** 2026-12-08 (`fix/autopilot-all-v2`) — Environment prop `LODGroup`s added (`HillDrive`: `1,861`, `HaldwaniNainital`: `1,399`, `DevprayagRoute`: `225`, `UttarakhandRoute`: `0`).
 
 ## 1. All 5 Gameplay Maps (Verified in `EditorBuildSettings`)
 All 5 routes have `0` missing scripts, `0` broken materials (`Weather_RainVFX` & `Weather_SnowVFX` fixed with URP transparent particle materials), `0` `playOnAwake` audio leaks, `CarInputProvider` present, `10/10` grounded road spline raycasts, and `EncounterDirector` wired to its dedicated `MapTrafficConfigSO` + `Traffic_*.prefab` pool:

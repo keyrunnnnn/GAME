@@ -1,6 +1,6 @@
 # 09 — Known Issues, Resolved Defects & Next Roadmap
 
-**Last Updated:** 2026-12-08 (`feature/complete-game-upgrade-pass`, commit `203cf52`)
+**Last Updated:** 2026-12-08 (`fix/autopilot-all-v2`) — `PERF-001`, `PERF-002` (prefab scenes), `A1`, `A2`, `A3` resolved; `D1-D4`, `C1-C4`, `E2` remain open.
 
 ---
 

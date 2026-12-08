@@ -1,6 +1,6 @@
 # 10 — Assets, Placeholders & Test/Debug Guide
 
-**Last Updated:** 2026-12-08 (`feature/full-autopilot-stabilization`, commit `17ff670`)
+**Last Updated:** 2026-12-08 (`fix/autopilot-all-v2`) — `A2` (`Creta`, `Innova`, `SwiftDzire` archived to `RawModels_Archive/`), `A3` (6 legacy `CarSpecSO`s removed).
 
 ---
 

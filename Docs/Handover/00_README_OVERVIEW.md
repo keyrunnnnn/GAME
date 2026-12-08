@@ -1,7 +1,7 @@
 # 00. Project Overview — HillDrive: Uttarakhand
 
-**Last Updated:** 2026-12-08  
-**Active Branch / Baseline Commit:** `feature/complete-game-upgrade-pass` (`203cf52`)
+**Last Updated:** 2026-12-08 (`fix/autopilot-all-v2`)  
+**Active Branch / Baseline Commit:** `fix/autopilot-all-v2` (branched from `perf/perf-001-vehicle-decimation` @ `perf-001-done`)
 
 ## 1. Concept & Target Platform
 - **Game Concept:** 3D off-road hill-driving and expedition simulator set across 5 Himalayan mountain routes in Uttarakhand (`UttarakhandRoute`, `HaldwaniNainital`, `HillDrive`, `DevprayagRoute`, `JoshimathBugyalRoute`). Features steep climbs, hairpin switchbacks, soft shoulders, sheer cliff edges, river crossings, broken road patches, unified oncoming/same-direction mountain traffic, 13 drivable Indian/off-road vehicles, 9-category vehicle customization, progression/missions economy, and realistic vehicle systems (thermal brake fade, engine overheating, tyre pressure, snow chains, hill-start assist, and wheel chock).
@@ -14,7 +14,8 @@
   - Scripting Backend: IL2CPP (`ARM64`, `AndroidTargetArchitectures: ARM64`).
   - Min SDK: Android 8.0 (`API 26`); Target SDK: `API 36` / Automatic.
   - Color Space: Linear (`m_ActiveColorSpace: 1`).
-- **Automated Test Suite:** `9/9 Passed` in both EditMode and PlayMode (`Assets/_Project/Tests/EditMode/HillDriveCoreTests.cs`).
+- **Automated Test Suite:** `18/18 Passed` in both EditMode and PlayMode (`Assets/_Project/Tests/EditMode/HillDriveCoreTests.cs`).
+- **Recent Cleanups:** Completed `PERF-001` vehicle decimation (`10/10` high-poly vehicles reduced to `<= 64.3k` LOD0 tris and `<= 8` LOD0 MRs), `PERF-002` environment prop `LODGroup`s (`12` prefabs across `HillDrive`, `HaldwaniNainital`, `DevprayagRoute`), `A1` dead legacy drivetrain removal (`CarController.cs` `1005 -> 855` lines), `A2` raw model archival (`Creta`, `Innova`, `SwiftDzire` moved to `RawModels_Archive/`), and `A3` removal of 6 legacy duplicate `CarSpecSO` assets.
 
 ## 2. Scenes & Build Settings Order
 From `ProjectSettings/EditorBuildSettings.asset` (all 6 enabled; `0` missing scripts, `0` broken materials, `0` unintended `playOnAwake` audio sources across all 6 scenes):

@@ -1,12 +1,12 @@
 # Key Numeric Tunables, Paths & Verified Metrics
 
-**Last Updated:** 2026-12-08 (`feature/complete-game-upgrade-pass`, commit `203cf52`)
+**Last Updated:** 2026-12-08 (`fix/autopilot-all-v2`)
 
 | Category | Parameter / Constant | Current Value | File / Location |
 | :--- | :--- | :--- | :--- |
-| **Git / Branch** | Active Branch / Baseline | `feature/complete-game-upgrade-pass` (`203cf52`) | Repository HEAD |
+| **Git / Branch** | Active Branch / Baseline | `fix/autopilot-all-v2` (from `perf-001-done`) | Repository HEAD |
 | **Unity / Build** | Engine / URP / Backend | `6000.6.11f1` / URP `17.6.0` / IL2CPP ARM64 (API `26–36`) | `ProjectSettings/` |
-| **Tests** | Automated Suite | `9/9 Passed` (EditMode & PlayMode) | `Assets/_Project/Tests/EditMode/HillDriveCoreTests.cs` |
+| **Tests** | Automated Suite | `18/18 Passed` (EditMode & PlayMode) | `Assets/_Project/Tests/EditMode/HillDriveCoreTests.cs` |
 | **Physics / Time** | `Fixed Timestep` / Gravity | `0.02 s` (`50 Hz`) / `(0, -9.81, 0)` | `ProjectSettings/TimeManager.asset` |
 | **Drivetrain** | AWD Split / Brake / Handbrake | `45%` F / `55%` R, `3800 Nm` / `4500 Nm`, `ReverseButtonHeld` | `CarController.cs` |
 | **Steering** | Speed Damping / Smooth Rate | `1.0x` (`<=25 km/h`) → `0.68x` (`100 km/h`), `10–16` `MoveTowards` | `CarInputProvider.cs` |
