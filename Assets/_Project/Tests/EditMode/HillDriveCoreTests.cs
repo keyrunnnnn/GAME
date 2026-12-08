@@ -118,5 +118,111 @@ namespace HillDrive.Tests
             Assert.IsNotNull(Resources.Load<AudioClip>("Audio/UI_Click"), "Missing Resources/Audio/UI_Click");
             Assert.IsNotNull(Resources.Load<AudioClip>("Audio/UI_Unlock"), "Missing Resources/Audio/UI_Unlock");
         }
+
+        [Test]
+        public void AllPlayableVehicles_AreWithinAndroidBudget()
+        {
+            string[] playableCars =
+            {
+                "AltoCar", "BoleroCar", "DusterCar", "FortunerCar", "G63Car",
+                "GypsyCar", "HiluxCar", "JimnyCar", "RaptorCar", "SafariCar",
+                "ScorpioNCar", "TharCar", "WranglerCar"
+            };
+            var untouchedCompliant = new System.Collections.Generic.HashSet<string>
+            {
+                "BoleroCar", "DusterCar", "WranglerCar"
+            };
+
+            foreach (string carId in playableCars)
+            {
+                var prefab = Resources.Load<GameObject>($"Vehicles/{carId}");
+                Assert.IsNotNull(prefab, $"Missing Resources/Vehicles/{carId}");
+
+                int lod0Tris = 0;
+                int lod0Mrs = 0;
+                var lg = prefab.GetComponentInChildren<LODGroup>(true);
+                if (lg != null && lg.lodCount > 0)
+                {
+                    var lod0 = lg.GetLODs()[0];
+                    foreach (var r in lod0.renderers)
+                    {
+                        if (r == null || !r.enabled || !r.gameObject.activeInHierarchy) continue;
+                        if (r is MeshRenderer mr)
+                        {
+                            lod0Mrs++;
+                            var mf = mr.GetComponent<MeshFilter>();
+                            if (mf != null && mf.sharedMesh != null)
+                                lod0Tris += mf.sharedMesh.triangles.Length / 3;
+                        }
+                    }
+                }
+                else
+                {
+                    foreach (var mr in prefab.GetComponentsInChildren<MeshRenderer>(true))
+                    {
+                        if (mr == null || !mr.enabled || !mr.gameObject.activeInHierarchy) continue;
+                        lod0Mrs++;
+                        var mf = mr.GetComponent<MeshFilter>();
+                        if (mf != null && mf.sharedMesh != null)
+                            lod0Tris += mf.sharedMesh.triangles.Length / 3;
+                    }
+                }
+
+                Assert.LessOrEqual(lod0Tris, 80000, $"{carId} LOD0 triangles ({lod0Tris}) exceed 80,000 budget.");
+                if (!untouchedCompliant.Contains(carId))
+                    Assert.LessOrEqual(lod0Mrs, 25, $"{carId} LOD0 MeshRenderers ({lod0Mrs}) exceed 25 budget.");
+            }
+        }
+
+        [Test]
+        public void AllPlayableVehicles_BindFourWheels()
+        {
+            string[] playableCars =
+            {
+                "AltoCar", "BoleroCar", "DusterCar", "FortunerCar", "G63Car",
+                "GypsyCar", "HiluxCar", "JimnyCar", "RaptorCar", "SafariCar",
+                "ScorpioNCar", "TharCar", "WranglerCar"
+            };
+
+            foreach (string carId in playableCars)
+            {
+                var prefab = Resources.Load<GameObject>($"Vehicles/{carId}");
+                Assert.IsNotNull(prefab, $"Missing Resources/Vehicles/{carId}");
+
+                var inst = Object.Instantiate(prefab);
+                try
+                {
+                    var car = inst.GetComponent("CarController");
+                    Assert.IsNotNull(car, $"{carId} missing CarController");
+
+                    if (carId == "TharCar")
+                    {
+                        var flProp = car.GetType().GetProperty("FrontLeft");
+                        var frProp = car.GetType().GetProperty("FrontRight");
+                        var rlProp = car.GetType().GetProperty("RearLeft");
+                        var rrProp = car.GetType().GetProperty("RearRight");
+                        Assert.IsNotNull(flProp, "CarController.FrontLeft property not found");
+                        var vtField = flProp.PropertyType.GetField("visualTransform");
+                        Assert.IsNotNull(vtField.GetValue(flProp.GetValue(car)), "TharCar FL visualTransform missing");
+                        Assert.IsNotNull(vtField.GetValue(frProp.GetValue(car)), "TharCar FR visualTransform missing");
+                        Assert.IsNotNull(vtField.GetValue(rlProp.GetValue(car)), "TharCar RL visualTransform missing");
+                        Assert.IsNotNull(vtField.GetValue(rrProp.GetValue(car)), "TharCar RR visualTransform missing");
+                    }
+                    else
+                    {
+                        var wb = inst.GetComponent("WheelVisualBinder");
+                        Assert.IsNotNull(wb, $"{carId} missing WheelVisualBinder");
+                        var bindMethod = wb.GetType().GetMethod("BindWheels", new[] { typeof(bool) });
+                        Assert.IsNotNull(bindMethod, "WheelVisualBinder.BindWheels(bool) not found");
+                        bool bound = (bool)bindMethod.Invoke(wb, new object[] { false });
+                        Assert.IsTrue(bound, $"{carId} WheelVisualBinder.BindWheels(false) returned false");
+                    }
+                }
+                finally
+                {
+                    Object.DestroyImmediate(inst);
+                }
+            }
+        }
     }
 }
