@@ -87,44 +87,33 @@ namespace HillDrive.Editor
                 }
 
                 Matrix4x4 rootW2L = root.transform.worldToLocalMatrix;
-                Matrix4x4 vmW2L = vm.worldToLocalMatrix;
 
-                // 4. Build 4 single-MR multi-submesh wheels centered at their exact local wheel center
+                // 4. Combine & decimate ALL meshes into 1:1 metric root space BEFORE modifying VisualModel's transform
+                //    (Critical: some car prefabs have VisualModel scale = 0.01, 0.03, 89.9, 101.71 or rot = 180/270!)
                 string[] corners = { "FL", "FR", "RL", "RR" };
-                var newWheelRenderers = new List<Renderer>(4);
-                var newWheelTransforms = new Transform[4];
+                var wheelMeshes = new Mesh[4];
+                var wheelMatsArr = new Material[4][];
+                var wheelCentersInRoot = new Vector3[4];
 
                 for (int q = 0; q < 4; q++)
                 {
                     Bounds wb = ComputeLocalBoundsOfList(root.transform, wheelBuckets[q]);
                     Vector3 wheelCenterInRoot = wb.center;
-                    Vector3 wheelCenterInVm = vm.InverseTransformPoint(root.transform.TransformPoint(wheelCenterInRoot));
+                    wheelCentersInRoot[q] = wheelCenterInRoot;
 
-                    // Combine into local wheel space centered at wheelCenterInRoot
+                    // Combine into local wheel space centered at wheelCenterInRoot with exact 1:1 root scale & rotation
                     Matrix4x4 wheelWorldToLocal = Matrix4x4.TRS(root.transform.TransformPoint(wheelCenterInRoot), root.transform.rotation, Vector3.one).inverse;
                     var (combinedWheel, wheelMats) = CombineByMaterial(wheelBuckets[q], wheelWorldToLocal, $"{carId}_Wheel_{corners[q]}");
-                    Mesh decWheel = DecimateToTarget(combinedWheel, wheelTargetEach, preserveExactBounds: false);
+                    Mesh decWheel = DecimateToTarget(combinedWheel, wheelTargetEach, preserveExactBounds: true);
                     decWheel.name = $"{carId}_Wheel_{corners[q]}_LOD0";
 
                     string wPath = $"{outDir}/{carId}_Wheel_{corners[q]}.asset";
-                    Mesh savedWheel = SaveMeshAsset(decWheel, wPath, ModelImporterMeshCompression.Off);
-
-                    var wGo = new GameObject($"Wheel_{corners[q]}");
-                    wGo.transform.SetParent(vm, false);
-                    wGo.transform.localPosition = wheelCenterInVm;
-                    wGo.transform.localRotation = Quaternion.identity;
-                    wGo.transform.localScale = Vector3.one;
-                    var wMf = wGo.AddComponent<MeshFilter>();
-                    wMf.sharedMesh = savedWheel;
-                    var wMr = wGo.AddComponent<MeshRenderer>();
-                    wMr.sharedMaterials = wheelMats;
-
-                    newWheelRenderers.Add(wMr);
-                    newWheelTransforms[q] = wGo.transform;
+                    wheelMeshes[q] = SaveMeshAsset(decWheel, wPath, ModelImporterMeshCompression.Off);
+                    wheelMatsArr[q] = wheelMats;
                 }
 
-                // 5. Combine & decimate static Body into 3 LOD meshes (Body_LOD0, Body_LOD1, Body_LOD2)
-                var (combinedBody, bodyMats) = CombineByMaterial(bodyMrs, vmW2L, $"{carId}_Body");
+                // 5. Combine & decimate static Body into 3 LOD meshes in 1:1 metric root space
+                var (combinedBody, bodyMats) = CombineByMaterial(bodyMrs, rootW2L, $"{carId}_Body");
                 Mesh bodyLod0 = DecimateToTarget(combinedBody, bodyLod0Target, preserveExactBounds: true);
                 Mesh bodyLod1 = DecimateToTarget(combinedBody, bodyLod1Target, preserveExactBounds: false);
                 Mesh bodyLod2 = DecimateToTarget(combinedBody, bodyLod2Target, preserveExactBounds: false);
@@ -137,44 +126,61 @@ namespace HillDrive.Editor
                 Mesh savedLod1 = SaveMeshAsset(bodyLod1, $"{outDir}/{carId}_Body_LOD1.asset", ModelImporterMeshCompression.Medium);
                 Mesh savedLod2 = SaveMeshAsset(bodyLod2, $"{outDir}/{carId}_Body_LOD2.asset", ModelImporterMeshCompression.Medium);
 
-                var lod0Mr = CreateChildMeshObj(vm, "Body_LOD0", savedLod0, bodyMats);
-                var lod1Mr = CreateChildMeshObj(vm, "Body_LOD1", savedLod1, bodyMats);
-                var lod2Mr = CreateChildMeshObj(vm, "Body_LOD2", savedLod2, bodyMats);
+                // 6. Combine & save Light meshes in 1:1 metric root space BEFORE modifying VisualModel transform
+                var lightSpecs = PreparePreservedLightMeshes(root, rootW2L, lightSet, carId, outDir);
 
-                // 6. Preserve Light meshes cleanly (group into <= 4 named light children: Headlights, BrakeLights, ReverseLights, OtherLights)
-                var preservedLightMrs = BuildPreservedLightChildren(root, vm, vmW2L, lightSet, carId, outDir);
-
-                // 7. Clean up old high-poly raw visual children (while keeping our new optimized nodes + non-visual gameplay components!)
-                var keepSet = new HashSet<Transform> { vm, lod0Mr.transform, lod1Mr.transform, lod2Mr.transform };
-                foreach (var wt in newWheelTransforms) keepSet.Add(wt);
-                foreach (var lr in preservedLightMrs) keepSet.Add(lr.transform);
-
-                // Delete all old children of VisualModel that are not in keepSet
+                // 7. Delete ALL old raw visual children BEFORE resetting VisualModel to identity (1:1 metric space)
                 var toDelete = new List<GameObject>();
                 foreach (Transform ch in vm)
-                {
-                    if (!keepSet.Contains(ch))
-                        toDelete.Add(ch.gameObject);
-                }
+                    toDelete.Add(ch.gameObject);
+
                 if (isTharNative)
                 {
-                    // On TharCar, also clean old native visual meshes on root (keep WheelColliders, Audio, Lights, Headlight beams, VisualModel)
                     foreach (var mr in allMrs)
                     {
-                        if (mr != null && !keepSet.Contains(mr.transform) && !mr.transform.IsChildOf(vm))
+                        if (mr != null && !mr.transform.IsChildOf(vm))
                         {
-                            // Only destroy mesh components so we never destroy colliders/lights/audio on shared objects
                             var mf = mr.GetComponent<MeshFilter>();
                             UnityEngine.Object.DestroyImmediate(mr);
                             if (mf != null) UnityEngine.Object.DestroyImmediate(mf);
                         }
                     }
-                    // Bind native WheelVisuals on TharCar directly to our 4 clean Wheel_* transforms
-                    if (car != null)
-                        car.BindWheelVisuals(newWheelTransforms[0], newWheelTransforms[1], newWheelTransforms[2], newWheelTransforms[3]);
                 }
                 foreach (var go in toDelete)
                     UnityEngine.Object.DestroyImmediate(go);
+
+                // Normalize VisualModel to clean 1:1 identity transform so all baked root-space meshes align with 0.000m error
+                vm.localPosition = Vector3.zero;
+                vm.localRotation = Quaternion.identity;
+                vm.localScale = Vector3.one;
+
+                // Attach 4 clean single-MR multi-submesh wheels
+                var newWheelRenderers = new List<Renderer>(4);
+                var newWheelTransforms = new Transform[4];
+                for (int q = 0; q < 4; q++)
+                {
+                    var wGo = new GameObject($"Wheel_{corners[q]}");
+                    wGo.transform.SetParent(vm, false);
+                    wGo.transform.localPosition = wheelCentersInRoot[q];
+                    wGo.transform.localRotation = Quaternion.identity;
+                    wGo.transform.localScale = Vector3.one;
+                    wGo.AddComponent<MeshFilter>().sharedMesh = wheelMeshes[q];
+                    var wMr = wGo.AddComponent<MeshRenderer>();
+                    wMr.sharedMaterials = wheelMatsArr[q];
+                    newWheelRenderers.Add(wMr);
+                    newWheelTransforms[q] = wGo.transform;
+                }
+
+                // Attach Body LOD0/1/2
+                var lod0Mr = CreateChildMeshObj(vm, "Body_LOD0", savedLod0, bodyMats);
+                var lod1Mr = CreateChildMeshObj(vm, "Body_LOD1", savedLod1, bodyMats);
+                var lod2Mr = CreateChildMeshObj(vm, "Body_LOD2", savedLod2, bodyMats);
+
+                // Attach preserved Light children & rewire CarLightsController
+                var preservedLightMrs = AttachPreservedLightChildren(root, vm, lightSpecs);
+
+                if (isTharNative && car != null)
+                    car.BindWheelVisuals(newWheelTransforms[0], newWheelTransforms[1], newWheelTransforms[2], newWheelTransforms[3]);
 
                 // Reset WheelVisualBinder serialized bound state so it cleanly binds our 4 new Wheel_* pivots
                 var wvb = root.GetComponent<WheelVisualBinder>();
@@ -278,7 +284,14 @@ namespace HillDrive.Editor
             return set;
         }
 
-        private static List<Renderer> BuildPreservedLightChildren(GameObject root, Transform vm, Matrix4x4 vmW2L, HashSet<MeshRenderer> lightSet, string carId, string outDir)
+        private struct PreservedLightData
+        {
+            public Mesh headMesh; public Material[] headMats;
+            public Mesh brakeMesh; public Material[] brakeMats;
+            public Mesh revMesh; public Material[] revMats;
+        }
+
+        private static PreservedLightData PreparePreservedLightMeshes(GameObject root, Matrix4x4 rootW2L, HashSet<MeshRenderer> lightSet, string carId, string outDir)
         {
             var headList = new List<MeshRenderer>();
             var brakeList = new List<MeshRenderer>();
@@ -310,35 +323,54 @@ namespace HillDrive.Editor
                     headList.Add(mr);
             }
 
-            var result = new List<Renderer>();
-            Renderer headMr = null, brakeMr = null, revMr = null;
-
+            var data = new PreservedLightData();
             if (headList.Count > 0)
             {
-                var (m, mats) = CombineByMaterial(headList, vmW2L, $"{carId}_Headlights");
+                var (m, mats) = CombineByMaterial(headList, rootW2L, $"{carId}_Headlights");
                 m = DecimateToTarget(m, 1500, false);
-                var saved = SaveMeshAsset(m, $"{outDir}/{carId}_Headlights.asset", ModelImporterMeshCompression.Off);
-                headMr = CreateChildMeshObj(vm, "Headlight_Lenses", saved, mats);
-                result.Add(headMr);
+                data.headMesh = SaveMeshAsset(m, $"{outDir}/{carId}_Headlights.asset", ModelImporterMeshCompression.Off);
+                data.headMats = mats;
             }
             if (brakeList.Count > 0)
             {
-                var (m, mats) = CombineByMaterial(brakeList, vmW2L, $"{carId}_BrakeLights");
+                var (m, mats) = CombineByMaterial(brakeList, rootW2L, $"{carId}_BrakeLights");
                 m = DecimateToTarget(m, 1500, false);
-                var saved = SaveMeshAsset(m, $"{outDir}/{carId}_BrakeLights.asset", ModelImporterMeshCompression.Off);
-                brakeMr = CreateChildMeshObj(vm, "BrakeLight_Lenses", saved, mats);
-                result.Add(brakeMr);
+                data.brakeMesh = SaveMeshAsset(m, $"{outDir}/{carId}_BrakeLights.asset", ModelImporterMeshCompression.Off);
+                data.brakeMats = mats;
             }
             if (revList.Count > 0)
             {
-                var (m, mats) = CombineByMaterial(revList, vmW2L, $"{carId}_ReverseLights");
+                var (m, mats) = CombineByMaterial(revList, rootW2L, $"{carId}_ReverseLights");
                 m = DecimateToTarget(m, 800, false);
-                var saved = SaveMeshAsset(m, $"{outDir}/{carId}_ReverseLights.asset", ModelImporterMeshCompression.Off);
-                revMr = CreateChildMeshObj(vm, "ReverseLight_Lenses", saved, mats);
+                data.revMesh = SaveMeshAsset(m, $"{outDir}/{carId}_ReverseLights.asset", ModelImporterMeshCompression.Off);
+                data.revMats = mats;
+            }
+            return data;
+        }
+
+        private static List<Renderer> AttachPreservedLightChildren(GameObject root, Transform vm, PreservedLightData data)
+        {
+            var result = new List<Renderer>();
+            Renderer headMr = null, brakeMr = null, revMr = null;
+
+            if (data.headMesh != null)
+            {
+                headMr = CreateChildMeshObj(vm, "Headlight_Lenses", data.headMesh, data.headMats);
+                result.Add(headMr);
+            }
+            if (data.brakeMesh != null)
+            {
+                brakeMr = CreateChildMeshObj(vm, "BrakeLight_Lenses", data.brakeMesh, data.brakeMats);
+                result.Add(brakeMr);
+            }
+            if (data.revMesh != null)
+            {
+                revMr = CreateChildMeshObj(vm, "ReverseLight_Lenses", data.revMesh, data.revMats);
                 result.Add(revMr);
             }
 
             // Rewire CarLightsController serialized references cleanly if present
+            var lc = root.GetComponent<CarLightsController>();
             if (lc != null)
             {
                 var so = new SerializedObject(lc);
@@ -393,53 +425,79 @@ namespace HillDrive.Editor
             }
 
             float midZ = 0f;
-            if (car != null && car.FrontLeft.collider != null && car.RearLeft.collider != null)
-                midZ = (car.FrontLeft.collider.transform.localPosition.z + car.RearLeft.collider.transform.localPosition.z) * 0.5f;
+            Vector3[] wcPos = new Vector3[4];
+            bool hasWcs = car != null &&
+                          car.FrontLeft.collider != null && car.FrontRight.collider != null &&
+                          car.RearLeft.collider != null && car.RearRight.collider != null;
+            if (hasWcs)
+            {
+                wcPos[0] = root.transform.InverseTransformPoint(car.FrontLeft.collider.transform.position);
+                wcPos[1] = root.transform.InverseTransformPoint(car.FrontRight.collider.transform.position);
+                wcPos[2] = root.transform.InverseTransformPoint(car.RearLeft.collider.transform.position);
+                wcPos[3] = root.transform.InverseTransformPoint(car.RearRight.collider.transform.position);
+                midZ = (wcPos[0].z + wcPos[2].z) * 0.5f;
+            }
 
-            var named = new List<MeshRenderer>();
+            // Helper: checks if candidate mesh sits tightly inside a wheel hub volume near its WheelCollider
+            bool FitsWheelVolume(Vector3 lc, Vector3 ls, int q, float maxDx, float maxDz)
+            {
+                if (lc.y > 0.85f || ls.x > 0.80f || ls.y > 1.10f || ls.z > 1.10f) return false;
+                if (!hasWcs) return true;
+                return Mathf.Abs(lc.x - wcPos[q].x) <= maxDx && Mathf.Abs(lc.z - wcPos[q].z) <= maxDz;
+            }
+
+            // Pass 1: explicitly wheel-named renderers tightly near their quadrant WheelCollider
             foreach (var mr in allMrs)
             {
                 if (lightSet.Contains(mr)) continue;
                 string n = mr.name.ToLowerInvariant();
-                if (n.Contains("spare") || n.Contains("steering") || n.Contains("volante") || n.Contains("movsteer")) continue;
+                if (n.Contains("spare") || n.Contains("steering") || n.Contains("volante") || n.Contains("movsteer") ||
+                    n.Contains("well") || n.Contains("arch") || n.Contains("fender") || n.Contains("mud") ||
+                    n.Contains("flare") || n.Contains("guard") || n.Contains("liner") || n.Contains("caliper"))
+                    continue;
+
                 if (n.Contains("wheel") || n.Contains("tyre") || n.Contains("tire") || n.Contains("rim") || n.Contains("roda") || n.Contains("ruot"))
                 {
                     Vector3 lc = GetLocalCenter(root.transform, mr);
                     Vector3 ls = GetLocalSize(mr);
-                    if (lc.y < 0.85f && ls.x < 0.85f && ls.y < 1.15f && ls.z < 1.15f)
-                        named.Add(mr);
+                    int q = (lc.z >= midZ ? 0 : 2) + (lc.x >= 0f ? 1 : 0);
+                    if (FitsWheelVolume(lc, ls, q, 0.35f, 0.40f))
+                        buckets[q].Add(mr);
                 }
             }
 
-            foreach (var mr in named)
-            {
-                Vector3 lc = GetLocalCenter(root.transform, mr);
-                int q = (lc.z >= midZ ? 0 : 2) + (lc.x >= 0f ? 1 : 0);
-                buckets[q].Add(mr);
-            }
-
+            // Pass 2: for any empty quadrant, geometric proximity search strictly around that quadrant's WheelCollider
             bool all4 = buckets[0].Count > 0 && buckets[1].Count > 0 && buckets[2].Count > 0 && buckets[3].Count > 0;
             if (!all4)
             {
-                foreach (var mr in allMrs)
+                for (int pass = 0; pass < 2 && !all4; pass++)
                 {
-                    if (lightSet.Contains(mr)) continue;
-                    string n = mr.name.ToLowerInvariant();
-                    if (n.Contains("door") || n.Contains("mirror") || n.Contains("light") || n.Contains("glass") ||
-                        n.Contains("seat") || n.Contains("bumper") || n.Contains("bonnet") || n.Contains("boot") ||
-                        n.Contains("steering") || n.Contains("volante") || n.Contains("spare") || n.Contains("exhaust") ||
-                        n.Contains("chassis") || n.Contains("body") || n.Contains("interior") || n.Contains("roof"))
-                        continue;
-
-                    Vector3 lc = GetLocalCenter(root.transform, mr);
-                    Vector3 ls = GetLocalSize(mr);
-                    if (ls.x < 0.85f && ls.y < 1.15f && ls.z < 1.15f &&
-                        lc.y > 0.05f && lc.y < 0.85f &&
-                        Mathf.Abs(lc.x) > 0.45f && Mathf.Abs(lc.z - midZ) > 0.55f)
+                    float maxDx = pass == 0 ? 0.35f : 0.50f;
+                    float maxDz = pass == 0 ? 0.38f : 0.52f;
+                    foreach (var mr in allMrs)
                     {
+                        if (lightSet.Contains(mr)) continue;
+                        string n = mr.name.ToLowerInvariant();
+                        if (n.Contains("door") || n.Contains("mirror") || n.Contains("light") || n.Contains("glass") ||
+                            n.Contains("seat") || n.Contains("bumper") || n.Contains("bonnet") || n.Contains("boot") ||
+                            n.Contains("steering") || n.Contains("volante") || n.Contains("spare") || n.Contains("exhaust") ||
+                            n.Contains("chassis") || n.Contains("body") || n.Contains("interior") || n.Contains("roof") ||
+                            n.Contains("fender") || n.Contains("arch") || n.Contains("mud") || n.Contains("caliper"))
+                            continue;
+
+                        Vector3 lc = GetLocalCenter(root.transform, mr);
+                        Vector3 ls = GetLocalSize(mr);
                         int q = (lc.z >= midZ ? 0 : 2) + (lc.x >= 0f ? 1 : 0);
-                        if (!buckets[q].Contains(mr)) buckets[q].Add(mr);
+                        if (buckets[q].Count == 0 || pass == 0)
+                        {
+                            if (lc.y > 0.05f && Math.Abs(lc.x) > 0.42f && Math.Abs(lc.z - midZ) > 0.55f &&
+                                FitsWheelVolume(lc, ls, q, maxDx, maxDz))
+                            {
+                                if (!buckets[q].Contains(mr)) buckets[q].Add(mr);
+                            }
+                        }
                     }
+                    all4 = buckets[0].Count > 0 && buckets[1].Count > 0 && buckets[2].Count > 0 && buckets[3].Count > 0;
                 }
             }
 
@@ -450,6 +508,7 @@ namespace HillDrive.Editor
         {
             var matToCombines = new Dictionary<Material, List<CombineInstance>>();
             var matOrder = new List<Material>();
+            var flippedTemps = new List<Mesh>();
 
             foreach (var mr in renderers)
             {
@@ -458,8 +517,29 @@ namespace HillDrive.Editor
                 Mesh src = mf.sharedMesh;
                 Material[] mats = mr.sharedMaterials;
                 Matrix4x4 mtx = targetWorldToLocal * mr.transform.localToWorldMatrix;
+                bool negDet = mtx.determinant < 0f;
+                Mesh useMesh = src;
 
-                int subCount = Mathf.Min(src.subMeshCount, mats != null ? mats.Length : 0);
+                if (negDet)
+                {
+                    // Flip triangle winding so mirrored parts render outward when baked into a positive-scale mesh
+                    var copy = UnityEngine.Object.Instantiate(src);
+                    for (int s = 0; s < copy.subMeshCount; s++)
+                    {
+                        var tris = copy.GetTriangles(s);
+                        for (int t = 0; t < tris.Length; t += 3)
+                        {
+                            int tmp = tris[t + 1];
+                            tris[t + 1] = tris[t + 2];
+                            tris[t + 2] = tmp;
+                        }
+                        copy.SetTriangles(tris, s);
+                    }
+                    flippedTemps.Add(copy);
+                    useMesh = copy;
+                }
+
+                int subCount = Mathf.Min(useMesh.subMeshCount, mats != null ? mats.Length : 0);
                 for (int s = 0; s < subCount; s++)
                 {
                     Material mat = mats[s];
@@ -472,7 +552,7 @@ namespace HillDrive.Editor
                     }
                     list.Add(new CombineInstance
                     {
-                        mesh = src,
+                        mesh = useMesh,
                         subMeshIndex = s,
                         transform = mtx
                     });
@@ -499,6 +579,7 @@ namespace HillDrive.Editor
             finalMesh.RecalculateBounds();
 
             foreach (var tm in tempMeshes) UnityEngine.Object.DestroyImmediate(tm);
+            foreach (var ft in flippedTemps) UnityEngine.Object.DestroyImmediate(ft);
             return (finalMesh, matOrder.ToArray());
         }
 
