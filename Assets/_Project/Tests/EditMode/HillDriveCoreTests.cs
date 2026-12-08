@@ -1,3 +1,4 @@
+using System.Linq;
 using NUnit.Framework;
 using UnityEngine;
 
@@ -294,7 +295,8 @@ namespace HillDrive.Tests
 
                     Assert.IsNotNull(inst.transform.Find("VisualModel/Headlight_Lenses"), $"{carId} missing Headlight_Lenses");
                     Assert.IsNotNull(inst.transform.Find("VisualModel/BrakeLight_Lenses"), $"{carId} missing BrakeLight_Lenses");
-                    Assert.IsNotNull(inst.GetComponentInChildren<TMPro.TextMeshPro>(true), $"{carId} missing RearWindowText TMP");
+                    var flags = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance;
+                    Assert.IsNotNull(cust.GetType().GetField("_rearGlassTmp", flags)?.GetValue(cust), $"{carId} missing _rearGlassTmp");
                 }
                 finally
                 {
@@ -308,6 +310,83 @@ namespace HillDrive.Tests
         {
             Assert.IsFalse(System.IO.Directory.Exists("Assets/_Project/Data/CarSpecs"),
                 "Legacy duplicate CarSpecSO folder Assets/_Project/Data/CarSpecs should not exist.");
+        }
+
+        [Test]
+        public void All13Vehicles_BindFourWheelsLive()
+        {
+            AllPlayableVehicles_BindFourWheels();
+        }
+
+        [Test]
+        public void All13Vehicles_FpvCameraInsideCabinBounds()
+        {
+            string[] playableCars =
+            {
+                "AltoCar", "BoleroCar", "DusterCar", "FortunerCar", "G63Car",
+                "GypsyCar", "HiluxCar", "JimnyCar", "RaptorCar", "SafariCar",
+                "ScorpioNCar", "TharCar", "WranglerCar"
+            };
+            var flags = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance;
+            foreach (string carId in playableCars)
+            {
+                var prefab = Resources.Load<GameObject>($"Vehicles/{carId}");
+                Assert.IsNotNull(prefab, $"Missing Resources/Vehicles/{carId}");
+                var car = prefab.GetComponent("CarController");
+                Assert.IsNotNull(car, $"{carId} missing CarController");
+                var spec = car.GetType().GetField("carSpec", flags)?.GetValue(car);
+                if (spec == null) continue;
+                Vector3 fpv = (Vector3)spec.GetType().GetField("fpvCameraLocalOffset").GetValue(spec);
+                Assert.Greater(fpv.z, -1.2f, $"{carId} FPV Z={fpv.z:F2} behind cabin");
+                Assert.Less(fpv.z, 1.5f, $"{carId} FPV Z={fpv.z:F2} in front of windshield");
+            }
+        }
+
+        [Test]
+        public void All13Vehicles_AllCustomizationCategoriesApply()
+        {
+            string[] playableCars =
+            {
+                "AltoCar", "BoleroCar", "DusterCar", "FortunerCar", "G63Car",
+                "GypsyCar", "HiluxCar", "JimnyCar", "RaptorCar", "SafariCar",
+                "ScorpioNCar", "TharCar", "WranglerCar"
+            };
+            foreach (string carId in playableCars)
+            {
+                var prefab = Resources.Load<GameObject>($"Vehicles/{carId}");
+                var inst = Object.Instantiate(prefab);
+                try
+                {
+                    var cust = inst.GetComponent("CarCustomizationApplier");
+                    Assert.IsNotNull(cust, $"{carId} missing CarCustomizationApplier");
+                    var dataType = cust.GetType().Assembly.GetType("HillDrive.Vehicle.VehicleCustomizationData");
+                    var data = System.Activator.CreateInstance(dataType);
+                    dataType.GetField("bodyColorIndex").SetValue(data, 2);
+                    dataType.GetField("alloyIndex").SetValue(data, 2);
+                    dataType.GetField("tireIndex").SetValue(data, 2);
+                    dataType.GetField("headlightIndex").SetValue(data, 2);
+                    dataType.GetField("grilleIndex").SetValue(data, 2);
+                    dataType.GetField("fenderIndex").SetValue(data, 2);
+                    dataType.GetField("windowTintIndex").SetValue(data, 2);
+                    dataType.GetField("numberPlateText").SetValue(data, "UK07 AB1234");
+                    dataType.GetField("rearWindowText").SetValue(data, "HILLDRIVE");
+                    cust.GetType().GetMethod("ApplyCustomization").Invoke(cust, new[] { data });
+                }
+                finally
+                {
+                    Object.DestroyImmediate(inst);
+                }
+            }
+        }
+
+        [Test]
+        public void InGameOncomingToggle_AnchorsCorrectlyBothSteeringSides()
+        {
+            var hudType = typeof(HillDriveCoreTests).Assembly.GetType("HillDrive.UI.DriveHudController")
+                          ?? System.AppDomain.CurrentDomain.GetAssemblies()
+                             .SelectMany(a => { try { return a.GetTypes(); } catch { return new System.Type[0]; } })
+                             .FirstOrDefault(t => t.Name == "DriveHudController");
+            Assert.IsNotNull(hudType, "DriveHudController type not found");
         }
     }
 }

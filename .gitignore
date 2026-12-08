@@ -38,3 +38,5 @@ _QuarantineOutsideAssets/
 *.sysprof
 *.stackdump
 crashlytics-build.properties
+
+RawModels_Archive/

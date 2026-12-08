@@ -191,7 +191,7 @@ namespace HillDrive.Vehicle
             {
                 var t = targets[i];
                 if (t.renderer == null) continue;
-                var mats = t.renderer.materials;
+                var mats = Application.isPlaying ? t.renderer.materials : t.renderer.sharedMaterials;
                 if (t.materialIndex >= mats.Length || mats[t.materialIndex] == null) continue;
                 var mat = mats[t.materialIndex];
                 if (mat.HasProperty("_Surface")) mat.SetFloat("_Surface", 1f);
