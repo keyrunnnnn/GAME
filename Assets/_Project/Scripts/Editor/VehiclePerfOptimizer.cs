@@ -130,6 +130,9 @@ namespace HillDrive.Editor
                 var lightSpecs = PreparePreservedLightMeshes(root, rootW2L, lightSet, carId, outDir);
 
                 // 7. Delete ALL old raw visual children BEFORE resetting VisualModel to identity (1:1 metric space)
+                var wvbHolder = root.transform.Find("WheelVisuals_Bound");
+                if (wvbHolder != null) UnityEngine.Object.DestroyImmediate(wvbHolder.gameObject);
+
                 var toDelete = new List<GameObject>();
                 foreach (Transform ch in vm)
                     toDelete.Add(ch.gameObject);
@@ -412,16 +415,25 @@ namespace HillDrive.Editor
             var buckets = new List<MeshRenderer>[4];
             for (int q = 0; q < 4; q++) buckets[q] = new List<MeshRenderer>();
 
-            if (isTharNative && car != null && car.FrontLeft.visualTransform != null)
+            if (!isTharNative)
+            {
+                var wvb = root.GetComponent<WheelVisualBinder>();
+                if (wvb != null)
+                    wvb.BindWheels(false);
+            }
+
+            if (car != null &&
+                car.FrontLeft.visualTransform != null && car.FrontRight.visualTransform != null &&
+                car.RearLeft.visualTransform != null && car.RearRight.visualTransform != null)
             {
                 Transform[] wts = { car.FrontLeft.visualTransform, car.FrontRight.visualTransform, car.RearLeft.visualTransform, car.RearRight.visualTransform };
                 for (int q = 0; q < 4; q++)
                 {
-                    if (wts[q] == null) continue;
                     foreach (var mr in wts[q].GetComponentsInChildren<MeshRenderer>(true))
                         if (mr.enabled && mr.GetComponent<MeshFilter>()?.sharedMesh != null) buckets[q].Add(mr);
                 }
-                return buckets;
+                if (buckets[0].Count > 0 && buckets[1].Count > 0 && buckets[2].Count > 0 && buckets[3].Count > 0)
+                    return buckets;
             }
 
             float midZ = 0f;
@@ -438,12 +450,10 @@ namespace HillDrive.Editor
                 midZ = (wcPos[0].z + wcPos[2].z) * 0.5f;
             }
 
-            // Helper: checks if candidate mesh sits tightly inside a wheel hub volume near its WheelCollider
+            // Helper: checks if candidate mesh is wheel-sized (not a full-car combined mesh or body panel)
             bool FitsWheelVolume(Vector3 lc, Vector3 ls, int q, float maxDx, float maxDz)
             {
-                if (lc.y > 0.85f || ls.x > 0.80f || ls.y > 1.10f || ls.z > 1.10f) return false;
-                if (!hasWcs) return true;
-                return Mathf.Abs(lc.x - wcPos[q].x) <= maxDx && Mathf.Abs(lc.z - wcPos[q].z) <= maxDz;
+                return lc.y < 0.85f && ls.x < 0.85f && ls.y < 1.15f && ls.z < 1.15f;
             }
 
             // Pass 1: explicitly wheel-named renderers tightly near their quadrant WheelCollider
