@@ -19,10 +19,10 @@ namespace HillDrive.Vehicle
 
         [Header("Emissive Colors")]
         [SerializeField] private Color headlightBaseColor = new Color(0.95f, 0.92f, 0.82f);
-        [SerializeField] private Color headlightEmission = new Color(2.4f, 2.2f, 1.8f);
+        [SerializeField] private Color headlightEmission = new Color(3.5f, 3.2f, 2.6f);
         [SerializeField] private Color tailBaseColor = new Color(0.55f, 0.05f, 0.05f);
         [SerializeField] private Color tailIdleEmission = new Color(0.45f, 0.03f, 0.03f);
-        [SerializeField] private Color brakeEmission = new Color(3.2f, 0.12f, 0.10f);
+        [SerializeField] private Color brakeEmission = new Color(4.5f, 0.15f, 0.12f);
         [SerializeField] private Color reverseBaseColor = new Color(0.85f, 0.85f, 0.85f);
         [SerializeField] private Color reverseEmission = new Color(2.2f, 2.2f, 2.0f);
 
@@ -41,6 +41,7 @@ namespace HillDrive.Vehicle
         private void Awake()
         {
             _car = GetComponent<CarController>();
+            AutoDiscoverRenderersIfEmpty();
 
             _headlightMat = CreateRuntimeLightMaterial("Mat_RuntimeHeadlight", headlightBaseColor);
             _brakeMat = CreateRuntimeLightMaterial("Mat_RuntimeBrakeLight", tailBaseColor);
@@ -61,6 +62,33 @@ namespace HillDrive.Vehicle
             {
                 ApplyBrakeAndReverse(false);
             }
+        }
+
+        private void AutoDiscoverRenderersIfEmpty()
+        {
+            bool needHead = headlightRenderers == null || headlightRenderers.Length == 0;
+            bool needBrake = brakeLightRenderers == null || brakeLightRenderers.Length == 0;
+            bool needRev = reverseLightRenderers == null || reverseLightRenderers.Length == 0;
+            if (!needHead && !needBrake && !needRev) return;
+
+            var heads = new System.Collections.Generic.List<Renderer>();
+            var brakes = new System.Collections.Generic.List<Renderer>();
+            var revs = new System.Collections.Generic.List<Renderer>();
+
+            foreach (var r in GetComponentsInChildren<MeshRenderer>(true))
+            {
+                string n = r.name.ToLowerInvariant();
+                if (needHead && (n.Contains("headlight") || n.Contains("head_light") || n.Contains("frontlight") || n.Contains("tharlights")))
+                    heads.Add(r);
+                else if (needBrake && (n.Contains("brakelight") || n.Contains("taillight") || n.Contains("tail_light") || n.Contains("rearlight")))
+                    brakes.Add(r);
+                else if (needRev && (n.Contains("reverselight") || n.Contains("backuplight")))
+                    revs.Add(r);
+            }
+
+            if (needHead && heads.Count > 0) headlightRenderers = heads.ToArray();
+            if (needBrake && brakes.Count > 0) brakeLightRenderers = brakes.ToArray();
+            if (needRev && revs.Count > 0) reverseLightRenderers = revs.ToArray();
         }
 
         public void ToggleHeadlights()
