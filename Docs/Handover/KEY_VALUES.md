@@ -20,4 +20,4 @@
 | **Maps (5)** | Spline Lengths (All `10/10` Grounded) | Uttarakhand `7,408m`, HillDrive `4,635m`, Joshimath `3,655m`, Nainital `2,554m`, Devprayag `2,233m` | `Assets/_Project/Scenes/` |
 | **Progression** | Save Key / XP per Level / Missions | `HillDrive_PlayerProgression_v1`, `500 XP/level`, `6` missions in `Resources/Missions/`, `100m` odometer | `PlayerProgressionManager.cs`, `MissionManager.cs`, `RouteProgressManager.cs` |
 | **Quality / URP** | Presets (`Low / Bal / High`) | `renderScale`: `0.85 / 0.95 / 1.0`, `shadowDist`: `45 / 75 / 110`, Editor mutation guarded | `QualityPresetController.cs` |
-| **Assets / APK** | `Resources/` Size / Latest APK | `10.58 MB` / `Builds/Final_Test/HillDrive_Uttarakhand_Final_Test.apk` (`182.04 MB`, pre-`17ff670`) | Disk measurement |
+| **Assets / APK** | `Resources/` Size / Latest APK | `10.58 MB` / `Builds/Final_Test/HillDrive_Uttarakhand_Final_Test.apk` (`188.28 MB`, `2026-12-08 18:54:41`) | Disk measurement |

@@ -12,7 +12,7 @@
   - `HighFidelity60` (`HIGH 60 FPS`): `renderScale=1.0`, `shadowDist=110`, `msaa=4`, `heightmapPixelError=4.5`.
   - **Fix Applied (`TECH-003`):** Guarded URP asset mutations with `!Application.isEditor` so Editor PlayMode no longer dirties `HillDrive_URP_Asset.asset` in Git.
 - **Resources Folder Footprint:** `Assets/Resources/` is compact at **`10.58 MB`**.
-- **Latest APK Size:** `Builds/Final_Test/HillDrive_Uttarakhand_Final_Test.apk` = **`182.04 MB`** (down from `278.34 MB` early baseline / `235.08 MB` `0.9.12_dev`).
+- **Latest APK Size:** `Builds/Final_Test/HillDrive_Uttarakhand_Final_Test.apk` = **`188.28 MB`** (`197,427,216` bytes, rebuilt `2026-12-08 18:54:41`; prior baseline `182.04 MB`).
 - **Auxiliary Light Shadows:** Disabled shadow casting on non-directional lights across all 5 gameplay scenes.
 
 ---
