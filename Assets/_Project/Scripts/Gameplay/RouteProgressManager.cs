@@ -248,7 +248,7 @@ namespace HillDrive.Gameplay
                             int earnedXp = 150 + LastEarnedStars * 50;
                             prog.AddCoins(earnedCoins);
                             prog.AddXP(earnedXp);
-                            prog.AddDriveStats(TotalDistanceMeters / 1000f, ElapsedSeconds);
+                            prog.AddDriveStats(0f, ElapsedSeconds);
                         }
                         HillDrive.Progression.MissionManager.Instance?.RecordRouteCompleted(
                             UnityEngine.SceneManagement.SceneManager.GetActiveScene().name,

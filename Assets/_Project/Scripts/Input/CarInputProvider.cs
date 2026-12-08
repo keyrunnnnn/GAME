@@ -200,6 +200,7 @@ namespace HillDrive.InputSystem
 
             // Reverse button (R): slows forward motion if moving > 2.5 km/h, then engages Reverse + throttle
             bool wantsReverse = reverseButton != null && reverseButton.IsPressed;
+            targetCar.ReverseButtonHeld = wantsReverse;
             bool isMovingForwardFast = targetCar.SpeedKmh > 2.5f && !targetCar.IsReversing;
 
             if (reverseButton != null)

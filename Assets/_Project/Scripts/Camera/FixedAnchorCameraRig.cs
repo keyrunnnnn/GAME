@@ -22,6 +22,7 @@ namespace HillDrive.CameraSystem
         private void Awake()
         {
             _cam = GetComponent<Camera>();
+            if (_cam != null) _cam.nearClipPlane = 0.08f;
         }
 
         public void SetTarget(CarController target)
@@ -29,28 +30,29 @@ namespace HillDrive.CameraSystem
             targetCar = target;
             if (targetCar == null) return;
 
-            var renderers = targetCar.GetComponentsInChildren<Renderer>(true);
-            if (renderers != null && renderers.Length > 0)
+            Bounds localBounds = new Bounds(Vector3.zero, Vector3.zero);
+            bool hasBounds = false;
+            Transform carT = targetCar.transform;
+            var filters = targetCar.GetComponentsInChildren<MeshFilter>(true);
+            for (int i = 0; i < filters.Length; i++)
             {
-                Bounds localBounds = new Bounds(Vector3.zero, Vector3.zero);
-                bool hasBounds = false;
-                Transform carT = targetCar.transform;
-                for (int i = 0; i < renderers.Length; i++)
-                {
-                    if (renderers[i] == null) continue;
-                    Vector3 localCenter = carT.InverseTransformPoint(renderers[i].bounds.center);
-                    Vector3 ext = renderers[i].bounds.extents;
-                    Bounds rb = new Bounds(localCenter, ext * 2f);
-                    if (!hasBounds) { localBounds = rb; hasBounds = true; }
-                    else localBounds.Encapsulate(rb);
-                }
+                var mf = filters[i];
+                if (mf == null || mf.sharedMesh == null) continue;
+                var mr = mf.GetComponent<MeshRenderer>();
+                if (mr == null || !mr.enabled) continue;
+                Bounds mb = mf.sharedMesh.bounds;
+                Vector3 lc = carT.InverseTransformPoint(mf.transform.TransformPoint(mb.center));
+                Vector3 ls = Vector3.Scale(mb.size, mf.transform.lossyScale);
+                Bounds lb = new Bounds(lc, new Vector3(Mathf.Abs(ls.x), Mathf.Abs(ls.y), Mathf.Abs(ls.z)));
+                if (!hasBounds) { localBounds = lb; hasBounds = true; }
+                else localBounds.Encapsulate(lb);
+            }
 
-                if (hasBounds)
-                {
-                    float eyeY = Mathf.Clamp(localBounds.max.y * 0.78f, 1.15f, 1.72f);
-                    float eyeZ = Mathf.Clamp(localBounds.max.z * 0.42f, 0.72f, 1.25f);
-                    localAnchorOffset = new Vector3(0f, eyeY, eyeZ);
-                }
+            if (hasBounds)
+            {
+                float eyeY = Mathf.Clamp(localBounds.max.y * 0.76f, 1.18f, 1.66f);
+                float eyeZ = Mathf.Clamp(localBounds.max.z * 0.36f, 0.58f, 1.05f);
+                localAnchorOffset = new Vector3(0f, eyeY, eyeZ);
             }
         }
 

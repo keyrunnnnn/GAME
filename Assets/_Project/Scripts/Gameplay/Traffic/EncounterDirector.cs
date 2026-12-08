@@ -255,7 +255,7 @@ namespace HillDrive.Gameplay.Traffic
             while (_activeAgents.Count < maxActiveVehicles && _pool.Count > 0 && attempts < 10)
             {
                 attempts++;
-                bool oncoming = Random.value <= oncomingProbability;
+                bool oncoming = IsOncomingTrafficEnabled && (Random.value <= oncomingProbability);
                 int dir = oncoming ? -1 : 1;
                 float spawnS = oncoming
                     ? _playerS + Random.Range(minSpawnAhead, maxSpawnAhead)

@@ -77,6 +77,7 @@ namespace HillDrive.Vehicle
 
         private void OnCollisionEnter(Collision collision)
         {
+            if (Time.timeSinceLevelLoad < 2.0f) return;
             if (impactAudio == null || impactAudio.clip == null) return;
             if (Time.time - _lastImpactTime < impactCooldown) return;
 

@@ -150,6 +150,7 @@ namespace HillDrive.UI
             RefreshShowcaseDisplay();
             RefreshBestTimes();
             RefreshSettingsLabels();
+            EnsureOncomingTrafficToggleButton();
 
             // Load initial vehicle asynchronously so first frame never stalls
             _activeLoadRoutine = StartCoroutine(ShowVehicleAsync(_vehicleIdx, isInitialLoad: true));
@@ -159,6 +160,41 @@ namespace HillDrive.UI
             long gcDeltaKb = (System.GC.GetTotalMemory(false) - gcStart) / 1024;
             Debug.Log($"[MenuPerf][OPT] MenuAwake={swMenu.Elapsed.TotalMilliseconds:F2}ms | GC={gcDeltaKb}KB | MonoHeap={Profiler.GetMonoUsedSizeLong() / 1024}KB");
 #endif
+        }
+
+        private void EnsureOncomingTrafficToggleButton()
+        {
+            if (settingsDrawer == null || toggleSteeringSideButton == null) return;
+            if (settingsDrawer.transform.Find("OncomingTrafficToggleBtn") != null) return;
+
+            var clone = Instantiate(toggleSteeringSideButton.gameObject, toggleSteeringSideButton.transform.parent);
+            clone.name = "OncomingTrafficToggleBtn";
+            var rt = clone.GetComponent<RectTransform>();
+            var srcRt = toggleSteeringSideButton.GetComponent<RectTransform>();
+            if (rt != null && srcRt != null)
+                rt.anchoredPosition = srcRt.anchoredPosition + new Vector2(0f, -110f);
+
+            var btn = clone.GetComponent<Button>();
+            var label = clone.GetComponentInChildren<TextMeshProUGUI>(true);
+            void RefreshLabel()
+            {
+                if (label != null)
+                    label.text = HillDrive.Gameplay.Traffic.EncounterDirector.IsOncomingTrafficEnabled
+                        ? "ONCOMING TRAFFIC: ON"
+                        : "ONCOMING TRAFFIC: OFF";
+            }
+
+            RefreshLabel();
+            if (btn != null)
+            {
+                btn.onClick.RemoveAllListeners();
+                btn.onClick.AddListener(() =>
+                {
+                    HillDrive.Gameplay.Traffic.EncounterDirector.IsOncomingTrafficEnabled =
+                        !HillDrive.Gameplay.Traffic.EncounterDirector.IsOncomingTrafficEnabled;
+                    RefreshLabel();
+                });
+            }
         }
 
         private void Update()
@@ -450,6 +486,7 @@ namespace HillDrive.UI
             PlayerPrefs.SetInt(SteerSidePrefKey, side);
             _prefsDirty = true;
             RefreshSettingsLabels();
+            EnsureOncomingTrafficToggleButton();
         }
 
         public void OpenCustomizePanel()

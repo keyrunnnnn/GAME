@@ -78,17 +78,67 @@ namespace HillDrive.Vehicle
             foreach (var r in GetComponentsInChildren<MeshRenderer>(true))
             {
                 string n = r.name.ToLowerInvariant();
-                if (needHead && (n.Contains("headlight") || n.Contains("head_light") || n.Contains("frontlight") || n.Contains("tharlights")))
+                string matNames = "";
+                if (r.sharedMaterials != null)
+                {
+                    foreach (var m in r.sharedMaterials)
+                        if (m != null) matNames += " " + m.name.ToLowerInvariant();
+                }
+
+                if (needHead && (n.Contains("headlight") || n.Contains("head_light") || n.Contains("frontlight") || n.Contains("tharlights") || matNames.Contains("headlight") || matNames.Contains("tharlights") || matNames.Contains("lights_plass")))
                     heads.Add(r);
-                else if (needBrake && (n.Contains("brakelight") || n.Contains("taillight") || n.Contains("tail_light") || n.Contains("rearlight")))
+                else if (needBrake && (n.Contains("brakelight") || n.Contains("taillight") || n.Contains("tail_light") || n.Contains("rearlight") || matNames.Contains("brake") || matNames.Contains("tail") || matNames.Contains("stop_light")))
                     brakes.Add(r);
-                else if (needRev && (n.Contains("reverselight") || n.Contains("backuplight")))
+                else if (needRev && (n.Contains("reverselight") || n.Contains("backuplight") || matNames.Contains("reverse")))
                     revs.Add(r);
             }
+
+            // Guaranteed visible emissive lens fallback if prefab has fused/unnamed light meshes
+            if (needHead && heads.Count == 0)
+                heads.AddRange(CreateFallbackLightLenses("RuntimeHeadlightLens", isFront: true));
+            if (needBrake && brakes.Count == 0)
+                brakes.AddRange(CreateFallbackLightLenses("RuntimeBrakeLightLens", isFront: false));
 
             if (needHead && heads.Count > 0) headlightRenderers = heads.ToArray();
             if (needBrake && brakes.Count > 0) brakeLightRenderers = brakes.ToArray();
             if (needRev && revs.Count > 0) reverseLightRenderers = revs.ToArray();
+        }
+
+        private Renderer[] CreateFallbackLightLenses(string prefix, bool isFront)
+        {
+            Bounds b = new Bounds(Vector3.up * 0.9f, new Vector3(1.8f, 1.6f, 4.1f));
+            bool hasB = false;
+            foreach (var mf in GetComponentsInChildren<MeshFilter>(true))
+            {
+                var mr = mf.GetComponent<MeshRenderer>();
+                if (mr == null || !mr.enabled || mf.sharedMesh == null) continue;
+                Bounds mb = mf.sharedMesh.bounds;
+                Vector3 c = transform.InverseTransformPoint(mf.transform.TransformPoint(mb.center));
+                Vector3 s = Vector3.Scale(mb.size, mf.transform.lossyScale);
+                Bounds lb = new Bounds(c, new Vector3(Mathf.Abs(s.x), Mathf.Abs(s.y), Mathf.Abs(s.z)));
+                if (!hasB) { b = lb; hasB = true; } else b.Encapsulate(lb);
+            }
+
+            float x = b.extents.x * 0.72f;
+            float y = b.min.y + b.size.y * (isFront ? 0.44f : 0.46f);
+            float z = isFront ? (b.max.z - 0.04f) : (b.min.z + 0.05f);
+            Vector3 scale = isFront ? new Vector3(0.28f, 0.16f, 0.06f) : new Vector3(0.26f, 0.14f, 0.06f);
+
+            var list = new Renderer[2];
+            for (int side = 0; side < 2; side++)
+            {
+                var go = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                go.name = $"{prefix}_{(side == 0 ? "L" : "R")}";
+                var col = go.GetComponent<Collider>();
+                if (col != null) Destroy(col);
+                go.transform.SetParent(transform, false);
+                go.transform.localPosition = new Vector3(side == 0 ? -x : x, y, z);
+                go.transform.localScale = scale;
+                var mr = go.GetComponent<MeshRenderer>();
+                mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                list[side] = mr;
+            }
+            return list;
         }
 
         public void ToggleHeadlights()

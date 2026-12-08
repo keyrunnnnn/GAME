@@ -20,6 +20,8 @@ namespace HillDrive.Audio
         private float _lastImpactTime;
         private float _smoothedPitch = 1f;
         private float _smoothedVol = 0.4f;
+        private float _shiftDipTimer;
+        private float _shiftPitchOffset;
 
         private void Awake()
         {
@@ -40,9 +42,6 @@ namespace HillDrive.Audio
                 _engineSource.clip = config.idleOrLowClip;
                 _engineSource.loop = true;
                 _engineSource.Play();
-
-                if (config.ignitionClip != null && _sfxSource != null)
-                    _sfxSource.PlayOneShot(config.ignitionClip, EffectiveSfxVol() * 0.7f);
             }
 
             if (car != null) _lastGear = car.CurrentGearIndex;
@@ -56,29 +55,32 @@ namespace HillDrive.Audio
             float targetPitch = Mathf.Lerp(config.minPitch, config.maxPitch, rpmNorm) + car.ThrottleNormalized * config.throttleLoadBoost;
             float targetVol = config.engineVolume * Mathf.Lerp(0.45f, 1.0f, rpmNorm * 0.7f + car.ThrottleNormalized * 0.3f);
 
+            if (_shiftDipTimer > 0f)
+            {
+                _shiftDipTimer -= Time.deltaTime;
+                targetPitch += _shiftPitchOffset * (_shiftDipTimer / 0.18f);
+            }
+
             _smoothedPitch = Mathf.Lerp(_smoothedPitch, targetPitch, Time.deltaTime * 8f);
             _smoothedVol = Mathf.Lerp(_smoothedVol, targetVol, Time.deltaTime * 6f);
 
             _engineSource.pitch = Mathf.Clamp(_smoothedPitch, 0.5f, 2.5f);
             _engineSource.volume = _smoothedVol * EffectiveEngineVol();
 
-            // Gear shift SFX with cooldown and upshift/downshift pitch & volume shaping
+            // Smooth automatic transmission RPM transition (no harsh snapping SFX)
             if (car.CurrentGearIndex != _lastGear && Time.time - _lastGearShiftTime > 0.55f)
             {
                 bool isUpshift = car.CurrentGearIndex > _lastGear;
                 _lastGear = car.CurrentGearIndex;
                 _lastGearShiftTime = Time.time;
-                if (config.gearShiftClip != null && _sfxSource != null)
-                {
-                    _sfxSource.pitch = (isUpshift ? 1.06f : 0.88f) + Random.Range(-0.03f, 0.03f);
-                    float vol = EffectiveSfxVol() * (isUpshift ? 0.22f : 0.18f);
-                    _sfxSource.PlayOneShot(config.gearShiftClip, vol);
-                }
+                _shiftDipTimer = 0.18f;
+                _shiftPitchOffset = isUpshift ? -0.10f : 0.08f;
             }
         }
 
         private void OnCollisionEnter(Collision collision)
         {
+            if (Time.timeSinceLevelLoad < 2.0f) return;
             if (Time.time - _lastImpactTime < 0.25f) return;
             if (collision.relativeVelocity.magnitude < 2.5f) return;
             _lastImpactTime = Time.time;

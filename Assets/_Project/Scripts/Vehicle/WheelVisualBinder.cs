@@ -160,12 +160,32 @@ namespace HillDrive.Vehicle
 
             for (int q = 0; q < 4; q++)
             {
-                Bounds wb = buckets[q][0].bounds;
-                for (int i = 1; i < buckets[q].Count; i++)
-                    wb.Encapsulate(buckets[q][i].bounds);
+                Bounds localWb = new Bounds();
+                bool hasLocal = false;
+                for (int i = 0; i < buckets[q].Count; i++)
+                {
+                    var mr = buckets[q][i];
+                    var mf = mr.GetComponent<MeshFilter>();
+                    if (mf != null && mf.sharedMesh != null)
+                    {
+                        Bounds mb = mf.sharedMesh.bounds;
+                        Vector3 lc = transform.InverseTransformPoint(mf.transform.TransformPoint(mb.center));
+                        Vector3 ls = Vector3.Scale(mb.size, mf.transform.lossyScale);
+                        Bounds lb = new Bounds(lc, new Vector3(Mathf.Abs(ls.x), Mathf.Abs(ls.y), Mathf.Abs(ls.z)));
+                        if (!hasLocal) { localWb = lb; hasLocal = true; }
+                        else localWb.Encapsulate(lb);
+                    }
+                    else
+                    {
+                        Vector3 lc = transform.InverseTransformPoint(mr.bounds.center);
+                        Bounds lb = new Bounds(lc, mr.bounds.size);
+                        if (!hasLocal) { localWb = lb; hasLocal = true; }
+                        else localWb.Encapsulate(lb);
+                    }
+                }
 
-                Vector3 localWheelCenter = transform.InverseTransformPoint(wb.center);
-                float wheelRadius = Mathf.Clamp(wb.size.y * 0.5f, 0.28f, 0.55f);
+                Vector3 localWheelCenter = localWb.center;
+                float wheelRadius = Mathf.Clamp(localWb.size.y * 0.5f, 0.28f, 0.55f);
 
                 var pivotGo = new GameObject($"WheelPivot_{CornerNames[q]}");
                 pivotGo.transform.SetParent(holder, false);

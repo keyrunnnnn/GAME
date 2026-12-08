@@ -38,6 +38,7 @@ namespace HillDrive.Vehicle
         private readonly List<MatTarget> _tireTargets = new List<MatTarget>();
         private readonly List<MatTarget> _headlightTargets = new List<MatTarget>();
         private readonly List<MatTarget> _grilleTargets = new List<MatTarget>();
+        private readonly List<MatTarget> _fenderTargets = new List<MatTarget>();
         private readonly List<MatTarget> _glassTargets = new List<MatTarget>();
         private readonly List<GameObject> _g63GrilleVariants = new List<GameObject>();
 
@@ -142,10 +143,24 @@ namespace HillDrive.Vehicle
                 ApplyColorToTargets(_grilleTargets, gCol, gMet, gSmooth);
             }
 
-            // 6. Window Tint
+            // 6. Window Tint (ensure URP Transparent surface so alpha actually tints/clears)
             int wIdx = Mathf.Clamp(data.windowTintIndex, 0, VehicleCustomizationCatalog.WindowTintAlphas.Length - 1);
             float alpha = VehicleCustomizationCatalog.WindowTintAlphas[wIdx];
-            ApplyColorToTargets(_glassTargets, new Color(0.04f, 0.06f, 0.08f, alpha), 0.15f, 0.95f);
+            ApplyGlassTint(_glassTargets, new Color(0.04f, 0.06f, 0.08f, alpha));
+
+            // 6b. Fender
+            if (_fenderTargets.Count > 0)
+            {
+                Color fCol = data.fenderIndex switch
+                {
+                    1 => new Color(0.08f, 0.08f, 0.09f),
+                    2 => new Color(0.22f, 0.24f, 0.26f),
+                    3 => new Color(0.14f, 0.14f, 0.12f),
+                    _ => new Color(0.12f, 0.12f, 0.13f)
+                };
+                float fSmooth = data.fenderIndex == 1 ? 0.85f : 0.25f;
+                ApplyColorToTargets(_fenderTargets, fCol, 0.15f, fSmooth);
+            }
 
             // 7. Number Plates & Rear Window Text
             UpdatePlateAndGlassTexts(data.numberPlateText, data.rearWindowText);
@@ -166,6 +181,29 @@ namespace HillDrive.Vehicle
                 var t = targets[i];
                 if (t.renderer != null)
                     t.renderer.SetPropertyBlock(_propBlock, t.materialIndex);
+            }
+        }
+
+        private void ApplyGlassTint(List<MatTarget> targets, Color c)
+        {
+            if (targets.Count == 0) return;
+            for (int i = 0; i < targets.Count; i++)
+            {
+                var t = targets[i];
+                if (t.renderer == null) continue;
+                var mats = t.renderer.materials;
+                if (t.materialIndex >= mats.Length || mats[t.materialIndex] == null) continue;
+                var mat = mats[t.materialIndex];
+                if (mat.HasProperty("_Surface")) mat.SetFloat("_Surface", 1f);
+                if (mat.HasProperty("_Blend")) mat.SetFloat("_Blend", 0f);
+                mat.SetOverrideTag("RenderType", "Transparent");
+                mat.SetInt("_SrcBlend", (int)UnityEngine.Rendering.BlendMode.SrcAlpha);
+                mat.SetInt("_DstBlend", (int)UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha);
+                mat.SetInt("_ZWrite", 0);
+                mat.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+                mat.renderQueue = (int)UnityEngine.Rendering.RenderQueue.Transparent;
+                if (mat.HasProperty(BaseColorId)) mat.SetColor(BaseColorId, c);
+                if (mat.HasProperty(ColorId)) mat.SetColor(ColorId, c);
             }
         }
 
@@ -209,30 +247,26 @@ namespace HillDrive.Vehicle
         {
             if (_frontPlateTmp != null && _rearPlateTmp != null && _rearGlassTmp != null) return;
 
-            // Compute local-space vehicle bounds from enabled MeshRenderers
+            // Compute rotation-independent local-space vehicle bounds from MeshFilters
             Bounds localBounds = new Bounds(Vector3.up * 0.9f, new Vector3(1.8f, 1.6f, 4.2f));
             bool hasBounds = false;
-            foreach (var mr in GetComponentsInChildren<MeshRenderer>(true))
+            foreach (var mf in GetComponentsInChildren<MeshFilter>(true))
             {
-                if (!mr.enabled) continue;
-                Bounds wb = mr.bounds;
-                Vector3 c = transform.InverseTransformPoint(wb.center);
-                if (!hasBounds)
-                {
-                    localBounds = new Bounds(c, wb.size);
-                    hasBounds = true;
-                }
-                else
-                {
-                    localBounds.Encapsulate(new Bounds(c, wb.size));
-                }
+                var mr = mf.GetComponent<MeshRenderer>();
+                if (mr == null || !mr.enabled || mf.sharedMesh == null) continue;
+                Bounds mb = mf.sharedMesh.bounds;
+                Vector3 c = transform.InverseTransformPoint(mf.transform.TransformPoint(mb.center));
+                Vector3 s = Vector3.Scale(mb.size, mf.transform.lossyScale);
+                Bounds lb = new Bounds(c, new Vector3(Mathf.Abs(s.x), Mathf.Abs(s.y), Mathf.Abs(s.z)));
+                if (!hasBounds) { localBounds = lb; hasBounds = true; }
+                else localBounds.Encapsulate(lb);
             }
 
-            float frontZ = localBounds.max.z + 0.02f;
-            float rearZ = localBounds.min.z - 0.02f;
-            float plateY = localBounds.min.y + localBounds.size.y * 0.26f;
-            float glassY = localBounds.min.y + localBounds.size.y * 0.72f;
-            float glassZ = localBounds.min.z + localBounds.size.z * 0.08f;
+            float frontZ = localBounds.max.z - 0.06f;
+            float rearZ = localBounds.min.z + 0.08f;
+            float plateY = localBounds.min.y + localBounds.size.y * 0.24f;
+            float glassY = localBounds.min.y + localBounds.size.y * 0.78f;
+            float glassZ = localBounds.min.z + localBounds.size.z * 0.14f;
 
             (_frontPlateBg, _frontPlateTmp) = CreatePlateOverlay("FrontNumberPlate",
                 new Vector3(0f, plateY, frontZ), Quaternion.Euler(0f, 180f, 0f));
@@ -246,10 +280,10 @@ namespace HillDrive.Vehicle
             _rearGlassTmp = glassGo.AddComponent<TextMeshPro>();
             _rearGlassTmp.alignment = TextAlignmentOptions.Center;
             _rearGlassTmp.enableAutoSizing = true;
-            _rearGlassTmp.fontSizeMin = 0.5f;
-            _rearGlassTmp.fontSizeMax = 1.6f;
-            _rearGlassTmp.color = new Color(0.96f, 0.96f, 0.98f, 0.92f);
-            _rearGlassTmp.rectTransform.sizeDelta = new Vector2(1.15f, 0.34f);
+            _rearGlassTmp.fontSizeMin = 0.8f;
+            _rearGlassTmp.fontSizeMax = 2.4f;
+            _rearGlassTmp.color = new Color(0.96f, 0.96f, 0.98f, 0.96f);
+            _rearGlassTmp.rectTransform.sizeDelta = new Vector2(1.45f, 0.45f);
         }
 
         private (GameObject bg, TextMeshPro tmp) CreatePlateOverlay(string goName, Vector3 localPos, Quaternion localRot)
@@ -292,6 +326,7 @@ namespace HillDrive.Vehicle
             _tireTargets.Clear();
             _headlightTargets.Clear();
             _grilleTargets.Clear();
+            _fenderTargets.Clear();
             _glassTargets.Clear();
             _g63GrilleVariants.Clear();
 
@@ -346,9 +381,15 @@ namespace HillDrive.Vehicle
                         continue;
                     }
 
-                    if (mn.Contains("grill") || goLower.Contains("grill"))
+                    if (mn.Contains("grill") || goLower.Contains("grill") || mn.Contains("radiator") || goLower.Contains("slat"))
                     {
                         _grilleTargets.Add(new MatTarget { renderer = mr, materialIndex = s });
+                        continue;
+                    }
+
+                    if (mn.Contains("fender") || goLower.Contains("fender") || mn.Contains("arch") || goLower.Contains("flare") || mn.Contains("cladding"))
+                    {
+                        _fenderTargets.Add(new MatTarget { renderer = mr, materialIndex = s });
                         continue;
                     }
 

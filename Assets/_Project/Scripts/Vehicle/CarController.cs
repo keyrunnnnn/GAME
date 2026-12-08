@@ -144,6 +144,7 @@ namespace HillDrive.Vehicle
         public float NormalizedRpm => Mathf.InverseLerp(idleRpm, maxRpm, CurrentRpm);
         public int CurrentGearIndex { get; private set; } // 0..N-1 forward, -1 = reverse
         public bool IsReversing { get; set; }
+        public bool ReverseButtonHeld { get; set; }
         public bool IsBraking { get; private set; }
         public bool IsGrounded { get; private set; }
         public bool IsOnDirtSurface { get; private set; }
@@ -509,13 +510,17 @@ namespace HillDrive.Vehicle
 
         private void UpdateGearAndReverseState(float forwardSpeedMs)
         {
-            // Switch into reverse when nearly stopped and holding brake pedal with no throttle
-            if (!IsReversing)
+            // Respect explicit Reverse button hold so CarController never cancels reverse on first throttle frame
+            if (ReverseButtonHeld && forwardSpeedMs < 0.8f)
+            {
+                IsReversing = true;
+            }
+            else if (!IsReversing)
             {
                 if (_brakeInput > 0.15f && _throttleInput < 0.05f && forwardSpeedMs < 0.6f)
                     IsReversing = true;
             }
-            else
+            else if (!ReverseButtonHeld)
             {
                 if (_throttleInput > 0.1f && forwardSpeedMs > -0.8f)
                     IsReversing = false;
@@ -670,12 +675,16 @@ namespace HillDrive.Vehicle
 
             RollAngle = Mathf.Asin(Mathf.Clamp(transform.right.y, -1f, 1f)) * Mathf.Rad2Deg;
 
-            if (!IsReversing)
+            if (ReverseButtonHeld && forwardSpeedMs < 0.8f)
+            {
+                IsReversing = true;
+            }
+            else if (!IsReversing)
             {
                 if (_brakeInput > 0.15f && _throttleInput < 0.05f && forwardSpeedMs < 0.5f)
                     IsReversing = true;
             }
-            else
+            else if (!ReverseButtonHeld)
             {
                 if ((_throttleInput > 0.1f && forwardSpeedMs > -0.6f) || forwardSpeedMs > 0.56f)
                     IsReversing = false;
@@ -1040,13 +1049,29 @@ namespace HillDrive.Vehicle
             MaxWheelSlip = maxSlip;
         }
 
+        private readonly float[] _wheelSpinAngles = new float[4];
+
         private void SyncAllWheelVisuals()
         {
-            foreach (var w in _allWheels)
+            if (_allWheels == null) return;
+            float dt = Time.deltaTime;
+            for (int i = 0; i < _allWheels.Length && i < 4; i++)
             {
+                var w = _allWheels[i];
                 if (w.collider == null || w.visualTransform == null) continue;
-                w.collider.GetWorldPose(out Vector3 pos, out Quaternion rot);
-                w.visualTransform.SetPositionAndRotation(pos, rot);
+
+                // Keep suspension vertical travel from WheelCollider without corrupting local axle orientation
+                w.collider.GetWorldPose(out Vector3 worldPos, out _);
+                Vector3 localPos = transform.InverseTransformPoint(worldPos);
+                Vector3 colLocal = w.collider.transform.localPosition;
+                // Lock X/Z to collider hub so wheel never wobbles sideways or fore-aft; preserve Y suspension travel
+                float clampedY = Mathf.Clamp(localPos.y, colLocal.y - w.collider.suspensionDistance, colLocal.y + 0.08f);
+                w.visualTransform.position = transform.TransformPoint(new Vector3(colLocal.x, clampedY, colLocal.z));
+
+                // Separate steering (Y) from axle spin (X)
+                _wheelSpinAngles[i] = (_wheelSpinAngles[i] + w.collider.rpm * 6f * dt) % 360f;
+                float steer = w.isSteerable ? w.collider.steerAngle : 0f;
+                w.visualTransform.rotation = transform.rotation * Quaternion.Euler(0f, steer, 0f) * Quaternion.Euler(_wheelSpinAngles[i], 0f, 0f);
             }
         }
 
