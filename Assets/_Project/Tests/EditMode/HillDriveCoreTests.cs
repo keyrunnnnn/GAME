@@ -302,5 +302,12 @@ namespace HillDrive.Tests
                 }
             }
         }
+
+        [Test]
+        public void NoDuplicateCarSpecsOutsideResources()
+        {
+            Assert.IsFalse(System.IO.Directory.Exists("Assets/_Project/Data/CarSpecs"),
+                "Legacy duplicate CarSpecSO folder Assets/_Project/Data/CarSpecs should not exist.");
+        }
     }
 }
