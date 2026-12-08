@@ -418,8 +418,42 @@ namespace HillDrive.Editor
             if (!isTharNative)
             {
                 var wvb = root.GetComponent<WheelVisualBinder>();
-                if (wvb != null)
-                    wvb.BindWheels(false);
+                if (wvb != null && !wvb.BindWheels(false))
+                {
+                    // In isolated PrefabStage, mr.bounds can be stale; instantiate temporarily in active scene to resolve exact wheel paths
+                    var tempInst = UnityEngine.Object.Instantiate(root);
+                    try
+                    {
+                        var tempWvb = tempInst.GetComponent<WheelVisualBinder>();
+                        var tempCar = tempInst.GetComponent<CarController>();
+                        if (tempWvb != null && tempWvb.BindWheels(false) && tempCar != null)
+                        {
+                            Transform[] tempWts = { tempCar.FrontLeft.visualTransform, tempCar.FrontRight.visualTransform, tempCar.RearLeft.visualTransform, tempCar.RearRight.visualTransform };
+                            for (int q = 0; q < 4; q++)
+                            {
+                                if (tempWts[q] == null) continue;
+                                foreach (var tmr in tempWts[q].GetComponentsInChildren<MeshRenderer>(true))
+                                {
+                                    // Match by name in allMrs
+                                    foreach (var mr in allMrs)
+                                    {
+                                        if (mr.name == tmr.name && !buckets[q].Contains(mr))
+                                        {
+                                            buckets[q].Add(mr);
+                                            break;
+                                        }
+                                    }
+                                }
+                            }
+                            if (buckets[0].Count > 0 && buckets[1].Count > 0 && buckets[2].Count > 0 && buckets[3].Count > 0)
+                                return buckets;
+                        }
+                    }
+                    finally
+                    {
+                        UnityEngine.Object.DestroyImmediate(tempInst);
+                    }
+                }
             }
 
             if (car != null &&
