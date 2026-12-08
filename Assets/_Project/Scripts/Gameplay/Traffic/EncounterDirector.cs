@@ -31,6 +31,17 @@ namespace HillDrive.Gameplay.Traffic
 
         [Header("Traffic Mix")]
         [SerializeField, Range(0f, 1f)] private float oncomingProbability = 0.75f;
+
+        public const string OncomingTrafficPrefKey = "HillDrive_OncomingTraffic";
+        public static bool IsOncomingTrafficEnabled
+        {
+            get => PlayerPrefs.GetInt(OncomingTrafficPrefKey, 1) == 1;
+            set
+            {
+                PlayerPrefs.SetInt(OncomingTrafficPrefKey, value ? 1 : 0);
+                PlayerPrefs.Save();
+            }
+        }
         [SerializeField] private float defaultCruiseSpeedMs = 7.5f; // ~27 km/h
 
         private readonly List<KinematicTrafficAgent> _activeAgents = new List<KinematicTrafficAgent>(12);
