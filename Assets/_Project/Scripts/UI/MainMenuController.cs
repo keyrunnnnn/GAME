@@ -151,6 +151,7 @@ namespace HillDrive.UI
             RefreshBestTimes();
             RefreshSettingsLabels();
             EnsureOncomingTrafficToggleButton();
+            EnsureProgressionHudUi();
 
             // Load initial vehicle asynchronously so first frame never stalls
             _activeLoadRoutine = StartCoroutine(ShowVehicleAsync(_vehicleIdx, isInitialLoad: true));
@@ -195,6 +196,111 @@ namespace HillDrive.UI
                     RefreshLabel();
                 });
             }
+        }
+
+        private TextMeshProUGUI _progressionBadgeLabel;
+        private GameObject _missionsPopupRoot;
+        private TextMeshProUGUI _missionsListLabel;
+
+        private void EnsureProgressionHudUi()
+        {
+            var canvas = GetComponentInParent<Canvas>() ?? FindAnyObjectByType<Canvas>();
+            if (canvas == null) return;
+            if (canvas.transform.Find("ProgressionHudBar") != null)
+            {
+                RefreshProgressionHud();
+                return;
+            }
+
+            // Compact top-left Coin / Level / Missions badge
+            var barGo = new GameObject("ProgressionHudBar", typeof(RectTransform), typeof(Image), typeof(Button));
+            barGo.transform.SetParent(canvas.transform, false);
+            var barRt = barGo.GetComponent<RectTransform>();
+            barRt.anchorMin = new Vector2(0f, 1f);
+            barRt.anchorMax = new Vector2(0f, 1f);
+            barRt.pivot = new Vector2(0f, 1f);
+            barRt.anchoredPosition = new Vector2(28f, -24f);
+            barRt.sizeDelta = new Vector2(460f, 54f);
+            barGo.GetComponent<Image>().color = new Color(0.08f, 0.11f, 0.17f, 0.90f);
+
+            var lblGo = new GameObject("Label", typeof(RectTransform));
+            lblGo.transform.SetParent(barGo.transform, false);
+            var lblRt = lblGo.GetComponent<RectTransform>();
+            lblRt.anchorMin = Vector2.zero;
+            lblRt.anchorMax = Vector2.one;
+            lblRt.offsetMin = new Vector2(14f, 4f);
+            lblRt.offsetMax = new Vector2(-14f, -4f);
+            _progressionBadgeLabel = lblGo.AddComponent<TextMeshProUGUI>();
+            _progressionBadgeLabel.fontSize = 21f;
+            _progressionBadgeLabel.fontStyle = FontStyles.Bold;
+            _progressionBadgeLabel.alignment = TextAlignmentOptions.MidlineLeft;
+            _progressionBadgeLabel.color = new Color(0.98f, 0.84f, 0.34f, 1f);
+
+            // Collapsible Missions Panel when badge is tapped
+            _missionsPopupRoot = new GameObject("MissionsPopup", typeof(RectTransform), typeof(Image));
+            _missionsPopupRoot.transform.SetParent(canvas.transform, false);
+            var popRt = _missionsPopupRoot.GetComponent<RectTransform>();
+            popRt.anchorMin = new Vector2(0f, 1f);
+            popRt.anchorMax = new Vector2(0f, 1f);
+            popRt.pivot = new Vector2(0f, 1f);
+            popRt.anchoredPosition = new Vector2(28f, -86f);
+            popRt.sizeDelta = new Vector2(520f, 340f);
+            _missionsPopupRoot.GetComponent<Image>().color = new Color(0.06f, 0.09f, 0.14f, 0.96f);
+
+            var mTxtGo = new GameObject("MissionsText", typeof(RectTransform));
+            mTxtGo.transform.SetParent(_missionsPopupRoot.transform, false);
+            var mRt = mTxtGo.GetComponent<RectTransform>();
+            mRt.anchorMin = Vector2.zero;
+            mRt.anchorMax = Vector2.one;
+            mRt.offsetMin = new Vector2(18f, 14f);
+            mRt.offsetMax = new Vector2(-18f, -14f);
+            _missionsListLabel = mTxtGo.AddComponent<TextMeshProUGUI>();
+            _missionsListLabel.fontSize = 18f;
+            _missionsListLabel.alignment = TextAlignmentOptions.TopLeft;
+            _missionsListLabel.color = new Color(0.92f, 0.95f, 1f, 1f);
+            _missionsPopupRoot.SetActive(false);
+
+            barGo.GetComponent<Button>().onClick.AddListener(() =>
+            {
+                if (_missionsPopupRoot != null)
+                {
+                    _missionsPopupRoot.SetActive(!_missionsPopupRoot.activeSelf);
+                    if (_missionsPopupRoot.activeSelf) RefreshProgressionHud();
+                }
+            });
+
+            if (HillDrive.Progression.PlayerProgressionManager.Instance != null)
+                HillDrive.Progression.PlayerProgressionManager.Instance.OnProgressionChanged += RefreshProgressionHud;
+
+            RefreshProgressionHud();
+        }
+
+        private void RefreshProgressionHud()
+        {
+            var prog = HillDrive.Progression.PlayerProgressionManager.Instance;
+            var mm = HillDrive.Progression.MissionManager.Instance;
+            if (prog == null) return;
+
+            int doneMissions = 0;
+            int totalMissions = mm != null ? mm.Missions.Count : 0;
+            var sb = new System.Text.StringBuilder();
+            sb.AppendLine($"<b>EXPEDITION MISSIONS</b>   (LVL {prog.Level}  •  {prog.XP} XP  •  {prog.TotalDistanceKm:F1} km)\n");
+            if (mm != null)
+            {
+                for (int i = 0; i < mm.Missions.Count; i++)
+                {
+                    var m = mm.Missions[i];
+                    if (m == null) continue;
+                    var e = prog.GetOrCreateMissionProgress(m.missionId);
+                    if (e.completed) doneMissions++;
+                    string status = e.completed ? "<color=#4ADE80>[DONE]</color>" : "<color=#FBBF24>[OPEN]</color>";
+                    sb.AppendLine($"{status} <b>{m.title}</b> (+{m.rewardCoins}c) — {m.description}");
+                }
+            }
+            if (_progressionBadgeLabel != null)
+                _progressionBadgeLabel.text = $"LVL {prog.Level}  •  {prog.Coins} COINS  •  MISSIONS {doneMissions}/{totalMissions}";
+            if (_missionsListLabel != null)
+                _missionsListLabel.text = sb.ToString();
         }
 
         private void Update()
@@ -406,7 +512,21 @@ namespace HillDrive.UI
                 if (i == _vehicleIdx) availPos = availTotal;
             }
             if (vehicleNameLabel != null) vehicleNameLabel.text = $"{spec.DisplayName}  ({availPos}/{availTotal})";
-            if (vehicleTaglineLabel != null) vehicleTaglineLabel.text = _baseTagline;
+            if (vehicleTaglineLabel != null)
+            {
+                var prog = HillDrive.Progression.PlayerProgressionManager.Instance;
+                if (prog != null)
+                {
+                    bool owned = prog.IsVehicleOwned(spec.Id);
+                    int price = prog.GetVehiclePrice(spec.Id);
+                    string badge = owned ? "OWNED" : $"LOCKED ({price} COINS)";
+                    vehicleTaglineLabel.text = $"{_baseTagline}  •  {badge}";
+                }
+                else
+                {
+                    vehicleTaglineLabel.text = _baseTagline;
+                }
+            }
         }
 
         private void LoadMapScene(string sceneName)
@@ -434,6 +554,8 @@ namespace HillDrive.UI
 
         private void OnDisable()
         {
+            if (HillDrive.Progression.PlayerProgressionManager.Instance != null)
+                HillDrive.Progression.PlayerProgressionManager.Instance.OnProgressionChanged -= RefreshProgressionHud;
             FlushPrefsIfDirty();
             RestoreRenderScale();
         }
@@ -487,6 +609,7 @@ namespace HillDrive.UI
             _prefsDirty = true;
             RefreshSettingsLabels();
             EnsureOncomingTrafficToggleButton();
+            EnsureProgressionHudUi();
         }
 
         public void OpenCustomizePanel()

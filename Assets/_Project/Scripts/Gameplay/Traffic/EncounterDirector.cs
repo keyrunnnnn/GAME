@@ -33,6 +33,7 @@ namespace HillDrive.Gameplay.Traffic
         [SerializeField, Range(0f, 1f)] private float oncomingProbability = 0.75f;
 
         public const string OncomingTrafficPrefKey = "HillDrive_OncomingTraffic";
+        public static event System.Action<bool> OnOncomingTrafficToggled;
         public static bool IsOncomingTrafficEnabled
         {
             get => PlayerPrefs.GetInt(OncomingTrafficPrefKey, 1) == 1;
@@ -40,6 +41,7 @@ namespace HillDrive.Gameplay.Traffic
             {
                 PlayerPrefs.SetInt(OncomingTrafficPrefKey, value ? 1 : 0);
                 PlayerPrefs.Save();
+                OnOncomingTrafficToggled?.Invoke(value);
             }
         }
         [SerializeField] private float defaultCruiseSpeedMs = 7.5f; // ~27 km/h
@@ -62,8 +64,49 @@ namespace HillDrive.Gameplay.Traffic
             EnsureDependencies();
         }
 
+        private void OnEnable()
+        {
+            OnOncomingTrafficToggled += HandleOncomingToggled;
+        }
+
+        private void OnDisable()
+        {
+            OnOncomingTrafficToggled -= HandleOncomingToggled;
+        }
+
+        private void HandleOncomingToggled(bool enabled)
+        {
+            if (!enabled) DespawnAllOncomingAgents();
+        }
+
+        public void DespawnAllOncomingAgents()
+        {
+            for (int i = _activeAgents.Count - 1; i >= 0; i--)
+            {
+                var agent = _activeAgents[i];
+                if (agent == null)
+                {
+                    _activeAgents.RemoveAt(i);
+                    continue;
+                }
+                if (agent.TravelDirection < 0)
+                {
+                    agent.gameObject.SetActive(false);
+                    _activeAgents.RemoveAt(i);
+                    _pool.Enqueue(agent);
+                }
+            }
+        }
+
         public void ApplyTrafficConfig()
         {
+            if (mapTrafficConfig == null)
+            {
+                string sName = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
+                string shortName = sName.Replace("Route", "");
+                mapTrafficConfig = Resources.Load<MapTrafficConfigSO>($"TrafficConfigs/TrafficConfig_{shortName}")
+                                ?? Resources.Load<MapTrafficConfigSO>($"TrafficConfigs/TrafficConfig_{sName}");
+            }
             if (mapTrafficConfig == null) return;
             maxActiveVehicles = Mathf.Max(1, Mathf.RoundToInt(mapTrafficConfig.maxActiveTraffic * mapTrafficConfig.trafficDensity));
             oncomingProbability = Mathf.Clamp01(mapTrafficConfig.oncomingPercentage);
@@ -106,10 +149,26 @@ namespace HillDrive.Gameplay.Traffic
             }
         }
 
+        private CarController FindPlayerCar()
+        {
+            var playerGo = GameObject.FindGameObjectWithTag("Player");
+            if (playerGo != null)
+            {
+                var taggedCar = playerGo.GetComponent<CarController>();
+                if (taggedCar != null) return taggedCar;
+            }
+            foreach (var c in FindObjectsByType<CarController>(FindObjectsSortMode.None))
+            {
+                if (!c.name.StartsWith("Traffic_") && !c.name.StartsWith("AI_"))
+                    return c;
+            }
+            return FindAnyObjectByType<CarController>();
+        }
+
         private void EnsureDependencies()
         {
             if (roadData == null) roadData = FindAnyObjectByType<RoadData>();
-            if (playerCar == null) playerCar = FindAnyObjectByType<CarController>();
+            if (playerCar == null) playerCar = FindPlayerCar();
 
             if (_poolRoot == null)
             {
@@ -159,12 +218,38 @@ namespace HillDrive.Gameplay.Traffic
                 Destroy(legacy);
             }
 
+            // Strip any accidental player-only physics/audio/controller components (dependents before CarController)
+            foreach (var wc in instance.GetComponentsInChildren<WheelCollider>(true)) DestroyImmediate(wc);
+            var straySurf = instance.GetComponent<SurfaceDetector>(); if (straySurf != null) DestroyImmediate(straySurf);
+            var strayTherm = instance.GetComponent<VehicleThermalSystem>(); if (strayTherm != null) DestroyImmediate(strayTherm);
+            var strayChock = instance.GetComponent<HillStartAndChockSystem>(); if (strayChock != null) DestroyImmediate(strayChock);
+            var strayTyre = instance.GetComponent<TyreAndSurfaceSystem>(); if (strayTyre != null) DestroyImmediate(strayTyre);
+            var strayWad = instance.GetComponent<WaterWadingHandler>(); if (strayWad != null) DestroyImmediate(strayWad);
+            var strayWvb = instance.GetComponent<WheelVisualBinder>(); if (strayWvb != null) DestroyImmediate(strayWvb);
+            var strayFx = instance.GetComponent<CarEffectsController>(); if (strayFx != null) DestroyImmediate(strayFx);
+            var strayVac = instance.GetComponent<HillDrive.Audio.VehicleAudioController>(); if (strayVac != null) DestroyImmediate(strayVac);
+            var strayFuel = instance.GetComponent<FuelSystem>(); if (strayFuel != null) DestroyImmediate(strayFuel);
+            var strayCust = instance.GetComponent<CarCustomizationApplier>(); if (strayCust != null) DestroyImmediate(strayCust);
+            var strayLights = instance.GetComponent<CarLightsController>(); if (strayLights != null) DestroyImmediate(strayLights);
+            var strayCar = instance.GetComponent<CarController>(); if (strayCar != null) DestroyImmediate(strayCar);
+
+            // Guarantee no traffic AudioSource ever blasts PlayOnAwake when enabled from pool
+            foreach (var src in instance.GetComponentsInChildren<AudioSource>(true))
+            {
+                src.playOnAwake = false;
+                if (src.isPlaying) src.Stop();
+            }
+
             if (horn == null)
             {
                 horn = instance.AddComponent<AudioSource>();
                 horn.spatialBlend = 1.0f;
                 horn.minDistance = 4f;
                 horn.maxDistance = 55f;
+                horn.playOnAwake = false;
+            }
+            else
+            {
                 horn.playOnAwake = false;
             }
             if (horn.clip == null && hornAudioClip != null)
@@ -185,8 +270,9 @@ namespace HillDrive.Gameplay.Traffic
             if (_pool.Count == 0) return;
 
             UpdatePlayerSplineCoords();
+            int dir = IsOncomingTrafficEnabled ? -1 : 1;
             float spawnS = Mathf.Clamp(_playerS + 95f, 40f, roadData.TotalLength - 30f);
-            SpawnAgentAtS(spawnS, -1);
+            SpawnAgentAtS(spawnS, dir);
             _initialEncounterStaged = true;
         }
 
@@ -195,7 +281,7 @@ namespace HillDrive.Gameplay.Traffic
             if (roadData == null || roadData.TotalLength <= 1f) return;
             if (playerCar == null)
             {
-                playerCar = FindAnyObjectByType<CarController>();
+                playerCar = FindPlayerCar();
                 if (playerCar == null) return;
             }
 
@@ -257,9 +343,18 @@ namespace HillDrive.Gameplay.Traffic
                 attempts++;
                 bool oncoming = IsOncomingTrafficEnabled && (Random.value <= oncomingProbability);
                 int dir = oncoming ? -1 : 1;
-                float spawnS = oncoming
-                    ? _playerS + Random.Range(minSpawnAhead, maxSpawnAhead)
-                    : _playerS - Random.Range(minSpawnBehind, maxSpawnBehind);
+                float spawnS;
+                if (oncoming)
+                {
+                    spawnS = _playerS + Random.Range(minSpawnAhead, maxSpawnAhead);
+                }
+                else
+                {
+                    // Near start of route, place same-direction traffic ahead so road stays populated
+                    spawnS = _playerS < minSpawnBehind + 20f
+                        ? _playerS + Random.Range(minSpawnAhead, maxSpawnAhead)
+                        : _playerS - Random.Range(minSpawnBehind, maxSpawnBehind);
+                }
 
                 spawnS = Mathf.Clamp(spawnS, 30f, roadData.TotalLength - 30f);
                 if (IsSpaceFree(spawnS, 28f))

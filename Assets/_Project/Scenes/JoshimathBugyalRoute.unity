@@ -25630,6 +25630,73 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1119821617}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1124713922
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1124713924}
+  - component: {fileID: 1124713923}
+  m_Layer: 0
+  m_Name: CarInputController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1124713923
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1124713922}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 946838208a0eca646b3e0fa45722043f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HillDrive.InputSystem.CarInputProvider
+  targetCar: {fileID: 2146309998}
+  carLights: {fileID: 0}
+  carEffects: {fileID: 0}
+  cameraManager: {fileID: 1848259747}
+  weatherController: {fileID: 261340341}
+  routeProgress: {fileID: 261340342}
+  hudController: {fileID: 1326118993}
+  steeringWheel: {fileID: 1326118992}
+  gasButton: {fileID: 1326118991}
+  brakeButton: {fileID: 1326118990}
+  reverseButton: {fileID: 1326118989}
+  handbrakeButton: {fileID: 0}
+  hornButton: {fileID: 1326118988}
+  steeringSideRoot: {fileID: 1326118987}
+  pedalsSideRoot: {fileID: 1326118986}
+  steerMode: 0
+  steerLeftButton: {fileID: 1326118985}
+  steerRightButton: {fileID: 1326118984}
+  arrowButtonsRoot: {fileID: 0}
+  steeringWheelGraphicRoot: {fileID: 1326118983}
+  buttonSteerRate: 4.5
+  tiltSensitivity: 1.45
+  tiltDeadzone: 0.06
+--- !u!4 &1124713924
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1124713922}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1127304641
 GameObject:
   m_ObjectHideFlags: 0
@@ -30105,6 +30172,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1848259747}
     - target: {fileID: 7141394470461034281, guid: fd18de8265937834ba4e599348c9521e, type: 3}
+      propertyPath: inputProvider
+      value: 
+      objectReference: {fileID: 1124713923}
+    - target: {fileID: 7141394470461034281, guid: fd18de8265937834ba4e599348c9521e, type: 3}
       propertyPath: qualityController
       value: 
       objectReference: {fileID: 261340340}
@@ -30117,6 +30188,109 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: fd18de8265937834ba4e599348c9521e, type: 3}
+--- !u!1 &1326118983 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 750289339406883774, guid: fd18de8265937834ba4e599348c9521e, type: 3}
+  m_PrefabInstance: {fileID: 1326118982}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1326118984 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5066877345496669950, guid: fd18de8265937834ba4e599348c9521e, type: 3}
+  m_PrefabInstance: {fileID: 1326118982}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d42a5c1d58159e543a753b957395edc4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HillDrive.UI.HoldButton
+--- !u!114 &1326118985 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2973772204926034666, guid: fd18de8265937834ba4e599348c9521e, type: 3}
+  m_PrefabInstance: {fileID: 1326118982}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d42a5c1d58159e543a753b957395edc4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HillDrive.UI.HoldButton
+--- !u!224 &1326118986 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 364497211220313035, guid: fd18de8265937834ba4e599348c9521e, type: 3}
+  m_PrefabInstance: {fileID: 1326118982}
+  m_PrefabAsset: {fileID: 0}
+--- !u!224 &1326118987 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 3880440456584358651, guid: fd18de8265937834ba4e599348c9521e, type: 3}
+  m_PrefabInstance: {fileID: 1326118982}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1326118988 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7653185460829425877, guid: fd18de8265937834ba4e599348c9521e, type: 3}
+  m_PrefabInstance: {fileID: 1326118982}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d42a5c1d58159e543a753b957395edc4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HillDrive.UI.HoldButton
+--- !u!114 &1326118989 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4776612630018847437, guid: fd18de8265937834ba4e599348c9521e, type: 3}
+  m_PrefabInstance: {fileID: 1326118982}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d42a5c1d58159e543a753b957395edc4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HillDrive.UI.HoldButton
+--- !u!114 &1326118990 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7787794893425363265, guid: fd18de8265937834ba4e599348c9521e, type: 3}
+  m_PrefabInstance: {fileID: 1326118982}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d42a5c1d58159e543a753b957395edc4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HillDrive.UI.HoldButton
+--- !u!114 &1326118991 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 53381185054123230, guid: fd18de8265937834ba4e599348c9521e, type: 3}
+  m_PrefabInstance: {fileID: 1326118982}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d42a5c1d58159e543a753b957395edc4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HillDrive.UI.HoldButton
+--- !u!114 &1326118992 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7895041099617138563, guid: fd18de8265937834ba4e599348c9521e, type: 3}
+  m_PrefabInstance: {fileID: 1326118982}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1326118983}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f8b56d98ef0522247a7d6ac67412ce21, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HillDrive.UI.TouchSteeringWheel
+--- !u!114 &1326118993 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7141394470461034281, guid: fd18de8265937834ba4e599348c9521e, type: 3}
+  m_PrefabInstance: {fileID: 1326118982}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6acb8f5dd573fdc4cb32f00e0d8b1e62, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HillDrive.UI.DriveHudController
 --- !u!1 &1330012877
 GameObject:
   m_ObjectHideFlags: 0
@@ -33127,8 +33301,27 @@ MonoBehaviour:
   roadData: {fileID: 1442612750}
   playerCar: {fileID: 0}
   hornAudioClip: {fileID: 0}
-  trafficPrefabs: []
-  mapTrafficConfig: {fileID: 0}
+  trafficPrefabs:
+  - {fileID: 1224111243449147862, guid: e355430e83f02184985fb27924ebbe76, type: 3}
+  - {fileID: 5342041357543956558, guid: 19497fafc3617264681f587616ceb2ba, type: 3}
+  - {fileID: 7927199756299845367, guid: 7b2977fd9b9d87847a31ee4b7761c0af, type: 3}
+  - {fileID: 7833576881483117161, guid: fc3bba7c8dca76649961080005220fd2, type: 3}
+  - {fileID: 4052495360293087955, guid: e8577f9a24a8ec3439510a5f6f008e90, type: 3}
+  - {fileID: 7835964808988077985, guid: 4bf8b7a3c8424a14fb8b9aeecd469318, type: 3}
+  - {fileID: 1752082954610265514, guid: cc1bad41e72306042a7f94aab42f9303, type: 3}
+  - {fileID: 8500398004207005986, guid: a14c6aee34705ff469e8b7d8d2f7998a, type: 3}
+  - {fileID: 4388545918752294297, guid: cb4338c493dcf60468983ed09f525ddf, type: 3}
+  - {fileID: 3777523016483374494, guid: 45474bc77e9238345961aeda19d47ffb, type: 3}
+  - {fileID: 6984549892235479165, guid: 4dcfeb17de93d384d90cb9241ec52c23, type: 3}
+  - {fileID: 4904480180641291172, guid: 9eb93075f60892f49bcca964c04405aa, type: 3}
+  - {fileID: 2112489549965785739, guid: c8affcb83c4c70b498afc42d1cdbff3c, type: 3}
+  - {fileID: 592826046572539790, guid: f0cfbe0f741ba174fb91138c9884e5a2, type: 3}
+  - {fileID: 215169417757207467, guid: defaac0b73259ca4f8a3df7821ee9f46, type: 3}
+  - {fileID: 5013512882510623542, guid: 88ade2a147b62d94a97231cd4bba9e21, type: 3}
+  - {fileID: 8574583419427876899, guid: a4f291d6e8a34b3499d30286aa8b4549, type: 3}
+  - {fileID: 8801022712431038969, guid: f6eb6f294d45f6c4f9eb7328d7fc2ca0, type: 3}
+  - {fileID: 8835947210850044317, guid: d13c3d56b2653954bbbabb2102e7132e, type: 3}
+  mapTrafficConfig: {fileID: 11400000, guid: 16d1711f3faef414d86dad490f0c3c96, type: 2}
   maxActiveVehicles: 8
   minSpawnAhead: 65
   maxSpawnAhead: 155
@@ -51637,3 +51830,4 @@ SceneRoots:
   - {fileID: 1115077998}
   - {fileID: 1438138198}
   - {fileID: 1135255938}
+  - {fileID: 1124713924}

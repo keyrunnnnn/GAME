@@ -122,6 +122,11 @@ namespace HillDrive.Vehicle
                 }
             }
 
+            // Compute vehicle mid-Z from WheelColliders (fallback 0) so rear-shifted models bucket FL/FR accurately
+            float midZ = 0f;
+            if (car.FrontLeft.collider != null && car.RearLeft.collider != null)
+                midZ = (car.FrontLeft.collider.transform.localPosition.z + car.RearLeft.collider.transform.localPosition.z) * 0.5f;
+
             // Bucket into 4 quadrants: 0=FL (-x,+z), 1=FR (+x,+z), 2=RL (-x,-z), 3=RR (+x,-z)
             var buckets = new List<MeshRenderer>[4];
             for (int q = 0; q < 4; q++) buckets[q] = new List<MeshRenderer>(16);
@@ -129,12 +134,39 @@ namespace HillDrive.Vehicle
             for (int i = 0; i < candidates.Count; i++)
             {
                 var mr = candidates[i];
-                Vector3 lc = transform.InverseTransformPoint(mr.bounds.center);
-                int q = (lc.z >= 0f ? 0 : 2) + (lc.x >= 0f ? 1 : 0);
+                Vector3 lc = GetLocalRendererCenter(mr);
+                int q = (lc.z >= midZ ? 0 : 2) + (lc.x >= 0f ? 1 : 0);
                 buckets[q].Add(mr);
             }
 
+            // Secondary geometric rescue pass for any empty quadrant (e.g., Fortuner front wheels)
             bool all4 = buckets[0].Count > 0 && buckets[1].Count > 0 && buckets[2].Count > 0 && buckets[3].Count > 0;
+            if (!all4)
+            {
+                for (int i = 0; i < allMrs.Length; i++)
+                {
+                    var mr = allMrs[i];
+                    if (mr == null || !mr.enabled || !mr.gameObject.activeInHierarchy) continue;
+                    string n = mr.name.ToLowerInvariant();
+                    if (n.Contains("door") || n.Contains("mirror") || n.Contains("light") || n.Contains("glass") ||
+                        n.Contains("seat") || n.Contains("bumper") || n.Contains("bonnet") || n.Contains("boot") ||
+                        n.Contains("steering") || n.Contains("volante") || n.Contains("spare") || n.Contains("exhaust") ||
+                        n.Contains("chassis") || n.Contains("body") || n.Contains("interior") || n.Contains("roof"))
+                        continue;
+
+                    Vector3 lc = GetLocalRendererCenter(mr);
+                    Vector3 ls = GetLocalRendererSize(mr);
+                    if (ls.x < 0.85f && ls.y < 1.15f && ls.z < 1.15f &&
+                        lc.y > 0.05f && lc.y < 0.85f &&
+                        Mathf.Abs(lc.x) > 0.45f && Mathf.Abs(lc.z - midZ) > 0.55f)
+                    {
+                        int q = (lc.z >= midZ ? 0 : 2) + (lc.x >= 0f ? 1 : 0);
+                        if (buckets[q].Count == 0 || !buckets[q].Contains(mr))
+                            buckets[q].Add(mr);
+                    }
+                }
+                all4 = buckets[0].Count > 0 && buckets[1].Count > 0 && buckets[2].Count > 0 && buckets[3].Count > 0;
+            }
             if (!all4)
             {
                 hasFusedWheels = true;
@@ -221,6 +253,25 @@ namespace HillDrive.Vehicle
             hasFusedWheels = false;
             auditNotes = $"Bound 4 pivots ({buckets[0].Count},{buckets[1].Count},{buckets[2].Count},{buckets[3].Count} meshes)";
             return true;
+        }
+
+        private Vector3 GetLocalRendererCenter(MeshRenderer mr)
+        {
+            var mf = mr.GetComponent<MeshFilter>();
+            if (mf != null && mf.sharedMesh != null)
+                return transform.InverseTransformPoint(mf.transform.TransformPoint(mf.sharedMesh.bounds.center));
+            return transform.InverseTransformPoint(mr.bounds.center);
+        }
+
+        private Vector3 GetLocalRendererSize(MeshRenderer mr)
+        {
+            var mf = mr.GetComponent<MeshFilter>();
+            if (mf != null && mf.sharedMesh != null)
+            {
+                Vector3 s = Vector3.Scale(mf.sharedMesh.bounds.size, mf.transform.lossyScale);
+                return new Vector3(Mathf.Abs(s.x), Mathf.Abs(s.y), Mathf.Abs(s.z));
+            }
+            return mr.bounds.size;
         }
 
         private static bool AllChildrenInBucket(Transform parent, List<MeshRenderer> bucket)

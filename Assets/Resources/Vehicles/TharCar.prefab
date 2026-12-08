@@ -3374,7 +3374,7 @@ MonoBehaviour:
     collider: {fileID: 3259564783992582942}
     visualTransform: {fileID: 754189857831453869}
     isFront: 0
-  carSpec: {fileID: 0}
+  carSpec: {fileID: 11400000, guid: 64e096977edf1f54e9c87ee729aa7a93, type: 2}
   driveType: 1
   maxMotorTorque: 2400
   maxSpeedKmh: 110
@@ -3566,6 +3566,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HillDrive.Vehicle.CarCustomizationApplier
   bodyMaterial: {fileID: 2100000, guid: ff28905cdbff98f49945daa2153225fa, type: 2}
   carController: {fileID: 3311956578733833172}
+  vehicleIdOverride: 
 --- !u!114 &7963519931362779677
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13276,7 +13277,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: cfcf671b915345840ad91fee4ee6f1af, type: 3}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 0.5
   m_Pitch: 1
   Loop: 1

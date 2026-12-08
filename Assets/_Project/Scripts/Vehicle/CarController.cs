@@ -145,6 +145,7 @@ namespace HillDrive.Vehicle
         public int CurrentGearIndex { get; private set; } // 0..N-1 forward, -1 = reverse
         public bool IsReversing { get; set; }
         public bool ReverseButtonHeld { get; set; }
+        public CarSpecSO ActiveSpec => carSpec;
         public bool IsBraking { get; private set; }
         public bool IsGrounded { get; private set; }
         public bool IsOnDirtSurface { get; private set; }
@@ -1070,7 +1071,7 @@ namespace HillDrive.Vehicle
 
                 // Separate steering (Y) from axle spin (X)
                 _wheelSpinAngles[i] = (_wheelSpinAngles[i] + w.collider.rpm * 6f * dt) % 360f;
-                float steer = w.isSteerable ? w.collider.steerAngle : 0f;
+                float steer = (i < 2) ? w.collider.steerAngle : 0f;
                 w.visualTransform.rotation = transform.rotation * Quaternion.Euler(0f, steer, 0f) * Quaternion.Euler(_wheelSpinAngles[i], 0f, 0f);
             }
         }

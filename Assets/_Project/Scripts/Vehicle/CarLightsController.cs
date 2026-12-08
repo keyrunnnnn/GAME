@@ -64,11 +64,20 @@ namespace HillDrive.Vehicle
             }
         }
 
+        private static bool HasAnyValidRenderer(Renderer[] arr)
+        {
+            if (arr == null || arr.Length == 0) return false;
+            for (int i = 0; i < arr.Length; i++)
+                if (arr[i] != null && arr[i].gameObject.activeInHierarchy) return true;
+            return false;
+        }
+
         private void AutoDiscoverRenderersIfEmpty()
         {
-            bool needHead = headlightRenderers == null || headlightRenderers.Length == 0;
-            bool needBrake = brakeLightRenderers == null || brakeLightRenderers.Length == 0;
-            bool needRev = reverseLightRenderers == null || reverseLightRenderers.Length == 0;
+            bool needHead = !HasAnyValidRenderer(headlightRenderers);
+            bool needBrake = !HasAnyValidRenderer(brakeLightRenderers);
+            bool needRev = !HasAnyValidRenderer(reverseLightRenderers);
+            AlignHeadlightBeamsToVehicleBounds();
             if (!needHead && !needBrake && !needRev) return;
 
             var heads = new System.Collections.Generic.List<Renderer>();
@@ -104,7 +113,19 @@ namespace HillDrive.Vehicle
             if (needRev && revs.Count > 0) reverseLightRenderers = revs.ToArray();
         }
 
-        private Renderer[] CreateFallbackLightLenses(string prefix, bool isFront)
+        private void AlignHeadlightBeamsToVehicleBounds()
+        {
+            if (headlightBeams == null || headlightBeams.Length < 2) return;
+            if (gameObject.name.Contains("TharCar")) return;
+            Bounds b = ComputeLocalMeshBounds();
+            float x = b.extents.x * 0.68f;
+            float y = b.min.y + b.size.y * 0.45f;
+            float z = b.max.z - 0.05f;
+            if (headlightBeams[0] != null) headlightBeams[0].transform.localPosition = new Vector3(-x, y, z);
+            if (headlightBeams[1] != null) headlightBeams[1].transform.localPosition = new Vector3(x, y, z);
+        }
+
+        private Bounds ComputeLocalMeshBounds()
         {
             Bounds b = new Bounds(Vector3.up * 0.9f, new Vector3(1.8f, 1.6f, 4.1f));
             bool hasB = false;
@@ -118,6 +139,12 @@ namespace HillDrive.Vehicle
                 Bounds lb = new Bounds(c, new Vector3(Mathf.Abs(s.x), Mathf.Abs(s.y), Mathf.Abs(s.z)));
                 if (!hasB) { b = lb; hasB = true; } else b.Encapsulate(lb);
             }
+            return b;
+        }
+
+        private Renderer[] CreateFallbackLightLenses(string prefix, bool isFront)
+        {
+            Bounds b = ComputeLocalMeshBounds();
 
             float x = b.extents.x * 0.72f;
             float y = b.min.y + b.size.y * (isFront ? 0.44f : 0.46f);
@@ -130,7 +157,7 @@ namespace HillDrive.Vehicle
                 var go = GameObject.CreatePrimitive(PrimitiveType.Cube);
                 go.name = $"{prefix}_{(side == 0 ? "L" : "R")}";
                 var col = go.GetComponent<Collider>();
-                if (col != null) Destroy(col);
+                if (col != null) DestroyImmediate(col);
                 go.transform.SetParent(transform, false);
                 go.transform.localPosition = new Vector3(side == 0 ? -x : x, y, z);
                 go.transform.localScale = scale;

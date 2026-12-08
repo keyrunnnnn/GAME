@@ -56,6 +56,9 @@ namespace HillDrive.Gameplay
         private int _nearestSampleIdx;
         private float _upsideDownTimer;
         private bool _timerStarted;
+        private Vector3 _lastOdometerPos;
+        private bool _hasOdometerPos;
+        private float _pendingOdometerMeters;
 
         private string SceneBestTimeKey => $"{BestTimePrefKey}_{SceneManager.GetActiveScene().name}";
 
@@ -202,6 +205,31 @@ namespace HillDrive.Gameplay
             if (_timerStarted && !SummitReached)
             {
                 ElapsedSeconds += Time.deltaTime;
+                if (!_hasOdometerPos)
+                {
+                    _lastOdometerPos = carPos;
+                    _hasOdometerPos = true;
+                }
+                else
+                {
+                    float stepM = Vector3.Distance(carPos, _lastOdometerPos);
+                    if (stepM > 0.25f && stepM < 50f)
+                    {
+                        _pendingOdometerMeters += stepM;
+                        _lastOdometerPos = carPos;
+                        if (_pendingOdometerMeters >= 100f)
+                        {
+                            float deltaKm = _pendingOdometerMeters / 1000f;
+                            _pendingOdometerMeters = 0f;
+                            HillDrive.Progression.PlayerProgressionManager.Instance?.AddDriveStats(deltaKm, 0f);
+                            HillDrive.Progression.MissionManager.Instance?.RecordDistance(deltaKm);
+                        }
+                    }
+                    else if (stepM >= 50f)
+                    {
+                        _lastOdometerPos = carPos; // Respawn teleport; do not count as driven distance
+                    }
+                }
             }
 
             // Check next checkpoint
@@ -248,7 +276,10 @@ namespace HillDrive.Gameplay
                             int earnedXp = 150 + LastEarnedStars * 50;
                             prog.AddCoins(earnedCoins);
                             prog.AddXP(earnedXp);
-                            prog.AddDriveStats(0f, ElapsedSeconds);
+                            float remainingKm = (_pendingOdometerMeters > 1f ? _pendingOdometerMeters : TotalRouteMeters) / 1000f;
+                            _pendingOdometerMeters = 0f;
+                            prog.AddDriveStats(remainingKm, ElapsedSeconds);
+                            HillDrive.Progression.MissionManager.Instance?.RecordDistance(remainingKm);
                         }
                         HillDrive.Progression.MissionManager.Instance?.RecordRouteCompleted(
                             UnityEngine.SceneManagement.SceneManager.GetActiveScene().name,

@@ -69,6 +69,10 @@ PrefabInstance:
       value: Player
       objectReference: {fileID: 0}
     - target: {fileID: 3311956578733833172, guid: 45691bbdc322c8f4d9f8a4eeba2f17ad, type: 3}
+      propertyPath: carSpec
+      value: 
+      objectReference: {fileID: 11400000, guid: b052c59420708e248bbc76263ebdc7cd, type: 2}
+    - target: {fileID: 3311956578733833172, guid: 45691bbdc322c8f4d9f8a4eeba2f17ad, type: 3}
       propertyPath: maxMotorTorque
       value: 2900
       objectReference: {fileID: 0}
@@ -128,6 +132,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4983199971667389461, guid: 45691bbdc322c8f4d9f8a4eeba2f17ad, type: 3}
+      propertyPath: m_PlayOnAwake
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7963519931362779677, guid: 45691bbdc322c8f4d9f8a4eeba2f17ad, type: 3}
+      propertyPath: headlightRenderers.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7963519931362779677, guid: 45691bbdc322c8f4d9f8a4eeba2f17ad, type: 3}
+      propertyPath: brakeLightRenderers.Array.size
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7963519931362779677, guid: 45691bbdc322c8f4d9f8a4eeba2f17ad, type: 3}
       propertyPath: 'headlightRenderers.Array.data[0]'
       value: 
@@ -151,6 +167,10 @@ PrefabInstance:
     - target: {fileID: 7963519931362779677, guid: 45691bbdc322c8f4d9f8a4eeba2f17ad, type: 3}
       propertyPath: 'headlightRenderers.Array.data[5]'
       value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7963519931362779677, guid: 45691bbdc322c8f4d9f8a4eeba2f17ad, type: 3}
+      propertyPath: reverseLightRenderers.Array.size
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7963519931362779677, guid: 45691bbdc322c8f4d9f8a4eeba2f17ad, type: 3}
       propertyPath: 'brakeLightRenderers.Array.data[0]'

@@ -30,6 +30,16 @@ namespace HillDrive.CameraSystem
             targetCar = target;
             if (targetCar == null) return;
 
+            // Prefer explicit per-vehicle calibrated FPV offset from CarSpecSO when authored
+            var spec = targetCar.ActiveSpec;
+            if (spec != null && spec.fpvCameraLocalOffset.sqrMagnitude > 0.01f)
+            {
+                localAnchorOffset = spec.fpvCameraLocalOffset;
+                localEulerOffset = spec.fpvCameraLocalEuler;
+                if (spec.cockpitFov >= 50f && spec.cockpitFov <= 90f) baseFov = spec.cockpitFov;
+                return;
+            }
+
             Bounds localBounds = new Bounds(Vector3.zero, Vector3.zero);
             bool hasBounds = false;
             Transform carT = targetCar.transform;
@@ -50,9 +60,11 @@ namespace HillDrive.CameraSystem
 
             if (hasBounds)
             {
-                float eyeY = Mathf.Clamp(localBounds.max.y * 0.76f, 1.18f, 1.66f);
-                float eyeZ = Mathf.Clamp(localBounds.max.z * 0.36f, 0.58f, 1.05f);
-                localAnchorOffset = new Vector3(0f, eyeY, eyeZ);
+                // Indian RHD driver eye position: slight right offset, upper cabin height, clear ahead of dash
+                float eyeX = Mathf.Clamp(localBounds.extents.x * 0.30f, 0.24f, 0.38f);
+                float eyeY = Mathf.Clamp(localBounds.max.y * 0.75f, 1.16f, 1.62f);
+                float eyeZ = Mathf.Clamp(localBounds.max.z * 0.28f, 0.45f, 0.92f);
+                localAnchorOffset = new Vector3(eyeX, eyeY, eyeZ);
             }
         }
 

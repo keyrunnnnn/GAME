@@ -101,8 +101,10 @@ namespace HillDrive.Vehicle
         public float fullTankDurationSeconds = 420f;
 
         [Header("Cabin & Interior (Stage C)")]
-        public Vector3 driverEyeOffset = new Vector3(-0.35f, 0.68f, -0.05f); // UNUSED (Phase 3)
-        public float cockpitFov = 65f; // UNUSED (Phase 3)
+        public Vector3 driverEyeOffset = new Vector3(0.32f, 1.38f, 0.35f);
+        public Vector3 fpvCameraLocalOffset = Vector3.zero;
+        public Vector3 fpvCameraLocalEuler = new Vector3(3f, 0f, 0f);
+        public float cockpitFov = 68f;
 
         [Header("Audio Set Placeholders (Stage D)")]
         public AudioClip engineIdleClip;   // UNUSED (Phase 5)

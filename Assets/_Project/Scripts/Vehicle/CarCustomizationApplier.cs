@@ -291,7 +291,7 @@ namespace HillDrive.Vehicle
             var bg = GameObject.CreatePrimitive(PrimitiveType.Quad);
             bg.name = goName;
             var col = bg.GetComponent<Collider>();
-            if (col != null) Destroy(col);
+            if (col != null) DestroyImmediate(col);
             bg.transform.SetParent(transform, false);
             bg.transform.localPosition = localPos;
             bg.transform.localRotation = localRot;

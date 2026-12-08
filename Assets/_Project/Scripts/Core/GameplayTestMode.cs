@@ -14,20 +14,20 @@ namespace HillDrive.Core
     /// </summary>
     public static class GameplayTestMode
     {
-        private const string PrefCleanRoad = "HD_CleanRoad_Master";
-        private const string PrefRoadblocks = "HD_CleanRoad_Roadblocks";
-        private const string PrefHazards = "HD_CleanRoad_Hazards";
-        private const string PrefLivestock = "HD_CleanRoad_Livestock";
-        private const string PrefTraffic = "HD_CleanRoad_Traffic";
+        private const string PrefCleanRoad = "HD_CleanRoad_Master_v2";
+        private const string PrefRoadblocks = "HD_CleanRoad_Roadblocks_v2";
+        private const string PrefHazards = "HD_CleanRoad_Hazards_v2";
+        private const string PrefLivestock = "HD_CleanRoad_Livestock_v2";
+        private const string PrefTraffic = "HD_CleanRoad_Traffic_v2";
         private const string PrefBarrierCols = "HD_CleanRoad_BarrierCols";
         private const string PrefWaterDrag = "HD_CleanRoad_WaterDrag";
 
         private static bool _loaded;
-        private static bool _cleanRoad = true;
-        private static bool _hideRoadblocks = true;
-        private static bool _disableHazards = true;
-        private static bool _hideLivestock = true;
-        private static bool _disableTraffic = true;
+        private static bool _cleanRoad = false;
+        private static bool _hideRoadblocks = false;
+        private static bool _disableHazards = false;
+        private static bool _hideLivestock = false;
+        private static bool _disableTraffic = false;
         private static bool _disableBarrierColliders = false;
         private static bool _enableWaterDrag = true;
 
@@ -90,7 +90,7 @@ namespace HillDrive.Core
         {
             if (_loaded) return;
             _loaded = true;
-            _cleanRoad = PlayerPrefs.GetInt(PrefCleanRoad, 1) == 1;
+            _cleanRoad = PlayerPrefs.GetInt(PrefCleanRoad, 0) == 1;
             _hideRoadblocks = PlayerPrefs.GetInt(PrefRoadblocks, _cleanRoad ? 1 : 0) == 1;
             _disableHazards = PlayerPrefs.GetInt(PrefHazards, _cleanRoad ? 1 : 0) == 1;
             _hideLivestock = PlayerPrefs.GetInt(PrefLivestock, _cleanRoad ? 1 : 0) == 1;

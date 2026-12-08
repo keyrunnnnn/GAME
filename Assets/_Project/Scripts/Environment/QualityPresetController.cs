@@ -60,12 +60,15 @@ namespace HillDrive.Environment
             currentPreset = preset;
             GameSettings.QualityPreset = (int)preset;
 
+            // Avoid mutating the shared URP asset on disk inside Editor PlayMode (prevents dirty Git diffs)
+            bool canMutateUrp = !Application.isEditor;
+
             switch (preset)
             {
                 case MobileQualityPreset.BatterySaver30:
                     Application.targetFrameRate = 30;
                     QualitySettings.vSyncCount = 0;
-                    if (urpAsset != null)
+                    if (canMutateUrp && urpAsset != null)
                     {
                         urpAsset.shadowDistance = 45f;
                         urpAsset.renderScale = 0.85f;
@@ -84,7 +87,7 @@ namespace HillDrive.Environment
                 case MobileQualityPreset.Balanced60:
                     Application.targetFrameRate = 60;
                     QualitySettings.vSyncCount = 0;
-                    if (urpAsset != null)
+                    if (canMutateUrp && urpAsset != null)
                     {
                         urpAsset.shadowDistance = 75f;
                         urpAsset.renderScale = 0.95f;
@@ -103,7 +106,7 @@ namespace HillDrive.Environment
                 case MobileQualityPreset.HighFidelity60:
                     Application.targetFrameRate = 60;
                     QualitySettings.vSyncCount = 0;
-                    if (urpAsset != null)
+                    if (canMutateUrp && urpAsset != null)
                     {
                         urpAsset.shadowDistance = 110f;
                         urpAsset.renderScale = 1.0f;

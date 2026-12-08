@@ -239,6 +239,8 @@ namespace HillDrive.UI
             if (qualityButton != null && qualityController != null)
                 qualityButton.onClick.AddListener(() => { qualityController.CycleQuality(); RefreshModeLabels(); });
 
+            EnsureInGameOncomingTrafficToggle();
+
             if (mainMenuButton != null)
                 mainMenuButton.onClick.AddListener(() => { Time.timeScale = 1f; SceneManager.LoadScene("MainMenu"); });
 
@@ -258,6 +260,8 @@ namespace HillDrive.UI
 
             RoadHazardZone.OnAnyHazardEntered += HandleHazardEntered;
             HillDrive.Gameplay.Traffic.KinematicTrafficAgent.OnTrafficAlert += HandleTrafficAlert;
+            if (HillDrive.Progression.MissionManager.Instance != null)
+                HillDrive.Progression.MissionManager.Instance.OnMissionCompleted += HandleMissionCompleted;
 
             _audioMuted = PlayerPrefs.GetInt(AudioMutePrefKey, 0) == 1;
             AudioListener.volume = _audioMuted ? 0f : 1f;
@@ -278,6 +282,8 @@ namespace HillDrive.UI
             }
             RoadHazardZone.OnAnyHazardEntered -= HandleHazardEntered;
             HillDrive.Gameplay.Traffic.KinematicTrafficAgent.OnTrafficAlert -= HandleTrafficAlert;
+            if (HillDrive.Progression.MissionManager.Instance != null)
+                HillDrive.Progression.MissionManager.Instance.OnMissionCompleted -= HandleMissionCompleted;
         }
 
         private void HandleTrafficAlert(HillDrive.Gameplay.Traffic.KinematicTrafficAgent agent, string message)
@@ -625,6 +631,45 @@ namespace HillDrive.UI
                 ShowBanner($"CHECKPOINT {current}/{total}", 2.2f);
         }
 
+        private void EnsureInGameOncomingTrafficToggle()
+        {
+            var templateBtn = qualityButton != null ? qualityButton : weatherButton;
+            if (templateBtn == null || templateBtn.transform.parent == null) return;
+            if (templateBtn.transform.parent.Find("OncomingTrafficHudBtn") != null) return;
+
+            var clone = Instantiate(templateBtn.gameObject, templateBtn.transform.parent);
+            clone.name = "OncomingTrafficHudBtn";
+            var btn = clone.GetComponent<Button>();
+            var lbl = clone.GetComponentInChildren<TextMeshProUGUI>(true);
+            void Refresh()
+            {
+                if (lbl != null)
+                    lbl.text = HillDrive.Gameplay.Traffic.EncounterDirector.IsOncomingTrafficEnabled
+                        ? "TRAFFIC: ONCOMING ON"
+                        : "TRAFFIC: ONCOMING OFF";
+            }
+            Refresh();
+            if (btn != null)
+            {
+                btn.onClick.RemoveAllListeners();
+                btn.onClick.AddListener(() =>
+                {
+                    HillDrive.Gameplay.Traffic.EncounterDirector.IsOncomingTrafficEnabled =
+                        !HillDrive.Gameplay.Traffic.EncounterDirector.IsOncomingTrafficEnabled;
+                    Refresh();
+                    ShowBanner(HillDrive.Gameplay.Traffic.EncounterDirector.IsOncomingTrafficEnabled
+                        ? "ONCOMING TRAFFIC ENABLED"
+                        : "ONCOMING TRAFFIC DISABLED", 2.0f);
+                });
+            }
+        }
+
+        private void HandleMissionCompleted(HillDrive.Progression.MissionConfigSO mission)
+        {
+            if (mission == null) return;
+            ShowBanner($"MISSION COMPLETE: {mission.title} (+{mission.rewardCoins} COINS)", 4.0f);
+        }
+
         private void HandleSummit(float seconds, bool isNewBest)
         {
             int m = Mathf.FloorToInt(seconds / 60f);
@@ -639,8 +684,14 @@ namespace HillDrive.UI
                     int fuelPct = fuelSystem != null ? Mathf.RoundToInt(fuelSystem.Fuel01 * 100f) : 100;
                     int stars = routeProgress != null ? Mathf.Clamp(routeProgress.LastEarnedStars, 1, 3) : 1;
                     int falls = routeProgress != null ? routeProgress.RespawnCount : 0;
+                    int earnedCoins = 100 + stars * 50;
+                    int earnedXp = 150 + stars * 50;
+                    var prog = HillDrive.Progression.PlayerProgressionManager.Instance;
+                    string progLine = prog != null
+                        ? $"\nREWARD: +{earnedCoins} COINS  |  +{earnedXp} XP  |  LVL {prog.Level}"
+                        : $"\nREWARD: +{earnedCoins} COINS  |  +{earnedXp} XP";
                     string starVisual = new string('*', stars) + new string('-', 3 - stars);
-                    summitSummaryText.text = $"STARS: [{starVisual}] ({stars}/3)\nCLIMB TIME: {m:00}:{s:00}{tag}\nFALLS: {falls}  |  FUEL: {fuelPct}%";
+                    summitSummaryText.text = $"STARS: [{starVisual}] ({stars}/3)\nCLIMB TIME: {m:00}:{s:00}{tag}\nFALLS: {falls}  |  FUEL: {fuelPct}%{progLine}";
                 }
                 summitModalRoot.SetActive(true);
                 Time.timeScale = 0f;

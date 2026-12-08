@@ -35,7 +35,7 @@ namespace HillDrive.Vehicle
             var go = GameObject.CreatePrimitive(PrimitiveType.Quad);
             go.name = "VehicleContactShadow";
             var col = go.GetComponent<Collider>();
-            if (col != null) Destroy(col);
+            if (col != null) DestroyImmediate(col);
 
             _shadowQuad = go.transform;
             _shadowQuad.SetParent(transform, false);

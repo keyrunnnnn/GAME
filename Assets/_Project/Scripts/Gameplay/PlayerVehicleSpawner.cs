@@ -61,6 +61,8 @@ namespace HillDrive.Gameplay
 
             if (existingCar != null)
             {
+                // Disable immediately so scene-baked AudioSources never fire on frame 0 before Destroy completes
+                existingCar.gameObject.SetActive(false);
                 Destroy(existingCar.gameObject);
             }
 
@@ -70,8 +72,9 @@ namespace HillDrive.Gameplay
             CarController newCar = spawnedGo.GetComponent<CarController>();
             if (newCar == null) return;
 
-            BindAllSystems(newCar);
+            // Configure dynamic components BEFORE binding HUD/Camera/Input so every system sees them immediately
             ConfigureCarComponents(newCar, spec.Id);
+            BindAllSystems(newCar);
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             _spawnedLabel = $"Spawned: {spec.Id}";
             Debug.Log($"[HD/Spawner] {_spawnedLabel}");

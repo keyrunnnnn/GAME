@@ -1,4 +1,4 @@
-﻿%YAML 1.1
+%YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
 --- !u!114 &11400000
 MonoBehaviour:
@@ -130,10 +130,11 @@ MonoBehaviour:
   fuelTankCapacityLiters: 80
   fullTankDurationSeconds: 1750
   driverEyeOffset: {x: -0.36, y: 0.72, z: -0.06}
-  cockpitFov: 65
+  fpvCameraLocalOffset: {x: 0.36263037, y: 1.62, z: 0.61415625}
+  fpvCameraLocalEuler: {x: 3, y: 0, z: 0}
+  cockpitFov: 68
   engineIdleClip: {fileID: 0}
   engineLowClip: {fileID: 0}
   engineHighClip: {fileID: 0}
   brakeSquealClip: {fileID: 0}
   hornClip: {fileID: 0}
-

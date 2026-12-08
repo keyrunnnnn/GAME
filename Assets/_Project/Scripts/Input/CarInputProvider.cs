@@ -78,7 +78,6 @@ namespace HillDrive.InputSystem
         private void Start()
         {
             ApplySteeringSideLayout();
-            PositionHornOppositeSteering(PlayerPrefs.GetInt(SteerSidePrefKey, 0));
             UpdateControlVisuals();
             EnableAccelerometerIfNeeded();
         }
@@ -99,6 +98,7 @@ namespace HillDrive.InputSystem
         public void ApplySteeringSideLayout()
         {
             int side = PlayerPrefs.GetInt(SteerSidePrefKey, 0); // 0 = Right, 1 = Left
+            PositionHornOppositeSteering(side);
             if (steeringSideRoot != null && pedalsSideRoot != null)
             {
                 if (side == 0)

@@ -53,6 +53,11 @@ namespace HillDrive.Vehicle
         private void Awake()
         {
             _car = GetComponent<CarController>();
+            foreach (var src in GetComponentsInChildren<AudioSource>(true))
+            {
+                src.playOnAwake = false;
+                if (src.isPlaying) src.Stop();
+            }
         }
 
         private void Update()
@@ -93,6 +98,14 @@ namespace HillDrive.Vehicle
         private void UpdateEngineAudio()
         {
             if (engineAudio == null || engineAudio.clip == null) return;
+
+            // Yield engine audio exclusively to VehicleAudioController when present (prevents dual competing loops)
+            if (GetComponent<HillDrive.Audio.VehicleAudioController>() != null)
+            {
+                if (engineAudio.isPlaying) engineAudio.Stop();
+                engineAudio.playOnAwake = false;
+                return;
+            }
 
             float throttle = _car != null ? _car.ThrottleNormalized : 0f;
             if (!_hasTriggeredIgnition && throttle > 0.05f)

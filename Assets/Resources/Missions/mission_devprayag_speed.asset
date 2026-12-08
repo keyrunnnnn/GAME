@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30236416d17e70e46b84d76594eeb37a, type: 3}
+  m_Name: mission_devprayag_speed
+  m_EditorClassIdentifier: Assembly-CSharp::HillDrive.Progression.MissionConfigSO
+  missionId: mission_devprayag_speed
+  title: Devprayag Sprint
+  description: Reach DevprayagRoute summit under 240 seconds.
+  missionType: 1
+  targetSceneName: DevprayagRoute
+  targetValue: 240
+  rewardCoins: 450
+  rewardXP: 400

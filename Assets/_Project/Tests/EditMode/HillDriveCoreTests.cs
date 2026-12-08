@@ -37,5 +37,46 @@ namespace HillDrive.Tests
                 Assert.GreaterOrEqual(p.GetComponentsInChildren<WheelCollider>(true).Length, 4, $"{p.name} needs 4 WheelColliders");
             }
         }
+
+        [Test]
+        public void AllMissions_ExistInResources()
+        {
+            var missions = Resources.LoadAll<ScriptableObject>("Missions");
+            Assert.GreaterOrEqual(missions.Length, 6, "Expected >= 6 MissionConfigSO assets in Resources/Missions (PROG-001)");
+        }
+
+        [Test]
+        public void AllAudioConfigs_DoNotUseImpactThudForGearShift()
+        {
+            var configs = Resources.LoadAll<ScriptableObject>("AudioConfigs");
+            Assert.GreaterOrEqual(configs.Length, 13, "Expected >= 13 VehicleAudioConfigSO assets");
+            foreach (var cfg in configs)
+            {
+                var field = cfg.GetType().GetField("gearShiftClip");
+                var clip = field != null ? field.GetValue(cfg) as AudioClip : null;
+                if (clip != null)
+                    Assert.IsFalse(clip.name.Contains("Impact"), $"{cfg.name} still uses harsh Impact clip for gearShiftClip (AUD-003)");
+            }
+        }
+
+        [Test]
+        public void AllVehiclePrefabs_HaveNoPlayOnAwakeAudioSources()
+        {
+            var prefabs = Resources.LoadAll<GameObject>("Vehicles");
+            foreach (var p in prefabs)
+            {
+                foreach (var src in p.GetComponentsInChildren<AudioSource>(true))
+                {
+                    Assert.IsFalse(src.playOnAwake, $"{p.name}/{src.name} has playOnAwake=true (AUD-002)");
+                }
+            }
+        }
+
+        [Test]
+        public void All5TrafficConfigs_ExistInResources()
+        {
+            var configs = Resources.LoadAll<ScriptableObject>("TrafficConfigs");
+            Assert.GreaterOrEqual(configs.Length, 5, "Expected 5 MapTrafficConfigSO assets in Resources/TrafficConfigs (TRA-001)");
+        }
     }
 }

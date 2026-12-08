@@ -453,12 +453,6 @@ GameObject:
   - component: {fileID: 7457950748455882531}
   - component: {fileID: 7875827884158702677}
   - component: {fileID: 844410593587027956}
-  - component: {fileID: 787207935025648518}
-  - component: {fileID: 542392662121521979}
-  - component: {fileID: 5566512025987292604}
-  - component: {fileID: 6549724066785737418}
-  - component: {fileID: 8453825467037807123}
-  - component: {fileID: 935551389495103028}
   - component: {fileID: -7805681108534476453}
   m_Layer: 9
   m_Name: Traffic_Alto
@@ -542,353 +536,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.7725067, y: 1.059646, z: 3.9042487}
   m_Center: {x: 0, y: 1.073488, z: 0}
---- !u!114 &787207935025648518
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1224111243449147862}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a850d021951c8fa47a29034ce9736d04, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HillDrive.Vehicle.CarController
-  frontLeft:
-    collider: {fileID: 7906017961688031121}
-    visualTransform: {fileID: 1797570162961620630}
-    isFront: 1
-  frontRight:
-    collider: {fileID: 6098939403537365844}
-    visualTransform: {fileID: 7967445530801600796}
-    isFront: 1
-  rearLeft:
-    collider: {fileID: 7500135805865741628}
-    visualTransform: {fileID: 5859765697911519368}
-    isFront: 0
-  rearRight:
-    collider: {fileID: 5512001096547064248}
-    visualTransform: {fileID: 441635313789754598}
-    isFront: 0
-  carSpec: {fileID: 0}
-  driveType: 1
-  maxMotorTorque: 2750
-  maxSpeedKmh: 102
-  maxReverseSpeedKmh: 28
-  torqueCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0.72
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    - serializedVersion: 3
-      time: 0.35
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    - serializedVersion: 3
-      time: 0.8
-      value: 0.92
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    - serializedVersion: 3
-      time: 1
-      value: 0.65
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  maxBrakeTorque: 3800
-  handbrakeTorque: 4500
-  lowSpeedMaxSteerAngle: 28
-  highSpeedMaxSteerAngle: 9.5
-  highSpeedSteerThresholdKmh: 70
-  steeringSmoothSpeed: 5.5
-  steeringCurveExponent: 1.35
-  centerOfMassOffset: {x: 0, y: -0.45, z: 0.08}
-  antiRollStiffnessFront: 6500
-  antiRollStiffnessRear: 5500
-  downforceFactor: 35
-  applyRecommendedSuspensionAndFriction: 1
-  suspensionSpring: 38000
-  suspensionDamper: 5200
-  suspensionDistance: 0.24
-  forwardGripStiffness: 1.45
-  sidewaysGripStiffness: 1.55
-  gearRatios:
-  - 3.55
-  - 2.3
-  - 1.62
-  - 1.2
-  - 0.94
-  reverseGearRatio: 3.4
-  finalDriveRatio: 3.85
-  idleRpm: 900
-  maxRpm: 6200
-  upshiftRpm: 5100
-  downshiftRpm: 2150
-  gearShiftDuration: 0.3
-  engineBrakingTorque: 240
-  enableSlopeAutoHold: 1
-  autoHoldMaxSlopeAngle: 28
-  autoHoldBrakeTorque: 2200
-  autoHoldSpeedThresholdMs: 1.2
-  realisticDrivetrain: 1
-  mode4WD: 1
-  diffLockEnabled: 0
-  hillDescentAssistEnabled: 0
-  allowStalling: 0
-  sixSpeedRatios:
-  - 4.15
-  - 2.75
-  - 1.85
-  - 1.35
-  - 1
-  - 0.78
-  transferCaseLowRatio: 2.65
-  transferCaseHighRatio: 1
-  lowRangeMaxSpeedKmh: 38
-  rpmRiseRate: 5500
-  rpmFallRate: 3500
-  launchTorqueFloor: 0.7
-  hdcTargetSpeedKmh: 10
-  hdcMaxBrakeTorque: 3200
-  engineBrakingCompressionTorque: 650
-  realisticTorqueCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 850
-      value: 0.45
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    - serializedVersion: 3
-      time: 1600
-      value: 0.82
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    - serializedVersion: 3
-      time: 2600
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    - serializedVersion: 3
-      time: 3800
-      value: 0.96
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    - serializedVersion: 3
-      time: 5000
-      value: 0.75
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    - serializedVersion: 3
-      time: 6200
-      value: 0.4
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  resetLiftHeight: 1.6
---- !u!114 &542392662121521979
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1224111243449147862}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6fb9dd2511940134e9626fe5d2416536, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HillDrive.Vehicle.FuelSystem
-  fullTankDurationSeconds: 420
-  startingFuel: 1
---- !u!114 &5566512025987292604
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1224111243449147862}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 081468a4af009214899b8e129aaaabe3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HillDrive.Vehicle.CarCustomizationApplier
-  bodyMaterial: {fileID: 2100000, guid: 029ffc4cbbadd2b419e4fd33c5eda7ae, type: 2}
-  carController: {fileID: 787207935025648518}
---- !u!114 &6549724066785737418
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1224111243449147862}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d31d9e7f18185994da9ca7800558c393, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HillDrive.Vehicle.CarLightsController
-  headlightRenderers: []
-  brakeLightRenderers: []
-  reverseLightRenderers: []
-  headlightBeams:
-  - {fileID: 3778949865532748985}
-  - {fileID: 9088891766340603295}
-  headlightBaseColor: {r: 0.95, g: 0.92, b: 0.82, a: 1}
-  headlightEmission: {r: 2.4, g: 2.2, b: 1.8, a: 1}
-  tailBaseColor: {r: 0.55, g: 0.05, b: 0.05, a: 1}
-  tailIdleEmission: {r: 0.45, g: 0.03, b: 0.03, a: 1}
-  brakeEmission: {r: 3.2, g: 0.12, b: 0.1, a: 1}
-  reverseBaseColor: {r: 0.85, g: 0.85, b: 0.85, a: 1}
-  reverseEmission: {r: 2.2, g: 2.2, b: 2, a: 1}
---- !u!114 &8453825467037807123
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1224111243449147862}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3b26d3bf53a7ae149915cf88c3ad4288, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HillDrive.Vehicle.CarEffectsController
-  engineAudio: {fileID: 2655256012695817213}
-  skidAudio: {fileID: 7548656670123656355}
-  dirtAudio: {fileID: 154741530531887654}
-  hornAudio: {fileID: 3794076257388056093}
-  impactAudio: {fileID: 1327361366809679030}
-  ignitionAudio: {fileID: 0}
-  ignitionClip: {fileID: 0}
-  minImpactSpeed: 3.5
-  impactCooldown: 0.35
-  minEnginePitch: 0.72
-  maxEnginePitch: 2.05
-  minEngineVolume: 0.45
-  maxEngineVolume: 0.88
-  tireSmokeParticles: {fileID: 6899761508364198328}
-  dirtDustParticles: {fileID: 3439860187216971190}
-  slipThreshold: 0.35
---- !u!114 &935551389495103028
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1224111243449147862}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7886e9e72f27dde488cfffe6dff7675f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HillDrive.Vehicle.SurfaceDetector
-  car: {fileID: 787207935025648518}
-  roadSpline: {fileID: 0}
-  routeProgress: {fileID: 0}
-  routeConfig: {fileID: 0}
-  softShoulderGripMultiplier: 0.42
-  softShoulderDragForce: 1100
-  softShoulderSinkForce: 1400
-  tiltThresholdDegrees: 32
-  tiltThresholdDuration: 0.7
-  edgeSlideAcceleration: 7.5
-  fallDropThresholdMeters: 8
-  maxFallingTimeoutSeconds: 2.2
-  screenFadeDuration: 0.4
-  edgeWarningBufferMeters: 0.55
-  wheels:
-  - wheelName: FrontLeft
-    collider: {fileID: 7906017961688031121}
-    surface: 0
-    isGrounded: 1
-    contactPoint: {x: 0, y: 0, z: 0}
-    contactNormal: {x: 0, y: 1, z: 0}
-    lateralOffsetFromCenter: 0
-    distanceFromEdge: 0
-    isOffEdge: 0
-  - wheelName: FrontRight
-    collider: {fileID: 6098939403537365844}
-    surface: 0
-    isGrounded: 1
-    contactPoint: {x: 0, y: 0, z: 0}
-    contactNormal: {x: 0, y: 1, z: 0}
-    lateralOffsetFromCenter: 0
-    distanceFromEdge: 0
-    isOffEdge: 0
-  - wheelName: RearLeft
-    collider: {fileID: 7500135805865741628}
-    surface: 0
-    isGrounded: 1
-    contactPoint: {x: 0, y: 0, z: 0}
-    contactNormal: {x: 0, y: 1, z: 0}
-    lateralOffsetFromCenter: 0
-    distanceFromEdge: 0
-    isOffEdge: 0
-  - wheelName: RearRight
-    collider: {fileID: 5512001096547064248}
-    surface: 0
-    isGrounded: 1
-    contactPoint: {x: 0, y: 0, z: 0}
-    contactNormal: {x: 0, y: 1, z: 0}
-    lateralOffsetFromCenter: 0
-    distanceFromEdge: 0
-    isOffEdge: 0
-  isOneWheelOffEdge: 0
-  areTwoWheelsSameSideOffEdge: 0
-  isCenterOfMassOverEdge: 0
-  isTiltDurationExceeded: 0
-  hasLostSupport: 0
-  isFalling: 0
-  isWarningActive: 0
-  currentWarningMessage: 
-  currentTiltAngle: 0
-  tiltTimer: 0
-  fallTimer: 0
 --- !u!114 &-7805681108534476453
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4131,7 +3778,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3120229266748987012}
-  - component: {fileID: 5512001096547064248}
   m_Layer: 9
   m_Name: WC_RR
   m_TagString: Untagged
@@ -4154,45 +3800,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 7253817916850143520}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!146 &5512001096547064248
-WheelCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3444308276356844656}
-  serializedVersion: 2
-  m_Center: {x: 0, y: 0, z: 0}
-  m_Radius: 0.377258
-  m_SuspensionSpring:
-    spring: 35000
-    damper: 4500
-    targetPosition: 0.5
-  m_SuspensionDistance: 0.24
-  m_ForceAppPointDistance: 0
-  m_Mass: 28
-  m_WheelDampingRate: 0.35
-  m_ForwardFriction:
-    m_ExtremumSlip: 0.4
-    m_ExtremumValue: 1
-    m_AsymptoteSlip: 0.8
-    m_AsymptoteValue: 0.5
-    m_Stiffness: 1
-  m_SidewaysFriction:
-    m_ExtremumSlip: 0.2
-    m_ExtremumValue: 1
-    m_AsymptoteSlip: 0.5
-    m_AsymptoteValue: 0.75
-    m_Stiffness: 1
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_Enabled: 1
-  m_ProvidesContacts: 0
 --- !u!1 &3467419345939907387
 GameObject:
   m_ObjectHideFlags: 0
@@ -4237,7 +3844,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: cfcf671b915345840ad91fee4ee6f1af, type: 3}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 0.5
   m_Pitch: 1
   Loop: 1
@@ -5190,7 +4797,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 545679329091607105}
-  - component: {fileID: 6098939403537365844}
   m_Layer: 9
   m_Name: WC_FR
   m_TagString: Untagged
@@ -5213,45 +4819,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 7253817916850143520}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!146 &6098939403537365844
-WheelCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4499154777879200729}
-  serializedVersion: 2
-  m_Center: {x: 0, y: 0, z: 0}
-  m_Radius: 0.377258
-  m_SuspensionSpring:
-    spring: 35000
-    damper: 4500
-    targetPosition: 0.5
-  m_SuspensionDistance: 0.24
-  m_ForceAppPointDistance: 0
-  m_Mass: 28
-  m_WheelDampingRate: 0.35
-  m_ForwardFriction:
-    m_ExtremumSlip: 0.4
-    m_ExtremumValue: 1
-    m_AsymptoteSlip: 0.8
-    m_AsymptoteValue: 0.5
-    m_Stiffness: 1
-  m_SidewaysFriction:
-    m_ExtremumSlip: 0.2
-    m_ExtremumValue: 1
-    m_AsymptoteSlip: 0.5
-    m_AsymptoteValue: 0.75
-    m_Stiffness: 1
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_Enabled: 1
-  m_ProvidesContacts: 0
 --- !u!1 &4517263504620713632
 GameObject:
   m_ObjectHideFlags: 0
@@ -8608,7 +8175,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c0173d063726b7647bda53b314bc117a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HillDrive.Vehicle.CockpitDashboardAnimator
-  car: {fileID: 787207935025648518}
+  car: {fileID: 0}
   steeringWheelMesh: {fileID: 2648448339510964564}
   speedNeedleMesh: {fileID: 1607206942574383472}
   maxVisualSpinDegrees: 180
@@ -9679,7 +9246,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6202964720456101615}
-  - component: {fileID: 7906017961688031121}
   m_Layer: 9
   m_Name: WC_FL
   m_TagString: Untagged
@@ -9702,45 +9268,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 7253817916850143520}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!146 &7906017961688031121
-WheelCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8218582418423617179}
-  serializedVersion: 2
-  m_Center: {x: 0, y: 0, z: 0}
-  m_Radius: 0.377258
-  m_SuspensionSpring:
-    spring: 35000
-    damper: 4500
-    targetPosition: 0.5
-  m_SuspensionDistance: 0.24
-  m_ForceAppPointDistance: 0
-  m_Mass: 28
-  m_WheelDampingRate: 0.35
-  m_ForwardFriction:
-    m_ExtremumSlip: 0.4
-    m_ExtremumValue: 1
-    m_AsymptoteSlip: 0.8
-    m_AsymptoteValue: 0.5
-    m_Stiffness: 1
-  m_SidewaysFriction:
-    m_ExtremumSlip: 0.2
-    m_ExtremumValue: 1
-    m_AsymptoteSlip: 0.5
-    m_AsymptoteValue: 0.75
-    m_Stiffness: 1
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_Enabled: 1
-  m_ProvidesContacts: 0
 --- !u!1 &8400271952892798871
 GameObject:
   m_ObjectHideFlags: 0
@@ -10020,7 +9547,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7474960061234893738}
-  - component: {fileID: 7500135805865741628}
   m_Layer: 9
   m_Name: WC_RL
   m_TagString: Untagged
@@ -10043,45 +9569,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 7253817916850143520}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!146 &7500135805865741628
-WheelCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8996393128526988138}
-  serializedVersion: 2
-  m_Center: {x: 0, y: 0, z: 0}
-  m_Radius: 0.377258
-  m_SuspensionSpring:
-    spring: 35000
-    damper: 4500
-    targetPosition: 0.5
-  m_SuspensionDistance: 0.24
-  m_ForceAppPointDistance: 0
-  m_Mass: 28
-  m_WheelDampingRate: 0.35
-  m_ForwardFriction:
-    m_ExtremumSlip: 0.4
-    m_ExtremumValue: 1
-    m_AsymptoteSlip: 0.8
-    m_AsymptoteValue: 0.5
-    m_Stiffness: 1
-  m_SidewaysFriction:
-    m_ExtremumSlip: 0.2
-    m_ExtremumValue: 1
-    m_AsymptoteSlip: 0.5
-    m_AsymptoteValue: 0.75
-    m_Stiffness: 1
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_Enabled: 1
-  m_ProvidesContacts: 0
 --- !u!1 &9010299932859009691
 GameObject:
   m_ObjectHideFlags: 0

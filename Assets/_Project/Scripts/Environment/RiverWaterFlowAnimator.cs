@@ -63,7 +63,14 @@ namespace HillDrive.Environment
         {
             if (_materialInstance == null) return;
 
-            if (_materialInstance.HasProperty(FlowSpeedId)) _materialInstance.SetFloat(FlowSpeedId, flowSpeed);
+            if (_materialInstance.HasProperty(FlowSpeedId))
+            {
+                int idx = _materialInstance.shader != null ? _materialInstance.shader.FindPropertyIndex("_FlowSpeed") : -1;
+                if (idx >= 0 && _materialInstance.shader.GetPropertyType(idx) == UnityEngine.Rendering.ShaderPropertyType.Vector)
+                    _materialInstance.SetVector(FlowSpeedId, new Vector4(flowDirection.x * flowSpeed, flowDirection.y * flowSpeed, 0f, 0f));
+                else
+                    _materialInstance.SetFloat(FlowSpeedId, flowSpeed);
+            }
             if (_materialInstance.HasProperty(FlowDirectionId)) _materialInstance.SetVector(FlowDirectionId, new Vector4(flowDirection.x, flowDirection.y, 0, 0));
             if (_materialInstance.HasProperty(WaveScaleId)) _materialInstance.SetFloat(WaveScaleId, waveScale);
             if (_materialInstance.HasProperty(FoamThresholdId)) _materialInstance.SetFloat(FoamThresholdId, foamThreshold);

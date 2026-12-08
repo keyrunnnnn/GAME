@@ -31680,6 +31680,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 239102534640359995, guid: d420fe1edafc9485c9c263c2e8523483, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 333d7ac6a66c399408d2ec8fdfaf64bb, type: 2}
     - target: {fileID: 239102534640359997, guid: d420fe1edafc9485c9c263c2e8523483, type: 3}
       propertyPath: m_LocalPosition.x
       value: -7.3
@@ -36058,6 +36062,10 @@ PrefabInstance:
     - target: {fileID: 2342899756369741927, guid: 6f31bfb109600ed4081c22447a7a5584, type: 3}
       propertyPath: m_TagString
       value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 3048483037382794613, guid: 6f31bfb109600ed4081c22447a7a5584, type: 3}
+      propertyPath: m_PlayOnAwake
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4535824712779689708, guid: 6f31bfb109600ed4081c22447a7a5584, type: 3}
       propertyPath: m_LocalPosition.x
@@ -79551,6 +79559,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 582227329}
     m_Modifications:
+    - target: {fileID: 3671288372901951656, guid: 9483f71acb66e4a238c43f546dc9f795, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: dd381ba234d4e8f4694e31d53ffdf20e, type: 2}
     - target: {fileID: 8379282765867188713, guid: 9483f71acb66e4a238c43f546dc9f795, type: 3}
       propertyPath: m_Name
       value: Weather_RainVFX
@@ -81614,8 +81626,27 @@ MonoBehaviour:
   roadData: {fileID: 1445818507}
   playerCar: {fileID: 0}
   hornAudioClip: {fileID: 0}
-  trafficPrefabs: []
-  mapTrafficConfig: {fileID: 0}
+  trafficPrefabs:
+  - {fileID: 1224111243449147862, guid: e355430e83f02184985fb27924ebbe76, type: 3}
+  - {fileID: 5342041357543956558, guid: 19497fafc3617264681f587616ceb2ba, type: 3}
+  - {fileID: 7927199756299845367, guid: 7b2977fd9b9d87847a31ee4b7761c0af, type: 3}
+  - {fileID: 7833576881483117161, guid: fc3bba7c8dca76649961080005220fd2, type: 3}
+  - {fileID: 4052495360293087955, guid: e8577f9a24a8ec3439510a5f6f008e90, type: 3}
+  - {fileID: 7835964808988077985, guid: 4bf8b7a3c8424a14fb8b9aeecd469318, type: 3}
+  - {fileID: 1752082954610265514, guid: cc1bad41e72306042a7f94aab42f9303, type: 3}
+  - {fileID: 8500398004207005986, guid: a14c6aee34705ff469e8b7d8d2f7998a, type: 3}
+  - {fileID: 4388545918752294297, guid: cb4338c493dcf60468983ed09f525ddf, type: 3}
+  - {fileID: 3777523016483374494, guid: 45474bc77e9238345961aeda19d47ffb, type: 3}
+  - {fileID: 6984549892235479165, guid: 4dcfeb17de93d384d90cb9241ec52c23, type: 3}
+  - {fileID: 4904480180641291172, guid: 9eb93075f60892f49bcca964c04405aa, type: 3}
+  - {fileID: 2112489549965785739, guid: c8affcb83c4c70b498afc42d1cdbff3c, type: 3}
+  - {fileID: 592826046572539790, guid: f0cfbe0f741ba174fb91138c9884e5a2, type: 3}
+  - {fileID: 215169417757207467, guid: defaac0b73259ca4f8a3df7821ee9f46, type: 3}
+  - {fileID: 5013512882510623542, guid: 88ade2a147b62d94a97231cd4bba9e21, type: 3}
+  - {fileID: 8574583419427876899, guid: a4f291d6e8a34b3499d30286aa8b4549, type: 3}
+  - {fileID: 8801022712431038969, guid: f6eb6f294d45f6c4f9eb7328d7fc2ca0, type: 3}
+  - {fileID: 8835947210850044317, guid: d13c3d56b2653954bbbabb2102e7132e, type: 3}
+  mapTrafficConfig: {fileID: 11400000, guid: 02526bb7d6e84454caae017ffd845c42, type: 2}
   maxActiveVehicles: 8
   minSpawnAhead: 65
   maxSpawnAhead: 155
@@ -108388,6 +108419,10 @@ PrefabInstance:
     - target: {fileID: 5591251104891908895, guid: eec314210e1dc46cb9e7c22b77508353, type: 3}
       propertyPath: m_Volume
       value: 0.07
+      objectReference: {fileID: 0}
+    - target: {fileID: 5591251104891908895, guid: eec314210e1dc46cb9e7c22b77508353, type: 3}
+      propertyPath: m_PlayOnAwake
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
