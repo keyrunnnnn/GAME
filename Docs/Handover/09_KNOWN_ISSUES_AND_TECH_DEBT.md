@@ -1,6 +1,6 @@
 # 09 — Known Issues, Resolved Defects & Next Roadmap
 
-**Last Updated:** 2026-12-08 (`feature/full-autopilot-stabilization`, commit `17ff670`)
+**Last Updated:** 2026-12-08 (`feature/complete-game-upgrade-pass`, commit `203cf52`)
 
 ---
 
@@ -14,7 +14,8 @@
 - **Resolved (`TRA-001`, `TRA-002`, `TRA-003` — P1):** Wired `TrafficConfig_*.asset` + `19` traffic prefabs onto `EncounterDirector` on all 5 maps, deactivated legacy `SingleLaneTrafficManager` on `UttarakhandRoute` & `DevprayagRoute`, stripped stray `CarController`/`SurfaceDetector` from `Traffic_Alto.prefab`, added live `DespawnAllOncomingAgents()` (`4 -> 0` verified) + Main Menu & in-game toggles.
 - **Resolved (`PROG-001` & `PROG-002` — P0/P1):** Created 6 `MissionConfigSO` assets in `Resources/Missions/`, added live 100m odometer tracking in `RouteProgressManager`, added top-left `ProgressionHudBar` + `MissionsPopup` + `OWNED/LOCKED` badges in `MainMenuController`, and added Summit Coin/XP/Level display in `DriveHudController`.
 - **Resolved (`VIS-002`, `DevanagariFallback`, Console Errors):** Fixed `Weather_RainVFX` & `Weather_SnowVFX` null materials across 4 maps (`BrokenMats=0`), fixed `DevanagariFallback SDF.asset` null `m_AtlasTextures`, fixed concave `Quad` collider errors (`DestroyImmediate`), and fixed `RiverWaterFlowAnimator` `_FlowSpeed` Vector/Float mismatch (`0` console errors, `0` warnings in live PlayMode).
-- **Resolved (`Point 01`, `UI-001`, `CAM-001`, `TECH-002`, `TECH-003`):** Redesigned Home Menu vertical layout & full-screen 5-map Route/Settings pages, synced `PositionHornOppositeSteering()`, calibrated RHD `fpvCameraLocalOffset` on all 13 `CarSpecSO`s, expanded automated tests to `6/6 Passed`, and guarded URP asset dirtying in Editor.
+- **Resolved (`203cf52` — Complete Upgrade Pass):** Wired all 7 touch controls + `inputProvider` on `HaldwaniNainital` & `HillDrive` + `qualityButton` on all 5 maps (`inpMissing=[]`, `hudMissing=[]`); clamped all 13 `CarSpecSO` RHD FPV heights strictly below cabin roof (`9/9` tests passing); expanded `CarCustomizationApplier` coverage for `Fender`/`Grille`/`Tire`/`Headlights`/`Glass`/`Paint`; added interactive `UNLOCK (N COINS)` & 4-stat `GARAGE UPGRADES` (`Engine/Brakes/Suspension/Tyres` Lv 0–3) with `UI_Click`/`UI_Unlock` SFX; built `MountainMiniMapUI` (route/bay/traffic radar), `ReverseAssistUI` (rear proximity bar), and Checkpoint PB split deltas; synthesized & assigned 4 distinct engine classes across all 13 `AudioConfig_*.asset` files; added `18` LODGroups on `DevprayagRoute` + static prop batching.
+- **Resolved (`Point 01`, `UI-001`, `CAM-001`, `TECH-002`, `TECH-003`):** Redesigned Home Menu vertical layout & full-screen 5-map Route/Settings pages, synced `PositionHornOppositeSteering()`, calibrated RHD `fpvCameraLocalOffset` on all 13 `CarSpecSO`s, expanded automated tests to `9/9 Passed`, and guarded URP asset dirtying in Editor.
 
 ---
 

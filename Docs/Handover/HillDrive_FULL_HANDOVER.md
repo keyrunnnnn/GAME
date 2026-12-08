@@ -1,13 +1,13 @@
 # HillDrive: Uttarakhand — Complete Technical Handover
 
-> **Generated:** 2026-12-08 | **Branch:** `feature/full-autopilot-stabilization` (`17ff670`) | **Unity:** `6000.6.11f1` | **URP:** `17.6.0`
+> **Generated:** 2026-12-08 | **Branch:** `feature/complete-game-upgrade-pass` (`203cf52`) | **Unity:** `6000.6.11f1` | **URP:** `17.6.0`
 
 ---
 
 # 00. Project Overview — HillDrive: Uttarakhand
 
 **Last Updated:** 2026-12-08  
-**Active Branch / Baseline Commit:** `feature/full-autopilot-stabilization` (`17ff670`)
+**Active Branch / Baseline Commit:** `feature/complete-game-upgrade-pass` (`203cf52`)
 
 ## 1. Concept & Target Platform
 - **Game Concept:** 3D off-road hill-driving and expedition simulator set across 5 Himalayan mountain routes in Uttarakhand (`UttarakhandRoute`, `HaldwaniNainital`, `HillDrive`, `DevprayagRoute`, `JoshimathBugyalRoute`). Features steep climbs, hairpin switchbacks, soft shoulders, sheer cliff edges, river crossings, broken road patches, unified oncoming/same-direction mountain traffic, 13 drivable Indian/off-road vehicles, 9-category vehicle customization, progression/missions economy, and realistic vehicle systems (thermal brake fade, engine overheating, tyre pressure, snow chains, hill-start assist, and wheel chock).
@@ -20,7 +20,7 @@
   - Scripting Backend: IL2CPP (`ARM64`, `AndroidTargetArchitectures: ARM64`).
   - Min SDK: Android 8.0 (`API 26`); Target SDK: `API 36` / Automatic.
   - Color Space: Linear (`m_ActiveColorSpace: 1`).
-- **Automated Test Suite:** `6/6 Passed` in both EditMode and PlayMode (`Assets/_Project/Tests/EditMode/HillDriveCoreTests.cs`).
+- **Automated Test Suite:** `9/9 Passed` in both EditMode and PlayMode (`Assets/_Project/Tests/EditMode/HillDriveCoreTests.cs`).
 
 ## 2. Scenes & Build Settings Order
 From `ProjectSettings/EditorBuildSettings.asset` (all 6 enabled; `0` missing scripts, `0` broken materials, `0` unintended `playOnAwake` audio sources across all 6 scenes):
@@ -69,7 +69,7 @@ From `ProjectSettings/EditorBuildSettings.asset` (all 6 enabled; `0` missing scr
 
 # 01. Architecture & Script Inventory
 
-**Last Updated:** 2026-12-08 (`feature/full-autopilot-stabilization`, commit `17ff670`)
+**Last Updated:** 2026-12-08 (`feature/complete-game-upgrade-pass`, commit `203cf52`)
 
 ## 1. Script Inventory by System
 
@@ -108,9 +108,9 @@ From `ProjectSettings/EditorBuildSettings.asset` (all 6 enabled; `0` missing scr
 ### Camera, Input, Environment, UI & Editor
 - `Camera/`: `CameraManager.cs`, `ChaseCameraController.cs`, `FixedAnchorCameraRig.cs` (reads `CarSpecSO.fpvCameraLocalOffset` + `nearClipPlane = 0.08f`), `TouchOrbitZone.cs`.
 - `Input/`: `CarInputProvider.cs` (speed-dependent steering damping `1.0x -> 0.68x`, `MoveTowards` smoothing, `ReverseButtonHeld` & clean release, `PositionHornOppositeSteering()` synced inside `ApplySteeringSideLayout()`).
-- `UI/`: `MainMenuController.cs` (5-button vertical menu, full-screen Route/Settings pages, `OncomingTrafficToggleBtn`, top-left `ProgressionHudBar` + `MissionsPopup`, vehicle `OWNED / LOCKED` badges), `DriveHudController.cs` (in-game `TRAFFIC: ONCOMING ON/OFF` toggle, Summit Coins/XP/Level display, Mission Complete banner), `VehicleCustomizeUI.cs`, `VehicleSetupPanel.cs`, `InteractiveTurntable.cs`, `TouchSteeringWheel.cs`, `HoldButton.cs`, `CliffEdgeHudUI.cs`, `SafeAreaFitter.cs`, `DebugPanel.cs`, `DriveDiagnostics.cs`, `StuckProbe.cs`.
+- `UI/`: `MainMenuController.cs` (5-button vertical menu, full-screen Route/Settings pages, `OncomingTrafficToggleBtn`, top-left `ProgressionHudBar` + `MissionsPopup`, bottom-left `GarageActionBtn` `UNLOCK / GARAGE UPGRADES` + 4-stat upgrade popup with `UI_Click`/`UI_Unlock` SFX), `DriveHudController.cs` (in-game `TRAFFIC: ONCOMING ON/OFF` toggle, `qualityButton` wired on 5/5 maps, Checkpoint PB Delta, Summit Coins/XP/Level display, Mission Complete banner), `MountainMiniMapUI.cs` (zero-GC heading-up route/bay/traffic radar), `ReverseAssistUI.cs` (rear clearance sensor bar while reversing), `VehicleCustomizeUI.cs`, `VehicleSetupPanel.cs`, `InteractiveTurntable.cs`, `TouchSteeringWheel.cs`, `HoldButton.cs`, `CliffEdgeHudUI.cs`, `SafeAreaFitter.cs`, `DebugPanel.cs`, `DriveDiagnostics.cs`, `StuckProbe.cs`.
 - `Environment/`: `QualityPresetController.cs` (guards shared URP asset mutation in Editor PlayMode), `WeatherAndAtmosphereController.cs`, `HimalayanAmbienceController.cs`, `RiverWaterFlowAnimator.cs` (handles both `Vector` and `Float` `_FlowSpeed` shader property types), `WaterCrossingVolume.cs`, `RoadsideLivestock.cs`, `UttarakhandRouteConfig.cs`.
-- `Editor/`: Map generators (`UttarakhandRouteGenerator`, `DevprayagRouteGenerator`, `HaldwaniNainitalGenerator`, `JoshimathBugyalRouteGenerator`), `AutopilotSceneAndAssetFixer.cs`, `BatchApkBuilder.cs`, `Step03TrafficUnifier.cs`, `Step04AudioSetup.cs`, `Phase1HomeAndCustomizeBuilder.cs`, `AndroidMobileOptimizer.cs`, `VehicleMeshBatcher.cs`, `MeshDecimatorAndLodUtility.cs`, `CarSpecValidator.cs`.
+- `Editor/`: Map generators (`UttarakhandRouteGenerator`, `DevprayagRouteGenerator`, `HaldwaniNainitalGenerator`, `JoshimathBugyalRouteGenerator`), `MasterUpgradePassEditor.cs`, `AutopilotSceneAndAssetFixer.cs`, `BatchApkBuilder.cs`, `Step03TrafficUnifier.cs`, `Step04AudioSetup.cs`, `Phase1HomeAndCustomizeBuilder.cs`, `AndroidMobileOptimizer.cs`, `VehicleMeshBatcher.cs`, `MeshDecimatorAndLodUtility.cs`, `CarSpecValidator.cs`.
 
 
 ---
@@ -160,15 +160,16 @@ From `ProjectSettings/EditorBuildSettings.asset` (all 6 enabled; `0` missing scr
 
 # 03. Systems & Features Status
 
-**Last Updated:** 2026-12-08 (`feature/full-autopilot-stabilization`, commit `17ff670`)
+**Last Updated:** 2026-12-08 (`feature/complete-game-upgrade-pass`, commit `203cf52`)
 
 | Feature | Status | Main Files | How It Works | Verification Status |
 | :--- | :---: | :--- | :--- | :--- |
 | **Main Menu & Navigation** | **WORKING** | `MainMenuController.cs`, `MainMenu.unity` | Right-side 5-button `VerticalLayoutGroup` (`Start`, `Select Map`, `Customize`, `Settings`, `Quit`), interactive 3D turntable, full-screen opaque Route Selector (all 5 maps + `< BACK`), full-screen Settings (`Quality`, `Steer Side`, `Oncoming Traffic`). | Static verified; live click-through `NOT TESTED` |
 | **Vehicle Customization (9 Categories)** | **WORKING** | `VehicleCustomizeUI.cs`, `CarCustomizationApplier.cs` | Body Color, Alloy Wheels, Tires, Headlights, Front Grille, Fender, URP Transparent Window Tint, rotation-independent Number Plates, enlarged/raised Rear Window Text. Persisted via `VehicleCustomizationStore`. | Code verified; visual check on all 13 cars `NOT TESTED` |
-| **Progression, Economy & Missions** | **WORKING** | `PlayerProgressionManager.cs`, `MissionManager.cs`, `MissionConfigSO.cs`, `Resources/Missions/` (6 assets) | Versioned JSON save (`HillDrive_PlayerProgression_v1`), legacy star migration, Coins/XP/Level (`500 XP/lvl`), 6 missions, starter vs coin-priced vehicle ownership badges, live 100m odometer tracking, top-left `ProgressionHudBar` + `MissionsPopup`, Summit Coins/XP summary. | `6/6` tests + PlayMode `count=6, Coins=500, Lvl=1`; live purchase flow `NOT TESTED` |
+| **Progression, Unlock & 4-Stat Upgrades** | **WORKING** | `PlayerProgressionManager.cs`, `MissionManager.cs`, `MainMenuController.cs`, `CarController.cs`, `Resources/Missions/` (6 assets) | Versioned JSON save, Coins/XP/Level, 6 missions, starter cars (`BoleroCar`, `TharCar`, `AltoCar`), interactive `UNLOCK (N COINS)` & `GARAGE UPGRADES` (`Engine/Brakes/Suspension/Tyres` Lv 0–3 applied live at spawn) with `UI_Click`/`UI_Unlock` SFX, top-left `ProgressionHudBar` + `MissionsPopup`. | `9/9` tests + PlayMode verified |
+| **Route Radar, Reverse Assist & PB Delta** | **WORKING** | `MountainMiniMapUI.cs`, `ReverseAssistUI.cs`, `RouteProgressManager.cs`, `DriveHudController.cs` | Zero-GC heading-up `180 m` road/passing-bay/traffic radar, rear obstacle distance assist bar while reversing, and per-checkpoint PB split deltas (`-1.2s PB`). Auto-attached on all 5 maps. | Live PlayMode verified on `HaldwaniNainital` (`radar=True, revAssist=True, 0 errors`) |
 | **Unified Traffic AI & Oncoming Toggle** | **WORKING** | `EncounterDirector.cs`, `KinematicTrafficAgent.cs`, `RoadData.cs`, `PassingBayRegistry.cs`, `Resources/TrafficConfigs/` (5 assets) | Active on all 5 gameplay maps (`12–19` prefabs, `MapTrafficConfigSO` wired, legacy `SingleLaneTrafficManager` deactivated, `Traffic_Alto` cleaned). `IsOncomingTrafficEnabled` toggle in Main Menu & in-game HUD immediately despawns active oncoming agents on OFF. | PlayMode verified (`UttarakhandRoute`: `4 -> 0` on OFF; `Joshimath`: `4` active agents); live driving encounters `NOT TESTED` |
-| **Vehicle Audio & Gear Transitions** | **WORKING** | `VehicleAudioController.cs`, `AudioManager.cs`, `CarEffectsController.cs`, `Resources/AudioConfigs/` (13 assets) | Single engine audio source (`CarEffectsController` yields to `VehicleAudioController`), smooth automatic RPM pitch-dip shifts (`Impact_Thud` cleared from all 13 configs), `playOnAwake=false` across all 6 scenes & 32 vehicle/traffic prefabs, `2.0s` startup collision audio guard. | PlayMode verified (`PlayingCarAudioCount=1`, `PoA=0`); distinct engine recordings still placeholder (`AUD-003`) |
+| **Vehicle Audio & 4-Class Engines** | **WORKING** | `VehicleAudioController.cs`, `AudioManager.cs`, `CarEffectsController.cs`, `Resources/AudioConfigs/` (13 assets), `Engine_{Petrol_Small,Diesel_SUV,Pickup_Turbo,V8_Offroad}.wav` | Single engine loop (`CarEffectsController` yields to `VehicleAudioController`), 4 distinct synthesized engine classes assigned across all 13 vehicles, smooth RPM pitch-dip shifts (`Impact_Thud` cleared), `PoA=0`, `2.0s` startup impact guard. | `9/9` tests + PlayMode verified (`audio=1 (Engine_Petrol_Small)`) |
 | **Headlights & Brake Lights** | **WORKING** | `CarLightsController.cs` | `HasAnyValidRenderer()` detects null arrays, auto-discovers by mesh/material name, creates fallback emissive lenses if fused, auto-aligns `Headlight_L`/`R` beams to front bounds. | PlayMode verified on `GypsyCar` (`headNonNull=2/2, brakeNonNull=4/4`) |
 | **Wheel Binding & Wobble Fix** | **WORKING** | `WheelVisualBinder.cs`, `CarController.cs` | Local `MeshFilter` bounds + `WheelCollider` mid-Z bucketing + geometric rescue pass (`FortunerCar` `10,10,10,10` meshes); separated steer (Y) & spin (X) with hub X/Z lock. | PlayMode verified on `GypsyCar` & `FortunerCar` |
 | **Mobile Input, Reverse & Horn** | **WORKING** | `CarInputProvider.cs`, `TouchSteeringWheel.cs`, `HoldButton.cs` | Speed-dependent steering damping (`1.0x -> 0.68x`), `ReverseButtonHeld` fix, `PositionHornOppositeSteering()` synced in `ApplySteeringSideLayout()`, wired across all 5 maps (including `JoshimathBugyalRoute`). | PlayMode spawn/input verified; Android multitouch `NOT TESTED` |
@@ -260,7 +261,7 @@ All 5 routes have `0` missing scripts, `0` broken materials (`Weather_RainVFX` &
 
 # 06 — UI, Input, Audio & Camera Systems
 
-**Last Updated:** 2026-12-08 (`feature/full-autopilot-stabilization`, commit `17ff670`)
+**Last Updated:** 2026-12-08 (`feature/complete-game-upgrade-pass`, commit `203cf52`)
 
 ---
 
@@ -280,7 +281,8 @@ All 5 routes have `0` missing scripts, `0` broken materials (`Weather_RainVFX` &
 ---
 
 ## 2. Driving HUD & Mobile Input (`DriveHudController`, `CarInputProvider`)
-- **All 5 Maps Wired:** Added missing `CarInputController` (`CarInputProvider`) to `JoshimathBugyalRoute.unity` (`MAP-001` resolved).
+- **All 5 Maps Touch & Quality Wired:** `CarInputProvider` (all 7 touch controls + steering/pedal roots) and `DriveHudController` (`inputProvider`, `qualityButton`) are now 100% wired across **all 5/5 gameplay maps** (`inpMissing=[]`, `hudMissing=[]`).
+- **Pro Driving Aids:** Auto-attached `MountainMiniMapUI` (heading-up `180 m` road/bay/traffic radar), `ReverseAssistUI` (rear proximity bar while reversing), and Checkpoint PB split deltas (`±X.Xs PB`).
 - **Steering Sensitivity (`CarInputProvider.cs`):** Speed-dependent steering damping (`1.0x` at `<=25 km/h` → `0.68x` at `100 km/h`) + smooth rate-limited `MoveTowards` (`10–16` scaled by `HillDrive_SteerSens` `0.5–1.8`), preserving max steer angle and keyboard/controller input.
 - **Horn Button Placement (`PositionHornOppositeSteering`):** Synced inside `ApplySteeringSideLayout()` so `HornButton` is always anchored on the opposite side of the steering control (including when steering side is toggled mid-game).
 - **Reverse Control:** `ReverseButtonHeld` prevents first-frame reverse cancellation in `CarController`; cleanly clears `IsReversing` on release/gas transition.
@@ -293,7 +295,7 @@ All 5 routes have `0` missing scripts, `0` broken materials (`Weather_RainVFX` &
 - **Smooth Automatic Gear Transitions (`AUD-003` Fixed):** Removed harsh `Impact_Thud` `gearShiftClip` from all 13 `AudioConfig_*.asset` files (`AllAudioConfigs_DoNotUseImpactThudForGearShift` PASS); `VehicleAudioController` applies smooth RPM pitch-dip transitions (`-0.10f` upshift, `+0.08f` downshift, `0.55f` cooldown).
 - **Zero Unwanted Startup Audio (`AUD-002` & `AUD-004` Fixed):** `playOnAwake = false` enforced on all 6 scenes, all 13 vehicle prefabs (`AllVehiclePrefabs_HaveNoPlayOnAwakeAudioSources` PASS), and all 19 traffic prefabs; `PlayerVehicleSpawner` deactivates baked `existingCar` before `Destroy()`; `2.0s` startup collision audio guard prevents spawn-drop impact SFX.
 - **AudioListeners:** Exactly `1` `AudioListener` (`Main Camera`) verified in all 6 scenes.
-- **Remaining Audio Debt:** All 13 `AudioConfig_*.asset` files still share `Engine_Loop_Placeholder` with different pitch ranges; class-distinct real engine recordings are still pending.
+- **4-Class Distinct Engine Audio + UI SFX:** Synthesized and assigned 4 seamless engine loop classes (`Engine_Petrol_Small`, `Engine_Diesel_SUV`, `Engine_Pickup_Turbo`, `Engine_V8_Offroad`) across all 13 `AudioConfig_*.asset` files (`AllAudioConfigs_UseMultipleDistinctEngineClasses` PASS; live PlayMode verified `Engine_Petrol_Small` on `GypsyCar`), plus `Resources/Audio/UI_Click.wav` & `UI_Unlock.wav`.
 
 ---
 
@@ -307,7 +309,7 @@ All 5 routes have `0` missing scripts, `0` broken materials (`Weather_RainVFX` &
 
 # 07 — Data, Save System, Tests & Build Pipeline
 
-**Last Updated:** 2026-12-08 (`feature/full-autopilot-stabilization`, commit `17ff670`)
+**Last Updated:** 2026-12-08 (`feature/complete-game-upgrade-pass`, commit `203cf52`)
 
 ---
 
@@ -338,13 +340,16 @@ All 5 routes have `0` missing scripts, `0` broken materials (`Weather_RainVFX` &
 ---
 
 ## 3. Automated Tests (`Assets/_Project/Tests/EditMode/HillDriveCoreTests.cs`)
-Latest verified run: **`6/6 Passed` in EditMode AND `6/6 Passed` in PlayMode**:
+Latest verified run: **`9/9 Passed` in EditMode AND `9/9 Passed` in PlayMode**:
 1. `AllCarSpecs_HaveSufficientFuelAndValidGears` — PASS
 2. `AllVehiclePrefabs_HavePhysicsAndControllers` — PASS
 3. `AllMissions_ExistInResources` (`>= 6` assets) — PASS
 4. `AllAudioConfigs_DoNotUseImpactThudForGearShift` — PASS
-5. `AllVehiclePrefabs_HaveNoPlayOnAwakeAudioSources` — PASS
-6. `All5TrafficConfigs_ExistInResources` — PASS
+5. `AllAudioConfigs_UseMultipleDistinctEngineClasses` (`>= 4` engine classes) — PASS
+6. `AllCarSpecs_HaveValidRhdFpvOffsetsInsideCabin` (strictly below roof, RHD `x > 0.20`) — PASS
+7. `AllVehiclePrefabs_HaveNoPlayOnAwakeAudioSources` — PASS
+8. `All5TrafficConfigs_ExistInResources` — PASS
+9. `UiSfxClips_ExistInResourcesAudio` (`UI_Click`, `UI_Unlock`) — PASS
 
 ---
 
@@ -403,7 +408,7 @@ Latest verified run: **`6/6 Passed` in EditMode AND `6/6 Passed` in PlayMode**:
 
 # 09 — Known Issues, Resolved Defects & Next Roadmap
 
-**Last Updated:** 2026-12-08 (`feature/full-autopilot-stabilization`, commit `17ff670`)
+**Last Updated:** 2026-12-08 (`feature/complete-game-upgrade-pass`, commit `203cf52`)
 
 ---
 
@@ -417,7 +422,8 @@ Latest verified run: **`6/6 Passed` in EditMode AND `6/6 Passed` in PlayMode**:
 - **Resolved (`TRA-001`, `TRA-002`, `TRA-003` — P1):** Wired `TrafficConfig_*.asset` + `19` traffic prefabs onto `EncounterDirector` on all 5 maps, deactivated legacy `SingleLaneTrafficManager` on `UttarakhandRoute` & `DevprayagRoute`, stripped stray `CarController`/`SurfaceDetector` from `Traffic_Alto.prefab`, added live `DespawnAllOncomingAgents()` (`4 -> 0` verified) + Main Menu & in-game toggles.
 - **Resolved (`PROG-001` & `PROG-002` — P0/P1):** Created 6 `MissionConfigSO` assets in `Resources/Missions/`, added live 100m odometer tracking in `RouteProgressManager`, added top-left `ProgressionHudBar` + `MissionsPopup` + `OWNED/LOCKED` badges in `MainMenuController`, and added Summit Coin/XP/Level display in `DriveHudController`.
 - **Resolved (`VIS-002`, `DevanagariFallback`, Console Errors):** Fixed `Weather_RainVFX` & `Weather_SnowVFX` null materials across 4 maps (`BrokenMats=0`), fixed `DevanagariFallback SDF.asset` null `m_AtlasTextures`, fixed concave `Quad` collider errors (`DestroyImmediate`), and fixed `RiverWaterFlowAnimator` `_FlowSpeed` Vector/Float mismatch (`0` console errors, `0` warnings in live PlayMode).
-- **Resolved (`Point 01`, `UI-001`, `CAM-001`, `TECH-002`, `TECH-003`):** Redesigned Home Menu vertical layout & full-screen 5-map Route/Settings pages, synced `PositionHornOppositeSteering()`, calibrated RHD `fpvCameraLocalOffset` on all 13 `CarSpecSO`s, expanded automated tests to `6/6 Passed`, and guarded URP asset dirtying in Editor.
+- **Resolved (`203cf52` — Complete Upgrade Pass):** Wired all 7 touch controls + `inputProvider` on `HaldwaniNainital` & `HillDrive` + `qualityButton` on all 5 maps (`inpMissing=[]`, `hudMissing=[]`); clamped all 13 `CarSpecSO` RHD FPV heights strictly below cabin roof (`9/9` tests passing); expanded `CarCustomizationApplier` coverage for `Fender`/`Grille`/`Tire`/`Headlights`/`Glass`/`Paint`; added interactive `UNLOCK (N COINS)` & 4-stat `GARAGE UPGRADES` (`Engine/Brakes/Suspension/Tyres` Lv 0–3) with `UI_Click`/`UI_Unlock` SFX; built `MountainMiniMapUI` (route/bay/traffic radar), `ReverseAssistUI` (rear proximity bar), and Checkpoint PB split deltas; synthesized & assigned 4 distinct engine classes across all 13 `AudioConfig_*.asset` files; added `18` LODGroups on `DevprayagRoute` + static prop batching.
+- **Resolved (`Point 01`, `UI-001`, `CAM-001`, `TECH-002`, `TECH-003`):** Redesigned Home Menu vertical layout & full-screen 5-map Route/Settings pages, synced `PositionHornOppositeSteering()`, calibrated RHD `fpvCameraLocalOffset` on all 13 `CarSpecSO`s, expanded automated tests to `9/9 Passed`, and guarded URP asset dirtying in Editor.
 
 ---
 
@@ -475,13 +481,13 @@ Latest verified run: **`6/6 Passed` in EditMode AND `6/6 Passed` in PlayMode**:
 
 # Key Numeric Tunables, Paths & Verified Metrics
 
-**Last Updated:** 2026-12-08 (`feature/full-autopilot-stabilization`, commit `17ff670`)
+**Last Updated:** 2026-12-08 (`feature/complete-game-upgrade-pass`, commit `203cf52`)
 
 | Category | Parameter / Constant | Current Value | File / Location |
 | :--- | :--- | :--- | :--- |
-| **Git / Branch** | Active Branch / Baseline | `feature/full-autopilot-stabilization` (`17ff670`) | Repository HEAD |
+| **Git / Branch** | Active Branch / Baseline | `feature/complete-game-upgrade-pass` (`203cf52`) | Repository HEAD |
 | **Unity / Build** | Engine / URP / Backend | `6000.6.11f1` / URP `17.6.0` / IL2CPP ARM64 (API `26–36`) | `ProjectSettings/` |
-| **Tests** | Automated Suite | `6/6 Passed` (EditMode & PlayMode) | `Assets/_Project/Tests/EditMode/HillDriveCoreTests.cs` |
+| **Tests** | Automated Suite | `9/9 Passed` (EditMode & PlayMode) | `Assets/_Project/Tests/EditMode/HillDriveCoreTests.cs` |
 | **Physics / Time** | `Fixed Timestep` / Gravity | `0.02 s` (`50 Hz`) / `(0, -9.81, 0)` | `ProjectSettings/TimeManager.asset` |
 | **Drivetrain** | AWD Split / Brake / Handbrake | `45%` F / `55%` R, `3800 Nm` / `4500 Nm`, `ReverseButtonHeld` | `CarController.cs` |
 | **Steering** | Speed Damping / Smooth Rate | `1.0x` (`<=25 km/h`) → `0.68x` (`100 km/h`), `10–16` `MoveTowards` | `CarInputProvider.cs` |

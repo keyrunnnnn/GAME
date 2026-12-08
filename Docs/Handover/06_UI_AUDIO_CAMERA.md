@@ -1,6 +1,6 @@
 # 06 — UI, Input, Audio & Camera Systems
 
-**Last Updated:** 2026-12-08 (`feature/full-autopilot-stabilization`, commit `17ff670`)
+**Last Updated:** 2026-12-08 (`feature/complete-game-upgrade-pass`, commit `203cf52`)
 
 ---
 
@@ -20,7 +20,8 @@
 ---
 
 ## 2. Driving HUD & Mobile Input (`DriveHudController`, `CarInputProvider`)
-- **All 5 Maps Wired:** Added missing `CarInputController` (`CarInputProvider`) to `JoshimathBugyalRoute.unity` (`MAP-001` resolved).
+- **All 5 Maps Touch & Quality Wired:** `CarInputProvider` (all 7 touch controls + steering/pedal roots) and `DriveHudController` (`inputProvider`, `qualityButton`) are now 100% wired across **all 5/5 gameplay maps** (`inpMissing=[]`, `hudMissing=[]`).
+- **Pro Driving Aids:** Auto-attached `MountainMiniMapUI` (heading-up `180 m` road/bay/traffic radar), `ReverseAssistUI` (rear proximity bar while reversing), and Checkpoint PB split deltas (`±X.Xs PB`).
 - **Steering Sensitivity (`CarInputProvider.cs`):** Speed-dependent steering damping (`1.0x` at `<=25 km/h` → `0.68x` at `100 km/h`) + smooth rate-limited `MoveTowards` (`10–16` scaled by `HillDrive_SteerSens` `0.5–1.8`), preserving max steer angle and keyboard/controller input.
 - **Horn Button Placement (`PositionHornOppositeSteering`):** Synced inside `ApplySteeringSideLayout()` so `HornButton` is always anchored on the opposite side of the steering control (including when steering side is toggled mid-game).
 - **Reverse Control:** `ReverseButtonHeld` prevents first-frame reverse cancellation in `CarController`; cleanly clears `IsReversing` on release/gas transition.
@@ -33,7 +34,7 @@
 - **Smooth Automatic Gear Transitions (`AUD-003` Fixed):** Removed harsh `Impact_Thud` `gearShiftClip` from all 13 `AudioConfig_*.asset` files (`AllAudioConfigs_DoNotUseImpactThudForGearShift` PASS); `VehicleAudioController` applies smooth RPM pitch-dip transitions (`-0.10f` upshift, `+0.08f` downshift, `0.55f` cooldown).
 - **Zero Unwanted Startup Audio (`AUD-002` & `AUD-004` Fixed):** `playOnAwake = false` enforced on all 6 scenes, all 13 vehicle prefabs (`AllVehiclePrefabs_HaveNoPlayOnAwakeAudioSources` PASS), and all 19 traffic prefabs; `PlayerVehicleSpawner` deactivates baked `existingCar` before `Destroy()`; `2.0s` startup collision audio guard prevents spawn-drop impact SFX.
 - **AudioListeners:** Exactly `1` `AudioListener` (`Main Camera`) verified in all 6 scenes.
-- **Remaining Audio Debt:** All 13 `AudioConfig_*.asset` files still share `Engine_Loop_Placeholder` with different pitch ranges; class-distinct real engine recordings are still pending.
+- **4-Class Distinct Engine Audio + UI SFX:** Synthesized and assigned 4 seamless engine loop classes (`Engine_Petrol_Small`, `Engine_Diesel_SUV`, `Engine_Pickup_Turbo`, `Engine_V8_Offroad`) across all 13 `AudioConfig_*.asset` files (`AllAudioConfigs_UseMultipleDistinctEngineClasses` PASS; live PlayMode verified `Engine_Petrol_Small` on `GypsyCar`), plus `Resources/Audio/UI_Click.wav` & `UI_Unlock.wav`.
 
 ---
 

@@ -1,7 +1,7 @@
 # 00. Project Overview — HillDrive: Uttarakhand
 
 **Last Updated:** 2026-12-08  
-**Active Branch / Baseline Commit:** `feature/full-autopilot-stabilization` (`17ff670`)
+**Active Branch / Baseline Commit:** `feature/complete-game-upgrade-pass` (`203cf52`)
 
 ## 1. Concept & Target Platform
 - **Game Concept:** 3D off-road hill-driving and expedition simulator set across 5 Himalayan mountain routes in Uttarakhand (`UttarakhandRoute`, `HaldwaniNainital`, `HillDrive`, `DevprayagRoute`, `JoshimathBugyalRoute`). Features steep climbs, hairpin switchbacks, soft shoulders, sheer cliff edges, river crossings, broken road patches, unified oncoming/same-direction mountain traffic, 13 drivable Indian/off-road vehicles, 9-category vehicle customization, progression/missions economy, and realistic vehicle systems (thermal brake fade, engine overheating, tyre pressure, snow chains, hill-start assist, and wheel chock).
@@ -14,7 +14,7 @@
   - Scripting Backend: IL2CPP (`ARM64`, `AndroidTargetArchitectures: ARM64`).
   - Min SDK: Android 8.0 (`API 26`); Target SDK: `API 36` / Automatic.
   - Color Space: Linear (`m_ActiveColorSpace: 1`).
-- **Automated Test Suite:** `6/6 Passed` in both EditMode and PlayMode (`Assets/_Project/Tests/EditMode/HillDriveCoreTests.cs`).
+- **Automated Test Suite:** `9/9 Passed` in both EditMode and PlayMode (`Assets/_Project/Tests/EditMode/HillDriveCoreTests.cs`).
 
 ## 2. Scenes & Build Settings Order
 From `ProjectSettings/EditorBuildSettings.asset` (all 6 enabled; `0` missing scripts, `0` broken materials, `0` unintended `playOnAwake` audio sources across all 6 scenes):

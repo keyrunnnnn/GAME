@@ -1,6 +1,6 @@
 # 07 — Data, Save System, Tests & Build Pipeline
 
-**Last Updated:** 2026-12-08 (`feature/full-autopilot-stabilization`, commit `17ff670`)
+**Last Updated:** 2026-12-08 (`feature/complete-game-upgrade-pass`, commit `203cf52`)
 
 ---
 
@@ -31,13 +31,16 @@
 ---
 
 ## 3. Automated Tests (`Assets/_Project/Tests/EditMode/HillDriveCoreTests.cs`)
-Latest verified run: **`6/6 Passed` in EditMode AND `6/6 Passed` in PlayMode**:
+Latest verified run: **`9/9 Passed` in EditMode AND `9/9 Passed` in PlayMode**:
 1. `AllCarSpecs_HaveSufficientFuelAndValidGears` — PASS
 2. `AllVehiclePrefabs_HavePhysicsAndControllers` — PASS
 3. `AllMissions_ExistInResources` (`>= 6` assets) — PASS
 4. `AllAudioConfigs_DoNotUseImpactThudForGearShift` — PASS
-5. `AllVehiclePrefabs_HaveNoPlayOnAwakeAudioSources` — PASS
-6. `All5TrafficConfigs_ExistInResources` — PASS
+5. `AllAudioConfigs_UseMultipleDistinctEngineClasses` (`>= 4` engine classes) — PASS
+6. `AllCarSpecs_HaveValidRhdFpvOffsetsInsideCabin` (strictly below roof, RHD `x > 0.20`) — PASS
+7. `AllVehiclePrefabs_HaveNoPlayOnAwakeAudioSources` — PASS
+8. `All5TrafficConfigs_ExistInResources` — PASS
+9. `UiSfxClips_ExistInResourcesAudio` (`UI_Click`, `UI_Unlock`) — PASS
 
 ---
 
