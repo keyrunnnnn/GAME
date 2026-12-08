@@ -62,13 +62,18 @@ namespace HillDrive.Audio
             _engineSource.pitch = Mathf.Clamp(_smoothedPitch, 0.5f, 2.5f);
             _engineSource.volume = _smoothedVol * EffectiveEngineVol();
 
-            // Gear shift SFX with cooldown to prevent spam
-            if (car.CurrentGearIndex != _lastGear && Time.time - _lastGearShiftTime > 0.35f)
+            // Gear shift SFX with cooldown and upshift/downshift pitch & volume shaping
+            if (car.CurrentGearIndex != _lastGear && Time.time - _lastGearShiftTime > 0.55f)
             {
+                bool isUpshift = car.CurrentGearIndex > _lastGear;
                 _lastGear = car.CurrentGearIndex;
                 _lastGearShiftTime = Time.time;
                 if (config.gearShiftClip != null && _sfxSource != null)
-                    _sfxSource.PlayOneShot(config.gearShiftClip, EffectiveSfxVol() * 0.45f);
+                {
+                    _sfxSource.pitch = (isUpshift ? 1.06f : 0.88f) + Random.Range(-0.03f, 0.03f);
+                    float vol = EffectiveSfxVol() * (isUpshift ? 0.22f : 0.18f);
+                    _sfxSource.PlayOneShot(config.gearShiftClip, vol);
+                }
             }
         }
 
