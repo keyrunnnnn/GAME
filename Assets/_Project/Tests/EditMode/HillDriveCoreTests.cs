@@ -224,5 +224,83 @@ namespace HillDrive.Tests
                 }
             }
         }
+
+        [Test]
+        public void AllPlayableVehicles_NumberPlateSpawnsAndAnchorsCorrectly()
+        {
+            string[] playableCars =
+            {
+                "AltoCar", "BoleroCar", "DusterCar", "FortunerCar", "G63Car",
+                "GypsyCar", "HiluxCar", "JimnyCar", "RaptorCar", "SafariCar",
+                "ScorpioNCar", "TharCar", "WranglerCar"
+            };
+            var flags = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance;
+
+            foreach (string carId in playableCars)
+            {
+                var prefab = Resources.Load<GameObject>($"Vehicles/{carId}");
+                Assert.IsNotNull(prefab, $"Missing Resources/Vehicles/{carId}");
+                var inst = Object.Instantiate(prefab);
+                try
+                {
+                    var cust = inst.GetComponent("CarCustomizationApplier");
+                    Assert.IsNotNull(cust, $"{carId} missing CarCustomizationApplier");
+
+                    var dataType = cust.GetType().Assembly.GetType("HillDrive.Vehicle.VehicleCustomizationData");
+                    var data = System.Activator.CreateInstance(dataType);
+                    dataType.GetField("numberPlateText").SetValue(data, "UK07 AB1234");
+                    cust.GetType().GetMethod("ApplyCustomization").Invoke(cust, new[] { data });
+
+                    var fpBg = cust.GetType().GetField("_frontPlateBg", flags)?.GetValue(cust) as GameObject;
+                    Assert.IsNotNull(fpBg, $"{carId} _frontPlateBg is null");
+                    Assert.IsTrue(fpBg.activeSelf, $"{carId} _frontPlateBg should be active");
+                    Assert.Greater(fpBg.transform.localPosition.z, 1.0f, $"{carId} front plate Z={fpBg.transform.localPosition.z:F2}m not at front bumper");
+                }
+                finally
+                {
+                    Object.DestroyImmediate(inst);
+                }
+            }
+        }
+
+        [Test]
+        public void AllPlayableVehicles_CustomizationTargetsResolve()
+        {
+            string[] decimatedCars =
+            {
+                "AltoCar", "FortunerCar", "G63Car", "GypsyCar", "HiluxCar",
+                "JimnyCar", "RaptorCar", "SafariCar", "ScorpioNCar", "TharCar"
+            };
+            foreach (string carId in decimatedCars)
+            {
+                var prefab = Resources.Load<GameObject>($"Vehicles/{carId}");
+                var inst = Object.Instantiate(prefab);
+                try
+                {
+                    var cust = inst.GetComponent("CarCustomizationApplier");
+                    Assert.IsNotNull(cust, $"{carId} missing CarCustomizationApplier");
+                    var dataType = cust.GetType().Assembly.GetType("HillDrive.Vehicle.VehicleCustomizationData");
+                    var data = System.Activator.CreateInstance(dataType);
+                    dataType.GetField("bodyColorIndex").SetValue(data, 1);
+                    dataType.GetField("alloyIndex").SetValue(data, 1);
+                    dataType.GetField("tireIndex").SetValue(data, 1);
+                    dataType.GetField("headlightIndex").SetValue(data, 1);
+                    dataType.GetField("grilleIndex").SetValue(data, 1);
+                    dataType.GetField("fenderIndex").SetValue(data, 1);
+                    dataType.GetField("windowTintIndex").SetValue(data, 1);
+                    dataType.GetField("numberPlateText").SetValue(data, "UK07 AB1234");
+                    dataType.GetField("rearWindowText").SetValue(data, "HILLDRIVE");
+                    cust.GetType().GetMethod("ApplyCustomization").Invoke(cust, new[] { data });
+
+                    Assert.IsNotNull(inst.transform.Find("VisualModel/Headlight_Lenses"), $"{carId} missing Headlight_Lenses");
+                    Assert.IsNotNull(inst.transform.Find("VisualModel/BrakeLight_Lenses"), $"{carId} missing BrakeLight_Lenses");
+                    Assert.IsNotNull(inst.GetComponentInChildren<TMPro.TextMeshPro>(true), $"{carId} missing RearWindowText TMP");
+                }
+                finally
+                {
+                    Object.DestroyImmediate(inst);
+                }
+            }
+        }
     }
 }

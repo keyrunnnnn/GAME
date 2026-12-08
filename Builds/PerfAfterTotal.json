@@ -1,0 +1,356 @@
+{
+    "timestampUtc": "2026-12-08T12:50:19.2298609Z",
+    "vehicles": [
+        {
+            "prefabName": "AltoCar",
+            "totalTriangles": 791107,
+            "lod0Triangles": 64324,
+            "meshRendererCount": 207,
+            "lod0MeshRendererCount": 8,
+            "skinnedMeshRendererCount": 0,
+            "uniqueMaterialCount": 40,
+            "wheelRendererCount": 8,
+            "hasLodGroup": true,
+            "lodCount": 3,
+            "audioPlayOnAwakeCount": 0,
+            "lightHeadNonNull": 1,
+            "lightBrakeNonNull": 1,
+            "wheelBinderBoundInPlay": true,
+            "wheelBinderNotes": "Bound 4 pivots (1,1,1,1 meshes)",
+            "frontPlateLocalPos": {
+                "x": 0.0,
+                "y": -0.32213422656059265,
+                "z": 1.9052188396453857
+            },
+            "rearPlateLocalPos": {
+                "x": 0.0,
+                "y": -0.32213422656059265,
+                "z": -2.0003902912139893
+            }
+        },
+        {
+            "prefabName": "BoleroCar",
+            "totalTriangles": 129837,
+            "lod0Triangles": 34854,
+            "meshRendererCount": 30,
+            "lod0MeshRendererCount": 20,
+            "skinnedMeshRendererCount": 0,
+            "uniqueMaterialCount": 8,
+            "wheelRendererCount": 14,
+            "hasLodGroup": true,
+            "lodCount": 1,
+            "audioPlayOnAwakeCount": 0,
+            "lightHeadNonNull": 0,
+            "lightBrakeNonNull": 0,
+            "wheelBinderBoundInPlay": true,
+            "wheelBinderNotes": "Bound 4 pivots (1,1,1,1 meshes)",
+            "frontPlateLocalPos": {
+                "x": 0.0,
+                "y": 0.456660658121109,
+                "z": 2.343127727508545
+            },
+            "rearPlateLocalPos": {
+                "x": 0.0,
+                "y": 0.456660658121109,
+                "z": -2.370781898498535
+            }
+        },
+        {
+            "prefabName": "DusterCar",
+            "totalTriangles": 133059,
+            "lod0Triangles": 38076,
+            "meshRendererCount": 28,
+            "lod0MeshRendererCount": 18,
+            "skinnedMeshRendererCount": 0,
+            "uniqueMaterialCount": 22,
+            "wheelRendererCount": 9,
+            "hasLodGroup": true,
+            "lodCount": 1,
+            "audioPlayOnAwakeCount": 0,
+            "lightHeadNonNull": 0,
+            "lightBrakeNonNull": 0,
+            "wheelBinderBoundInPlay": true,
+            "wheelBinderNotes": "Bound 4 pivots (1,1,1,1 meshes)",
+            "frontPlateLocalPos": {
+                "x": 0.0,
+                "y": -0.1410386562347412,
+                "z": 1.9441015720367432
+            },
+            "rearPlateLocalPos": {
+                "x": 0.0,
+                "y": -0.1410386562347412,
+                "z": -2.0003902912139893
+            }
+        },
+        {
+            "prefabName": "FortunerCar",
+            "totalTriangles": 184421,
+            "lod0Triangles": 59369,
+            "meshRendererCount": 18,
+            "lod0MeshRendererCount": 6,
+            "skinnedMeshRendererCount": 0,
+            "uniqueMaterialCount": 20,
+            "wheelRendererCount": 8,
+            "hasLodGroup": true,
+            "lodCount": 3,
+            "audioPlayOnAwakeCount": 0,
+            "lightHeadNonNull": 0,
+            "lightBrakeNonNull": 1,
+            "wheelBinderBoundInPlay": true,
+            "wheelBinderNotes": "Bound 4 pivots (1,1,1,1 meshes)",
+            "frontPlateLocalPos": {
+                "x": 0.0,
+                "y": 0.45725464820861816,
+                "z": 2.0746755599975586
+            },
+            "rearPlateLocalPos": {
+                "x": 0.0,
+                "y": 0.45725464820861816,
+                "z": -2.5600991249084473
+            }
+        },
+        {
+            "prefabName": "G63Car",
+            "totalTriangles": 177217,
+            "lod0Triangles": 51540,
+            "meshRendererCount": 17,
+            "lod0MeshRendererCount": 5,
+            "skinnedMeshRendererCount": 0,
+            "uniqueMaterialCount": 36,
+            "wheelRendererCount": 8,
+            "hasLodGroup": true,
+            "lodCount": 3,
+            "audioPlayOnAwakeCount": 0,
+            "lightHeadNonNull": 0,
+            "lightBrakeNonNull": 0,
+            "wheelBinderBoundInPlay": true,
+            "wheelBinderNotes": "Bound 4 pivots (1,1,1,1 meshes)",
+            "frontPlateLocalPos": {
+                "x": 0.0,
+                "y": 0.45725464820861816,
+                "z": 2.159651756286621
+            },
+            "rearPlateLocalPos": {
+                "x": 0.0,
+                "y": 0.45725464820861816,
+                "z": -2.1217122077941895
+            }
+        },
+        {
+            "prefabName": "GypsyCar",
+            "totalTriangles": 732227,
+            "lod0Triangles": 64324,
+            "meshRendererCount": 93,
+            "lod0MeshRendererCount": 8,
+            "skinnedMeshRendererCount": 0,
+            "uniqueMaterialCount": 26,
+            "wheelRendererCount": 4,
+            "hasLodGroup": true,
+            "lodCount": 3,
+            "audioPlayOnAwakeCount": 0,
+            "lightHeadNonNull": 1,
+            "lightBrakeNonNull": 1,
+            "wheelBinderBoundInPlay": true,
+            "wheelBinderNotes": "Bound 4 pivots (1,1,1,1 meshes)",
+            "frontPlateLocalPos": {
+                "x": 0.0,
+                "y": -0.3532278537750244,
+                "z": 2.0322678089141846
+            },
+            "rearPlateLocalPos": {
+                "x": 0.0,
+                "y": -0.3532278537750244,
+                "z": -2.1933019161224365
+            }
+        },
+        {
+            "prefabName": "HiluxCar",
+            "totalTriangles": 188220,
+            "lod0Triangles": 63661,
+            "meshRendererCount": 19,
+            "lod0MeshRendererCount": 7,
+            "skinnedMeshRendererCount": 0,
+            "uniqueMaterialCount": 68,
+            "wheelRendererCount": 8,
+            "hasLodGroup": true,
+            "lodCount": 3,
+            "audioPlayOnAwakeCount": 0,
+            "lightHeadNonNull": 1,
+            "lightBrakeNonNull": 1,
+            "wheelBinderBoundInPlay": true,
+            "wheelBinderNotes": "Bound 4 pivots (1,1,1,1 meshes)",
+            "frontPlateLocalPos": {
+                "x": 0.0,
+                "y": 0.45647311210632324,
+                "z": 2.3652825355529785
+            },
+            "rearPlateLocalPos": {
+                "x": 0.0,
+                "y": 0.45647311210632324,
+                "z": -2.8174028396606445
+            }
+        },
+        {
+            "prefabName": "JimnyCar",
+            "totalTriangles": 177388,
+            "lod0Triangles": 55207,
+            "meshRendererCount": 17,
+            "lod0MeshRendererCount": 5,
+            "skinnedMeshRendererCount": 0,
+            "uniqueMaterialCount": 68,
+            "wheelRendererCount": 8,
+            "hasLodGroup": true,
+            "lodCount": 3,
+            "audioPlayOnAwakeCount": 0,
+            "lightHeadNonNull": 0,
+            "lightBrakeNonNull": 0,
+            "wheelBinderBoundInPlay": true,
+            "wheelBinderNotes": "Bound 4 pivots (1,1,1,1 meshes)",
+            "frontPlateLocalPos": {
+                "x": 0.0,
+                "y": 0.45725464820861816,
+                "z": 1.9052188396453857
+            },
+            "rearPlateLocalPos": {
+                "x": 0.0,
+                "y": 0.45725464820861816,
+                "z": -2.0003902912139893
+            }
+        },
+        {
+            "prefabName": "RaptorCar",
+            "totalTriangles": 186259,
+            "lod0Triangles": 61448,
+            "meshRendererCount": 17,
+            "lod0MeshRendererCount": 5,
+            "skinnedMeshRendererCount": 0,
+            "uniqueMaterialCount": 16,
+            "wheelRendererCount": 8,
+            "hasLodGroup": true,
+            "lodCount": 3,
+            "audioPlayOnAwakeCount": 0,
+            "lightHeadNonNull": 0,
+            "lightBrakeNonNull": 0,
+            "wheelBinderBoundInPlay": true,
+            "wheelBinderNotes": "Bound 4 pivots (1,1,1,1 meshes)",
+            "frontPlateLocalPos": {
+                "x": 0.0,
+                "y": 0.506316065788269,
+                "z": 2.688040256500244
+            },
+            "rearPlateLocalPos": {
+                "x": 0.0,
+                "y": 0.506316065788269,
+                "z": -2.1997742652893066
+            }
+        },
+        {
+            "prefabName": "SafariCar",
+            "totalTriangles": 188953,
+            "lod0Triangles": 63874,
+            "meshRendererCount": 19,
+            "lod0MeshRendererCount": 7,
+            "skinnedMeshRendererCount": 0,
+            "uniqueMaterialCount": 37,
+            "wheelRendererCount": 8,
+            "hasLodGroup": true,
+            "lodCount": 3,
+            "audioPlayOnAwakeCount": 0,
+            "lightHeadNonNull": 1,
+            "lightBrakeNonNull": 1,
+            "wheelBinderBoundInPlay": true,
+            "wheelBinderNotes": "Bound 4 pivots (1,1,1,1 meshes)",
+            "frontPlateLocalPos": {
+                "x": 0.0,
+                "y": 0.45725464820861816,
+                "z": 2.3479809761047363
+            },
+            "rearPlateLocalPos": {
+                "x": 0.0,
+                "y": 0.45725464820861816,
+                "z": -2.151639938354492
+            }
+        },
+        {
+            "prefabName": "ScorpioNCar",
+            "totalTriangles": 189857,
+            "lod0Triangles": 64005,
+            "meshRendererCount": 20,
+            "lod0MeshRendererCount": 8,
+            "skinnedMeshRendererCount": 0,
+            "uniqueMaterialCount": 50,
+            "wheelRendererCount": 8,
+            "hasLodGroup": true,
+            "lodCount": 3,
+            "audioPlayOnAwakeCount": 0,
+            "lightHeadNonNull": 1,
+            "lightBrakeNonNull": 1,
+            "wheelBinderBoundInPlay": true,
+            "wheelBinderNotes": "Bound 4 pivots (1,1,1,1 meshes)",
+            "frontPlateLocalPos": {
+                "x": 0.0,
+                "y": 0.45725464820861816,
+                "z": 2.3598508834838867
+            },
+            "rearPlateLocalPos": {
+                "x": 0.0,
+                "y": 0.45725464820861816,
+                "z": -2.1660752296447754
+            }
+        },
+        {
+            "prefabName": "TharCar",
+            "totalTriangles": 94983,
+            "lod0Triangles": 64250,
+            "meshRendererCount": 10,
+            "lod0MeshRendererCount": 8,
+            "skinnedMeshRendererCount": 0,
+            "uniqueMaterialCount": 7,
+            "wheelRendererCount": 4,
+            "hasLodGroup": true,
+            "lodCount": 3,
+            "audioPlayOnAwakeCount": 0,
+            "lightHeadNonNull": 1,
+            "lightBrakeNonNull": 1,
+            "wheelBinderBoundInPlay": true,
+            "wheelBinderNotes": "Native WheelVisuals",
+            "frontPlateLocalPos": {
+                "x": 0.0,
+                "y": 0.45725464820861816,
+                "z": 1.9052188396453857
+            },
+            "rearPlateLocalPos": {
+                "x": 0.0,
+                "y": 0.45725464820861816,
+                "z": -2.0003902912139893
+            }
+        },
+        {
+            "prefabName": "WranglerCar",
+            "totalTriangles": 144183,
+            "lod0Triangles": 64250,
+            "meshRendererCount": 42,
+            "lod0MeshRendererCount": 8,
+            "skinnedMeshRendererCount": 0,
+            "uniqueMaterialCount": 20,
+            "wheelRendererCount": 12,
+            "hasLodGroup": true,
+            "lodCount": 3,
+            "audioPlayOnAwakeCount": 0,
+            "lightHeadNonNull": 0,
+            "lightBrakeNonNull": 0,
+            "wheelBinderBoundInPlay": true,
+            "wheelBinderNotes": "Bound 4 pivots (1,1,1,1 meshes)",
+            "frontPlateLocalPos": {
+                "x": 0.0,
+                "y": -0.17648683488368988,
+                "z": 2.036790370941162
+            },
+            "rearPlateLocalPos": {
+                "x": 0.0,
+                "y": -0.17648683488368988,
+                "z": -2.336256504058838
+            }
+        }
+    ]
+}
