@@ -149,6 +149,13 @@ namespace HillDrive.Gameplay
                 tyres.BindSpec(carSpec);
             }
 
+            var prog = HillDrive.Progression.PlayerProgressionManager.Instance;
+            if (prog != null)
+            {
+                var upg = prog.GetVehicleUpgrades(specId);
+                targetCar.ApplyPerformanceUpgrades(upg.engineLevel, upg.brakeLevel, upg.suspensionLevel, upg.tyreLevel);
+            }
+
             var cliffHud = FindAnyObjectByType<CliffEdgeHudUI>();
             if (cliffHud != null) cliffHud.BindSurfaceDetector(detector);
 

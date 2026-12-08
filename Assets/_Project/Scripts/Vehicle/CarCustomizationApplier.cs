@@ -354,54 +354,64 @@ namespace HillDrive.Vehicle
                     }
 
                     string mn = sm.name.ToLowerInvariant();
+                    bool isInterior = mn.Contains("interior") || mn.Contains("int_") || mn.Contains("_int_") ||
+                                      mn.Contains("leather") || mn.Contains("seat") || mn.Contains("dash") ||
+                                      mn.Contains("carpet") || mn.Contains("needle") || mn.Contains("speedo") ||
+                                      mn.Contains("steer") || mn.Contains("pedal") || mn.Contains("belt");
 
-                    if (mn.Contains("glass") || mn.Contains("window") || mn.Contains("windshield"))
+                    if (mn.Contains("glass") || mn.Contains("window") || mn.Contains("windshield") || mn.Contains("sunroof"))
                     {
                         if (!mn.Contains("light") && !mn.Contains("lamp") && !mn.Contains("plass"))
                             _glassTargets.Add(new MatTarget { renderer = mr, materialIndex = s });
                         continue;
                     }
 
-                    if (mn.Contains("headlight") || mn.Contains("tharlights") || mn.Contains("glows") || mn.Contains("lights_plass"))
+                    if (mn.Contains("headlight") || mn.Contains("tharlights") || mn.Contains("glows") ||
+                        mn.Contains("lights_plass") || mn.Contains("front light") || mn.Contains("foglight"))
                     {
                         _headlightTargets.Add(new MatTarget { renderer = mr, materialIndex = s });
                         continue;
                     }
 
-                    if (mn.Contains("tire") || mn.Contains("tyre") || mn.Contains("wheel_rubber") || mn.Contains("roda.0"))
+                    if (mn.Contains("tire") || mn.Contains("tyre") || mn.Contains("wheel_rubber") ||
+                        mn.Contains("roda.0") || mn.Contains("wheel_rf.1") || mn.Contains("wheel_rf.2") || mn.Contains("rubber"))
                     {
                         _tireTargets.Add(new MatTarget { renderer = mr, materialIndex = s });
                         continue;
                     }
 
-                    if (mn.Contains("rim") || mn.Contains("wheel_rf.0") || mn.Contains("roda.1") ||
+                    if (mn.Contains("rim") || mn.Contains("wheel_rf.0") || mn.Contains("wheel_rf.3") || mn.Contains("roda.1") ||
                         (goLower.Contains("wheel") && (mn.Contains("chrome") || mn.Contains("metal") || mn.Contains("silver"))))
                     {
                         _rimTargets.Add(new MatTarget { renderer = mr, materialIndex = s });
                         continue;
                     }
 
-                    if (mn.Contains("grill") || goLower.Contains("grill") || mn.Contains("radiator") || goLower.Contains("slat"))
+                    if (mn.Contains("grill") || goLower.Contains("grill") || mn.Contains("radiator") ||
+                        goLower.Contains("slat") || mn.Contains("chrome") || mn.Contains("ext_1"))
                     {
-                        _grilleTargets.Add(new MatTarget { renderer = mr, materialIndex = s });
+                        if (!isInterior)
+                            _grilleTargets.Add(new MatTarget { renderer = mr, materialIndex = s });
                         continue;
                     }
 
-                    if (mn.Contains("fender") || goLower.Contains("fender") || mn.Contains("arch") || goLower.Contains("flare") || mn.Contains("cladding"))
+                    if (!isInterior && (mn.Contains("fender") || goLower.Contains("fender") || mn.Contains("arch") ||
+                        goLower.Contains("flare") || mn.Contains("cladding") || mn.Contains("blacktrim") ||
+                        mn.Contains("thartrim") || mn.Contains("bumper") || mn.Contains("ext_chassis") ||
+                        mn.Contains("chass_partss") || mn.Contains("trim")))
                     {
                         _fenderTargets.Add(new MatTarget { renderer = mr, materialIndex = s });
                         continue;
                     }
 
                     bool isBodyPaint = mn.Contains("carpaaint") || mn.Contains("coloured_material") ||
-                                       mn.Contains("varnish") || mn.Contains("paint") ||
+                                       mn.Contains("varnish") || mn.Contains("paint") || mn.Contains("tharbody") ||
                                        mn.Contains("carpaint") || mn.Contains("bolero") ||
                                        mn == "primary" || mn == "primary.001" ||
                                        mn.Contains("jimny_color_m08") || mn.Contains("jimny_color_m07") || mn.Contains("jimny_color_f03");
 
-                    bool isExcluded = mn.Contains("chrome") || mn.Contains("light") || mn.Contains("interior") ||
-                                      mn.Contains("leather") || mn.Contains("seat") || mn.Contains("plastic") ||
-                                      mn.Contains("trim") || mn.Contains("decal") || mn.Contains("badge");
+                    bool isExcluded = isInterior || mn.Contains("chrome") || mn.Contains("light") ||
+                                      mn.Contains("plastic") || mn.Contains("trim") || mn.Contains("decal") || mn.Contains("badge");
 
                     if (isBodyPaint && !isExcluded)
                     {
@@ -409,6 +419,12 @@ namespace HillDrive.Vehicle
                     }
                 }
             }
+
+            // Ensure Grille and Tire tabs always have visible exterior targets even on compact/fused models
+            if (_grilleTargets.Count == 0 && _fenderTargets.Count > 0)
+                _grilleTargets.AddRange(_fenderTargets);
+            if (_tireTargets.Count == 0 && _rimTargets.Count > 0)
+                _tireTargets.AddRange(_rimTargets);
         }
     }
 }

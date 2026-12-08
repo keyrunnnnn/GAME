@@ -201,6 +201,23 @@ namespace HillDrive.UI
         private TextMeshProUGUI _progressionBadgeLabel;
         private GameObject _missionsPopupRoot;
         private TextMeshProUGUI _missionsListLabel;
+        private GameObject _garageActionBtnGo;
+        private TextMeshProUGUI _garageActionLabel;
+        private GameObject _upgradePopupRoot;
+        private TextMeshProUGUI[] _upgradeRowLabels;
+        private AudioSource _uiAudioSource;
+
+        private void PlayUiSfx(string clipName)
+        {
+            if (_uiAudioSource == null)
+            {
+                _uiAudioSource = gameObject.AddComponent<AudioSource>();
+                _uiAudioSource.playOnAwake = false;
+                _uiAudioSource.spatialBlend = 0f;
+            }
+            var clip = Resources.Load<AudioClip>($"Audio/{clipName}");
+            if (clip != null) _uiAudioSource.PlayOneShot(clip, 0.55f);
+        }
 
         private void EnsureProgressionHudUi()
         {
@@ -272,7 +289,154 @@ namespace HillDrive.UI
             if (HillDrive.Progression.PlayerProgressionManager.Instance != null)
                 HillDrive.Progression.PlayerProgressionManager.Instance.OnProgressionChanged += RefreshProgressionHud;
 
+            EnsureGarageUnlockAndUpgradeUi(canvas);
             RefreshProgressionHud();
+        }
+
+        private void EnsureGarageUnlockAndUpgradeUi(Canvas canvas)
+        {
+            if (canvas == null || canvas.transform.Find("GarageActionBtn") != null) return;
+
+            // Bottom-left action pill: UNLOCK FOR N COINS (if locked) or UPGRADES (if owned)
+            _garageActionBtnGo = new GameObject("GarageActionBtn", typeof(RectTransform), typeof(Image), typeof(Button));
+            _garageActionBtnGo.transform.SetParent(canvas.transform, false);
+            var rt = _garageActionBtnGo.GetComponent<RectTransform>();
+            rt.anchorMin = new Vector2(0f, 0f);
+            rt.anchorMax = new Vector2(0f, 0f);
+            rt.pivot = new Vector2(0f, 0f);
+            rt.anchoredPosition = new Vector2(28f, 118f);
+            rt.sizeDelta = new Vector2(310f, 56f);
+            _garageActionBtnGo.GetComponent<Image>().color = new Color(0.92f, 0.54f, 0.10f, 0.96f);
+
+            var lblGo = new GameObject("Label", typeof(RectTransform));
+            lblGo.transform.SetParent(_garageActionBtnGo.transform, false);
+            var lRt = lblGo.GetComponent<RectTransform>();
+            lRt.anchorMin = Vector2.zero; lRt.anchorMax = Vector2.one;
+            lRt.offsetMin = Vector2.zero; lRt.offsetMax = Vector2.zero;
+            _garageActionLabel = lblGo.AddComponent<TextMeshProUGUI>();
+            _garageActionLabel.fontSize = 22f;
+            _garageActionLabel.fontStyle = FontStyles.Bold;
+            _garageActionLabel.alignment = TextAlignmentOptions.Center;
+            _garageActionLabel.color = new Color(0.06f, 0.08f, 0.12f, 1f);
+
+            // Compact 4-stat Upgrade Popup above the button
+            _upgradePopupRoot = new GameObject("GarageUpgradePopup", typeof(RectTransform), typeof(Image));
+            _upgradePopupRoot.transform.SetParent(canvas.transform, false);
+            var pRt = _upgradePopupRoot.GetComponent<RectTransform>();
+            pRt.anchorMin = new Vector2(0f, 0f);
+            pRt.anchorMax = new Vector2(0f, 0f);
+            pRt.pivot = new Vector2(0f, 0f);
+            pRt.anchoredPosition = new Vector2(28f, 184f);
+            pRt.sizeDelta = new Vector2(360f, 250f);
+            _upgradePopupRoot.GetComponent<Image>().color = new Color(0.06f, 0.09f, 0.14f, 0.96f);
+
+            var vlg = _upgradePopupRoot.AddComponent<VerticalLayoutGroup>();
+            vlg.spacing = 8f;
+            vlg.padding = new RectOffset(14, 14, 14, 14);
+            vlg.childControlWidth = true;
+            vlg.childControlHeight = true;
+
+            string[] stats = { "engine", "brakes", "suspension", "tyres" };
+            _upgradeRowLabels = new TextMeshProUGUI[4];
+            for (int i = 0; i < 4; i++)
+            {
+                string capturedStat = stats[i];
+                var rowGo = new GameObject($"Upg_{capturedStat}", typeof(RectTransform), typeof(Image), typeof(Button));
+                rowGo.transform.SetParent(_upgradePopupRoot.transform, false);
+                rowGo.GetComponent<Image>().color = new Color(0.14f, 0.20f, 0.30f, 0.96f);
+                var rLblGo = new GameObject("Text", typeof(RectTransform));
+                rLblGo.transform.SetParent(rowGo.transform, false);
+                var rRt = rLblGo.GetComponent<RectTransform>();
+                rRt.anchorMin = Vector2.zero; rRt.anchorMax = Vector2.one;
+                rRt.offsetMin = new Vector2(12f, 0f); rRt.offsetMax = new Vector2(-12f, 0f);
+                var tmp = rLblGo.AddComponent<TextMeshProUGUI>();
+                tmp.fontSize = 19f;
+                tmp.fontStyle = FontStyles.Bold;
+                tmp.alignment = TextAlignmentOptions.MidlineLeft;
+                tmp.color = Color.white;
+                _upgradeRowLabels[i] = tmp;
+
+                rowGo.GetComponent<Button>().onClick.AddListener(() =>
+                {
+                    if (_vehicleIdx < 0 || _vehicleIdx >= VehicleCatalog.Vehicles.Length) return;
+                    string carId = VehicleCatalog.Vehicles[_vehicleIdx].Id;
+                    if (HillDrive.Progression.PlayerProgressionManager.Instance != null &&
+                        HillDrive.Progression.PlayerProgressionManager.Instance.TryUpgradeVehicle(carId, capturedStat))
+                    {
+                        PlayUiSfx("UI_Unlock");
+                        RefreshGarageActionUi();
+                    }
+                });
+            }
+            _upgradePopupRoot.SetActive(false);
+
+            _garageActionBtnGo.GetComponent<Button>().onClick.AddListener(() =>
+            {
+                if (_vehicleIdx < 0 || _vehicleIdx >= VehicleCatalog.Vehicles.Length) return;
+                var spec = VehicleCatalog.Vehicles[_vehicleIdx];
+                var prog = HillDrive.Progression.PlayerProgressionManager.Instance;
+                if (prog == null) return;
+
+                if (!prog.IsVehicleOwned(spec.Id))
+                {
+                    if (prog.TryPurchaseVehicle(spec.Id))
+                    {
+                        PlayUiSfx("UI_Unlock");
+                        RefreshShowcaseDisplay();
+                        RefreshGarageActionUi();
+                    }
+                    else
+                    {
+                        PlayUiSfx("UI_Click");
+                    }
+                }
+                else if (_upgradePopupRoot != null)
+                {
+                    PlayUiSfx("UI_Click");
+                    _upgradePopupRoot.SetActive(!_upgradePopupRoot.activeSelf);
+                    if (_upgradePopupRoot.activeSelf) RefreshGarageActionUi();
+                }
+            });
+        }
+
+        private void RefreshGarageActionUi()
+        {
+            if (_garageActionBtnGo == null || _vehicleIdx < 0 || _vehicleIdx >= VehicleCatalog.Vehicles.Length) return;
+            var spec = VehicleCatalog.Vehicles[_vehicleIdx];
+            var prog = HillDrive.Progression.PlayerProgressionManager.Instance;
+            if (prog == null) return;
+
+            bool owned = prog.IsVehicleOwned(spec.Id);
+            if (!owned)
+            {
+                int price = prog.GetVehiclePrice(spec.Id);
+                bool canAfford = prog.Coins >= price;
+                if (_garageActionLabel != null)
+                    _garageActionLabel.text = canAfford ? $"UNLOCK ({price} COINS)" : $"NEED {price} COINS";
+                _garageActionBtnGo.GetComponent<Image>().color = canAfford
+                    ? new Color(0.95f, 0.62f, 0.12f, 0.98f)
+                    : new Color(0.32f, 0.34f, 0.40f, 0.92f);
+                if (_upgradePopupRoot != null) _upgradePopupRoot.SetActive(false);
+            }
+            else
+            {
+                if (_garageActionLabel != null)
+                    _garageActionLabel.text = _upgradePopupRoot != null && _upgradePopupRoot.activeSelf ? "CLOSE UPGRADES" : "GARAGE UPGRADES";
+                _garageActionBtnGo.GetComponent<Image>().color = new Color(0.18f, 0.68f, 0.44f, 0.96f);
+
+                if (_upgradeRowLabels != null && _upgradeRowLabels.Length == 4)
+                {
+                    var u = prog.GetVehicleUpgrades(spec.Id);
+                    int[] lvls = { u.engineLevel, u.brakeLevel, u.suspensionLevel, u.tyreLevel };
+                    string[] names = { "ENGINE", "BRAKES", "SUSPENSION", "TYRES" };
+                    for (int i = 0; i < 4; i++)
+                    {
+                        if (_upgradeRowLabels[i] == null) continue;
+                        string costTxt = lvls[i] >= 3 ? "MAX" : $"+{prog.GetUpgradeCost(lvls[i])}c";
+                        _upgradeRowLabels[i].text = $"{names[i]}   Lv {lvls[i]}/3   [{costTxt}]";
+                    }
+                }
+            }
         }
 
         private void RefreshProgressionHud()
@@ -527,6 +691,7 @@ namespace HillDrive.UI
                     vehicleTaglineLabel.text = _baseTagline;
                 }
             }
+            RefreshGarageActionUi();
         }
 
         private void LoadMapScene(string sceneName)

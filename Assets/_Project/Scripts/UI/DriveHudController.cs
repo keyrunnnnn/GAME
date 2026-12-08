@@ -121,6 +121,10 @@ namespace HillDrive.UI
             chockSystem = newCar != null ? newCar.GetComponent<HillStartAndChockSystem>() : null;
             tyreSystem = newCar != null ? newCar.GetComponent<TyreAndSurfaceSystem>() : null;
             if (setupPanel != null) setupPanel.BindCar(newCar);
+            var miniMap = GetComponent<MountainMiniMapUI>();
+            if (miniMap != null) miniMap.BindCar(newCar);
+            var revAssist = GetComponent<ReverseAssistUI>();
+            if (revAssist != null) revAssist.BindCar(newCar);
 
             _lastSpeedInt = -1;
             _lastGear = "";
@@ -240,6 +244,10 @@ namespace HillDrive.UI
                 qualityButton.onClick.AddListener(() => { qualityController.CycleQuality(); RefreshModeLabels(); });
 
             EnsureInGameOncomingTrafficToggle();
+
+            // Attach lightweight pro driving aids (Route Radar + Reverse Assist) across all 5 maps
+            if (GetComponent<MountainMiniMapUI>() == null) gameObject.AddComponent<MountainMiniMapUI>();
+            if (GetComponent<ReverseAssistUI>() == null) gameObject.AddComponent<ReverseAssistUI>();
 
             if (mainMenuButton != null)
                 mainMenuButton.onClick.AddListener(() => { Time.timeScale = 1f; SceneManager.LoadScene("MainMenu"); });
@@ -628,7 +636,16 @@ namespace HillDrive.UI
         private void HandleCheckpoint(int current, int total)
         {
             if (current > 0 && current < total)
+            if (routeProgress != null && !float.IsNaN(routeProgress.LastCheckpointDeltaSeconds))
+            {
+                float d = routeProgress.LastCheckpointDeltaSeconds;
+                string sign = d <= 0f ? "" : "+";
+                ShowBanner($"CHECKPOINT {current}/{total}  ({sign}{d:F1}s PB)", 2.5f);
+            }
+            else
+            {
                 ShowBanner($"CHECKPOINT {current}/{total}", 2.2f);
+            }
         }
 
         private void EnsureInGameOncomingTrafficToggle()

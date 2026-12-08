@@ -297,6 +297,23 @@ namespace HillDrive.Vehicle
 #endif
         }
 
+        public void ApplyPerformanceUpgrades(int engineLevel, int brakeLevel, int suspensionLevel, int tyreLevel)
+        {
+            int e = Mathf.Clamp(engineLevel, 0, 3);
+            int b = Mathf.Clamp(brakeLevel, 0, 3);
+            int s = Mathf.Clamp(suspensionLevel, 0, 3);
+            int t = Mathf.Clamp(tyreLevel, 0, 3);
+
+            maxMotorTorque *= (1f + e * 0.08f);
+            maxSpeedKmh *= (1f + e * 0.04f);
+            maxBrakeTorque *= (1f + b * 0.10f);
+            handbrakeTorque *= (1f + b * 0.08f);
+            antiRollStiffnessFront *= (1f + s * 0.08f);
+            antiRollStiffnessRear *= (1f + s * 0.08f);
+            suspensionDamper *= (1f + s * 0.06f);
+            if (t > 0) SetSurfaceGripMultiplier(1f + t * 0.05f);
+        }
+
         public void ToggleLowRange()
         {
             if (mode4WD == DriveMode4WD.FourWheelDriveLow)

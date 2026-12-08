@@ -21,7 +21,7 @@ MonoBehaviour:
   maxPitch: 2.15
   engineVolume: 0.72
   throttleLoadBoost: 0.18
-  idleOrLowClip: {fileID: 8300000, guid: cfcf671b915345840ad91fee4ee6f1af, type: 3}
+  idleOrLowClip: {fileID: 8300000, guid: c273f137b6b31a54eb4101004200c595, type: 3}
   highRpmClip: {fileID: 0}
   ignitionClip: {fileID: 8300000, guid: 290a82b79aa59714f9e36ca1ebadcf52, type: 3}
   gearShiftClip: {fileID: 0}

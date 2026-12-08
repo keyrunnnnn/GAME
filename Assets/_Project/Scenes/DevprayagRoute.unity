@@ -1698,7 +1698,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 4
   m_IsActive: 1
 --- !u!4 &36258201
 Transform:
@@ -2381,7 +2381,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 4
   m_IsActive: 1
 --- !u!4 &66683646
 Transform:
@@ -2819,7 +2819,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 4
   m_IsActive: 1
 --- !u!4 &73702730
 Transform:
@@ -4590,6 +4590,143 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &124548482
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 124548483}
+  - component: {fileID: 124548485}
+  - component: {fileID: 124548484}
+  m_Layer: 0
+  m_Name: Label
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &124548483
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 124548482}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2074897560}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &124548484
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 124548482}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: 'QUALITY: BALANCED'
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontColor: {r: 0.78, g: 0.9, b: 1, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: 0
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 23
+  m_fontSizeBase: 23
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 18
+  m_fontSizeMax: 72
+  m_fontStyle: 1
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 1
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 0
+  m_ActiveFontFeatures: 6e72656bu
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!222 &124548485
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 124548482}
+  m_CullTransparentMesh: 1
 --- !u!1 &127455010
 GameObject:
   m_ObjectHideFlags: 0
@@ -4728,7 +4865,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 4
   m_IsActive: 1
 --- !u!4 &129613033
 Transform:
@@ -4818,7 +4955,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 4
   m_IsActive: 1
 --- !u!4 &133223512
 Transform:
@@ -8528,7 +8665,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 4
   m_IsActive: 1
 --- !u!4 &248825846
 Transform:
@@ -8618,7 +8755,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 4
   m_IsActive: 1
 --- !u!4 &258413250
 Transform:
@@ -9063,7 +9200,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 4
   m_IsActive: 1
 --- !u!4 &266831546
 Transform:
@@ -9153,7 +9290,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 4
   m_IsActive: 1
 --- !u!4 &270692196
 Transform:
@@ -9850,7 +9987,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 4
   m_IsActive: 1
 --- !u!4 &272726555
 Transform:
@@ -10934,7 +11071,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 4
   m_IsActive: 1
 --- !u!4 &310407544
 Transform:
@@ -11571,6 +11708,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 324226343}
+  - component: {fileID: 324226344}
   m_Layer: 12
   m_Name: BRO_Sign_3
   m_TagString: Untagged
@@ -11596,6 +11734,28 @@ Transform:
   - {fileID: 133223512}
   m_Father: {fileID: 994202776}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &324226344
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 324226342}
+  serializedVersion: 3
+  m_LocalReferencePoint: {x: 0, y: 1.0000007, z: 0.020019533}
+  m_Size: 1.9999985
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.06
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 1019953401}
+    - renderer: {fileID: 1213288512}
+    - renderer: {fileID: 133223513}
+  m_Enabled: 1
+  m_GlobalIlluminationLOD: 0
 --- !u!1 &332724376
 GameObject:
   m_ObjectHideFlags: 0
@@ -13239,7 +13399,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 4
   m_IsActive: 1
 --- !u!4 &391262558
 Transform:
@@ -13481,7 +13641,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 4
   m_IsActive: 1
 --- !u!4 &408550116
 Transform:
@@ -14232,7 +14392,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 4
   m_IsActive: 1
 --- !u!4 &427568550
 Transform:
@@ -15158,7 +15318,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 4
   m_IsActive: 1
 --- !u!4 &453617549
 Transform:
@@ -15639,6 +15799,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 473138399}
+  - component: {fileID: 473138400}
   m_Layer: 12
   m_Name: BRO_Sign_9
   m_TagString: Untagged
@@ -15664,6 +15825,28 @@ Transform:
   - {fileID: 272726555}
   m_Father: {fileID: 994202776}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &473138400
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 473138398}
+  serializedVersion: 3
+  m_LocalReferencePoint: {x: 0, y: 1.0000007, z: 0.019897461}
+  m_Size: 1.9999985
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.06
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 1428759201}
+    - renderer: {fileID: 266831547}
+    - renderer: {fileID: 272726556}
+  m_Enabled: 1
+  m_GlobalIlluminationLOD: 0
 --- !u!1 &476686794
 GameObject:
   m_ObjectHideFlags: 0
@@ -15770,7 +15953,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 4
   m_IsActive: 1
 --- !u!4 &480238681
 Transform:
@@ -16046,7 +16229,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 4
   m_IsActive: 1
 --- !u!4 &503838888
 Transform:
@@ -16129,6 +16312,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 508538251}
+  - component: {fileID: 508538252}
   m_Layer: 12
   m_Name: BRO_Sign_17
   m_TagString: Untagged
@@ -16154,6 +16338,28 @@ Transform:
   - {fileID: 480238681}
   m_Father: {fileID: 994202776}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &508538252
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 508538250}
+  serializedVersion: 3
+  m_LocalReferencePoint: {x: 0, y: 0.99999696, z: 0.019902345}
+  m_Size: 2.0000062
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.06
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 922788115}
+    - renderer: {fileID: 1314146657}
+    - renderer: {fileID: 480238682}
+  m_Enabled: 1
+  m_GlobalIlluminationLOD: 0
 --- !u!1 &512246590
 GameObject:
   m_ObjectHideFlags: 0
@@ -16432,6 +16638,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 524797247}
+  - component: {fileID: 524797248}
   m_Layer: 12
   m_Name: BRO_Sign_5
   m_TagString: Untagged
@@ -16457,6 +16664,28 @@ Transform:
   - {fileID: 453617549}
   m_Father: {fileID: 994202776}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &524797248
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 524797246}
+  serializedVersion: 3
+  m_LocalReferencePoint: {x: 0, y: 1.0000007, z: 0.020019531}
+  m_Size: 1.9999985
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.06
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 1893181074}
+    - renderer: {fileID: 1288755438}
+    - renderer: {fileID: 453617550}
+  m_Enabled: 1
+  m_GlobalIlluminationLOD: 0
 --- !u!1001 &525679493
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -17476,7 +17705,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 4
   m_IsActive: 1
 --- !u!4 &572021856
 Transform:
@@ -19104,7 +19333,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 4
   m_IsActive: 1
 --- !u!4 &627042668
 Transform:
@@ -20576,6 +20805,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 678213012}
+  - component: {fileID: 678213013}
   m_Layer: 12
   m_Name: BRO_Sign_8
   m_TagString: Untagged
@@ -20601,6 +20831,28 @@ Transform:
   - {fileID: 129613033}
   m_Father: {fileID: 994202776}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &678213013
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 678213011}
+  serializedVersion: 3
+  m_LocalReferencePoint: {x: 0, y: 1.0000007, z: 0.019990234}
+  m_Size: 1.9999985
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.06
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 687456552}
+    - renderer: {fileID: 878190826}
+    - renderer: {fileID: 129613034}
+  m_Enabled: 1
+  m_GlobalIlluminationLOD: 0
 --- !u!1 &679617061
 GameObject:
   m_ObjectHideFlags: 0
@@ -21039,7 +21291,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 4
   m_IsActive: 1
 --- !u!4 &687456551
 Transform:
@@ -23601,7 +23853,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 4
   m_IsActive: 1
 --- !u!4 &772913528
 Transform:
@@ -23818,7 +24070,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 4
   m_IsActive: 1
 --- !u!4 &780543981
 Transform:
@@ -24560,7 +24812,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 4
   m_IsActive: 1
 --- !u!4 &810472158
 Transform:
@@ -24643,6 +24895,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 812595084}
+  - component: {fileID: 812595085}
   m_Layer: 12
   m_Name: BRO_Sign_10
   m_TagString: Untagged
@@ -24668,6 +24921,28 @@ Transform:
   - {fileID: 73702730}
   m_Father: {fileID: 994202776}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &812595085
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 812595083}
+  serializedVersion: 3
+  m_LocalReferencePoint: {x: 0, y: 1.0000007, z: 0.019663084}
+  m_Size: 1.9999985
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.06
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 627042669}
+    - renderer: {fileID: 780543982}
+    - renderer: {fileID: 73702731}
+  m_Enabled: 1
+  m_GlobalIlluminationLOD: 0
 --- !u!1001 &816814765
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -25984,7 +26259,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 4
   m_IsActive: 1
 --- !u!4 &878190825
 Transform:
@@ -26316,7 +26591,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 4
   m_IsActive: 1
 --- !u!4 &909651365
 Transform:
@@ -26688,7 +26963,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 4
   m_IsActive: 1
 --- !u!4 &922788114
 Transform:
@@ -27702,7 +27977,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 4
   m_IsActive: 1
 --- !u!4 &953219270
 Transform:
@@ -27792,7 +28067,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 4
   m_IsActive: 1
 --- !u!4 &957496077
 Transform:
@@ -29022,6 +29297,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 988459703}
+  - component: {fileID: 988459704}
   m_Layer: 12
   m_Name: BRO_Sign_6
   m_TagString: Untagged
@@ -29047,6 +29323,28 @@ Transform:
   - {fileID: 503838888}
   m_Father: {fileID: 994202776}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &988459704
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 988459702}
+  serializedVersion: 3
+  m_LocalReferencePoint: {x: 0, y: 1.0000007, z: 0.020019531}
+  m_Size: 1.9999985
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.06
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 1214155964}
+    - renderer: {fileID: 408550117}
+    - renderer: {fileID: 503838889}
+  m_Enabled: 1
+  m_GlobalIlluminationLOD: 0
 --- !u!1 &990564784
 GameObject:
   m_ObjectHideFlags: 0
@@ -29063,7 +29361,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 4
   m_IsActive: 1
 --- !u!4 &990564785
 Transform:
@@ -29444,7 +29742,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 4
   m_IsActive: 1
 --- !u!4 &996668370
 Transform:
@@ -30008,6 +30306,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1011470823}
+  - component: {fileID: 1011470824}
   m_Layer: 12
   m_Name: BRO_Sign_7
   m_TagString: Untagged
@@ -30033,6 +30332,28 @@ Transform:
   - {fileID: 1660424843}
   m_Father: {fileID: 994202776}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &1011470824
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1011470822}
+  serializedVersion: 3
+  m_LocalReferencePoint: {x: 0, y: 1.0000007, z: 0.020019531}
+  m_Size: 1.9999985
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.06
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 1908683362}
+    - renderer: {fileID: 391262559}
+    - renderer: {fileID: 1660424844}
+  m_Enabled: 1
+  m_GlobalIlluminationLOD: 0
 --- !u!1001 &1015721369
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -30111,7 +30432,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 4
   m_IsActive: 1
 --- !u!4 &1019953400
 Transform:
@@ -31288,6 +31609,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1066101817}
+  - component: {fileID: 1066101818}
   m_Layer: 12
   m_Name: BRO_Sign_2
   m_TagString: Untagged
@@ -31313,6 +31635,28 @@ Transform:
   - {fileID: 310407544}
   m_Father: {fileID: 994202776}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &1066101818
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1066101816}
+  serializedVersion: 3
+  m_LocalReferencePoint: {x: 0, y: 1.0000032, z: 0.019958496}
+  m_Size: 1.9999936
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.06
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 909651366}
+    - renderer: {fileID: 1351750587}
+    - renderer: {fileID: 310407545}
+  m_Enabled: 1
+  m_GlobalIlluminationLOD: 0
 --- !u!1 &1070209874
 GameObject:
   m_ObjectHideFlags: 0
@@ -32196,6 +32540,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1104713324}
+  - component: {fileID: 1104713325}
   m_Layer: 12
   m_Name: BRO_Sign_16
   m_TagString: Untagged
@@ -32221,6 +32566,28 @@ Transform:
   - {fileID: 2085674760}
   m_Father: {fileID: 994202776}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &1104713325
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1104713323}
+  serializedVersion: 3
+  m_LocalReferencePoint: {x: 0, y: 1.0000007, z: 0.020136718}
+  m_Size: 1.9999985
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.06
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 572021857}
+    - renderer: {fileID: 270692197}
+    - renderer: {fileID: 2085674761}
+  m_Enabled: 1
+  m_GlobalIlluminationLOD: 0
 --- !u!1 &1115173864
 GameObject:
   m_ObjectHideFlags: 0
@@ -32987,7 +33354,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 4
   m_IsActive: 1
 --- !u!4 &1133440769
 Transform:
@@ -34221,7 +34588,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 4
   m_IsActive: 1
 --- !u!4 &1178169911
 Transform:
@@ -35027,7 +35394,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 4
   m_IsActive: 1
 --- !u!4 &1213288511
 Transform:
@@ -35117,7 +35484,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 4
   m_IsActive: 1
 --- !u!4 &1214155963
 Transform:
@@ -35273,7 +35640,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 4
   m_IsActive: 1
 --- !u!4 &1217947983
 Transform:
@@ -35785,7 +36152,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 4
   m_IsActive: 1
 --- !u!4 &1235498142
 Transform:
@@ -37256,7 +37623,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 4
   m_IsActive: 1
 --- !u!4 &1288755437
 Transform:
@@ -38185,7 +38552,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 4
   m_IsActive: 1
 --- !u!4 &1314146656
 Transform:
@@ -38275,7 +38642,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 4
   m_IsActive: 1
 --- !u!4 &1314346805
 Transform:
@@ -39557,7 +39924,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 4
   m_IsActive: 1
 --- !u!4 &1351750586
 Transform:
@@ -40643,7 +41010,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 4
   m_IsActive: 1
 --- !u!4 &1377349952
 Transform:
@@ -42307,7 +42674,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 4
   m_IsActive: 1
 --- !u!4 &1428759200
 Transform:
@@ -42481,6 +42848,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1429950012}
+  - component: {fileID: 1429950013}
   m_Layer: 12
   m_Name: BRO_Sign_0
   m_TagString: Untagged
@@ -42506,6 +42874,28 @@ Transform:
   - {fileID: 1577823431}
   m_Father: {fileID: 994202776}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &1429950013
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1429950011}
+  serializedVersion: 3
+  m_LocalReferencePoint: {x: 0, y: 1.0000032, z: 0.019959716}
+  m_Size: 1.9999936
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.06
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 996668371}
+    - renderer: {fileID: 1133440770}
+    - renderer: {fileID: 1577823432}
+  m_Enabled: 1
+  m_GlobalIlluminationLOD: 0
 --- !u!1001 &1430631980
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -43824,7 +44214,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 4
   m_IsActive: 1
 --- !u!4 &1481290021
 Transform:
@@ -46376,6 +46766,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1571032969}
+  - component: {fileID: 1571032970}
   m_Layer: 12
   m_Name: BRO_Sign_15
   m_TagString: Untagged
@@ -46401,6 +46792,28 @@ Transform:
   - {fileID: 990564785}
   m_Father: {fileID: 994202776}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &1571032970
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1571032968}
+  serializedVersion: 3
+  m_LocalReferencePoint: {x: 0, y: 1.0000007, z: 0.019902345}
+  m_Size: 1.9999985
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.06
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 1481290022}
+    - renderer: {fileID: 953219271}
+    - renderer: {fileID: 990564786}
+  m_Enabled: 1
+  m_GlobalIlluminationLOD: 0
 --- !u!1001 &1573190074
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -46639,7 +47052,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 4
   m_IsActive: 1
 --- !u!4 &1577823431
 Transform:
@@ -47466,6 +47879,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1595724030}
+  - component: {fileID: 1595724031}
   m_Layer: 12
   m_Name: BRO_Sign_13
   m_TagString: Untagged
@@ -47491,6 +47905,28 @@ Transform:
   - {fileID: 957496077}
   m_Father: {fileID: 994202776}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &1595724031
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1595724029}
+  serializedVersion: 3
+  m_LocalReferencePoint: {x: 0, y: 1.0000007, z: 0.020078126}
+  m_Size: 1.9999985
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.06
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 1178169912}
+    - renderer: {fileID: 248825847}
+    - renderer: {fileID: 957496078}
+  m_Enabled: 1
+  m_GlobalIlluminationLOD: 0
 --- !u!1 &1596998093
 GameObject:
   m_ObjectHideFlags: 0
@@ -47687,7 +48123,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 4
   m_IsActive: 1
 --- !u!4 &1597882413
 Transform:
@@ -47867,7 +48303,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 4
   m_IsActive: 1
 --- !u!4 &1604238028
 Transform:
@@ -49403,7 +49839,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 4
   m_IsActive: 1
 --- !u!4 &1660424843
 Transform:
@@ -52505,6 +52941,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1807358138}
+  - component: {fileID: 1807358139}
   m_Layer: 12
   m_Name: BRO_Sign_12
   m_TagString: Untagged
@@ -52530,6 +52967,28 @@ Transform:
   - {fileID: 2013157962}
   m_Father: {fileID: 994202776}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &1807358139
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1807358137}
+  serializedVersion: 3
+  m_LocalReferencePoint: {x: 0, y: 1.0000007, z: 0.019841306}
+  m_Size: 1.9999985
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.06
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 1377349953}
+    - renderer: {fileID: 1597882414}
+    - renderer: {fileID: 2013157963}
+  m_Enabled: 1
+  m_GlobalIlluminationLOD: 0
 --- !u!1 &1811432708
 GameObject:
   m_ObjectHideFlags: 0
@@ -53770,8 +54229,8 @@ MonoBehaviour:
   mapLabel: {fileID: 1737213001}
   audioButton: {fileID: 1786690651}
   audioLabel: {fileID: 769247896}
-  qualityButton: {fileID: 0}
-  qualityLabel: {fileID: 0}
+  qualityButton: {fileID: 2074897561}
+  qualityLabel: {fileID: 124548484}
   qualityController: {fileID: 909704672}
   mainMenuButton: {fileID: 985639913}
   steeringWheelGraphicRoot: {fileID: 1747052176}
@@ -54083,6 +54542,7 @@ RectTransform:
   - {fileID: 1136237822}
   - {fileID: 985639912}
   - {fileID: 876747418}
+  - {fileID: 2074897560}
   m_Father: {fileID: 1061572591}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
@@ -54335,7 +54795,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 4
   m_IsActive: 1
 --- !u!4 &1855138710
 Transform:
@@ -54577,7 +55037,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 4
   m_IsActive: 1
 --- !u!4 &1860069592
 Transform:
@@ -54750,6 +55210,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1863849462}
+  - component: {fileID: 1863849463}
   m_Layer: 12
   m_Name: BRO_Sign_4
   m_TagString: Untagged
@@ -54775,6 +55236,28 @@ Transform:
   - {fileID: 1235498142}
   m_Father: {fileID: 994202776}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &1863849463
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1863849461}
+  serializedVersion: 3
+  m_LocalReferencePoint: {x: 0, y: 1.0000032, z: 0.02010864}
+  m_Size: 1.9999936
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.06
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 1314346806}
+    - renderer: {fileID: 66683647}
+    - renderer: {fileID: 1235498143}
+  m_Enabled: 1
+  m_GlobalIlluminationLOD: 0
 --- !u!1001 &1864328375
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -55631,7 +56114,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 4
   m_IsActive: 1
 --- !u!4 &1893181073
 Transform:
@@ -56220,7 +56703,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 4
   m_IsActive: 1
 --- !u!4 &1908683361
 Transform:
@@ -57302,6 +57785,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1935466293}
+  - component: {fileID: 1935466294}
   m_Layer: 12
   m_Name: BRO_Sign_11
   m_TagString: Untagged
@@ -57327,6 +57811,28 @@ Transform:
   - {fileID: 1855138710}
   m_Father: {fileID: 994202776}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &1935466294
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1935466292}
+  serializedVersion: 3
+  m_LocalReferencePoint: {x: 0, y: 1.0000007, z: 0.019960938}
+  m_Size: 1.9999985
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.06
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 1217947984}
+    - renderer: {fileID: 1604238029}
+    - renderer: {fileID: 1855138711}
+  m_Enabled: 1
+  m_GlobalIlluminationLOD: 0
 --- !u!1 &1936074523
 GameObject:
   m_ObjectHideFlags: 0
@@ -59261,7 +59767,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 4
   m_IsActive: 1
 --- !u!4 &2013157962
 Transform:
@@ -60795,6 +61301,127 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2073170589}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &2074897559
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2074897560}
+  - component: {fileID: 2074897563}
+  - component: {fileID: 2074897562}
+  - component: {fileID: 2074897561}
+  m_Layer: 0
+  m_Name: QualityToggleButton
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &2074897560
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2074897559}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 124548483}
+  m_Father: {fileID: 1846729582}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: -30}
+  m_SizeDelta: {x: 380, y: 56}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &2074897561
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2074897559}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_Navigation:
+    m_Mode: 3
+    m_WrapAround: 0
+    m_SelectOnUp: {fileID: 0}
+    m_SelectOnDown: {fileID: 0}
+    m_SelectOnLeft: {fileID: 0}
+    m_SelectOnRight: {fileID: 0}
+  m_Transition: 1
+  m_Colors:
+    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
+    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.1
+  m_SpriteState:
+    m_HighlightedSprite: {fileID: 0}
+    m_PressedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 0}
+    m_DisabledSprite: {fileID: 0}
+  m_AnimationTriggers:
+    m_NormalTrigger: Normal
+    m_HighlightedTrigger: Highlighted
+    m_PressedTrigger: Pressed
+    m_SelectedTrigger: Selected
+    m_DisabledTrigger: Disabled
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 2074897562}
+  m_OnClick:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &2074897562
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2074897559}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.16, g: 0.19, b: 0.24, a: 0.95}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &2074897563
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2074897559}
+  m_CullTransparentMesh: 1
 --- !u!1 &2083066489
 GameObject:
   m_ObjectHideFlags: 0
@@ -60843,7 +61470,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 4
   m_IsActive: 1
 --- !u!4 &2085674760
 Transform:
@@ -61304,6 +61931,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2104649759}
+  - component: {fileID: 2104649760}
   m_Layer: 12
   m_Name: BRO_Sign_1
   m_TagString: Untagged
@@ -61329,6 +61957,28 @@ Transform:
   - {fileID: 772913528}
   m_Father: {fileID: 994202776}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &2104649760
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2104649758}
+  serializedVersion: 3
+  m_LocalReferencePoint: {x: 0, y: 1.0000032, z: 0.020019531}
+  m_Size: 1.9999936
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.06
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 427568551}
+    - renderer: {fileID: 1860069593}
+    - renderer: {fileID: 772913529}
+  m_Enabled: 1
+  m_GlobalIlluminationLOD: 0
 --- !u!1001 &2107812243
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -62167,6 +62817,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2139932187}
+  - component: {fileID: 2139932188}
   m_Layer: 12
   m_Name: BRO_Sign_14
   m_TagString: Untagged
@@ -62192,6 +62843,28 @@ Transform:
   - {fileID: 810472158}
   m_Father: {fileID: 994202776}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &2139932188
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2139932186}
+  serializedVersion: 3
+  m_LocalReferencePoint: {x: 0, y: 1.0000057, z: 0.020019531}
+  m_Size: 1.9999886
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.06
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 36258202}
+    - renderer: {fileID: 258413251}
+    - renderer: {fileID: 810472159}
+  m_Enabled: 1
+  m_GlobalIlluminationLOD: 0
 --- !u!1 &2143760426
 GameObject:
   m_ObjectHideFlags: 0

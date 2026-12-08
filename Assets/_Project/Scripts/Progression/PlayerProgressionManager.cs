@@ -14,6 +14,16 @@ namespace HillDrive.Progression
     }
 
     [Serializable]
+    public class VehicleUpgradeState
+    {
+        public string vehicleId;
+        public int engineLevel;
+        public int brakeLevel;
+        public int suspensionLevel;
+        public int tyreLevel;
+    }
+
+    [Serializable]
     public class PlayerProgressionData
     {
         public int saveVersion = 1;
@@ -23,6 +33,7 @@ namespace HillDrive.Progression
         public float totalDriveSeconds = 0f;
         public List<string> ownedVehicleIds = new List<string>();
         public List<MissionProgressEntry> missionProgress = new List<MissionProgressEntry>();
+        public List<VehicleUpgradeState> vehicleUpgrades = new List<VehicleUpgradeState>();
     }
 
     /// <summary>
@@ -38,6 +49,7 @@ namespace HillDrive.Progression
         {
             "BoleroCar",
             "TharCar",
+            "AltoCar",
             "Alto800Car"
         };
 
@@ -45,17 +57,18 @@ namespace HillDrive.Progression
         {
             { "BoleroCar", 0 },
             { "TharCar", 0 },
+            { "AltoCar", 0 },
             { "Alto800Car", 0 },
-            { "SwiftCar", 400 },
-            { "GypsyCar", 550 },
+            { "GypsyCar", 500 },
+            { "DusterCar", 650 },
             { "JimnyCar", 750 },
-            { "GurkhaCar", 900 },
-            { "ScorpioClassicCar", 1100 },
-            { "ScorpioNCar", 1400 },
-            { "XUV700Car", 1600 },
+            { "ScorpioNCar", 1200 },
+            { "SafariCar", 1450 },
+            { "WranglerCar", 1700 },
             { "FortunerCar", 2000 },
             { "HiluxCar", 2200 },
-            { "LandCruiserCar", 2800 },
+            { "RaptorCar", 2500 },
+            { "G63Car", 2800 },
             { "DefenderCar", 3000 },
             { "IsuzuCar", 2400 }
         };
@@ -266,6 +279,63 @@ namespace HillDrive.Progression
             var entry = new MissionProgressEntry { missionId = missionId };
             Data.missionProgress.Add(entry);
             return entry;
+        }
+
+        public const int MaxUpgradeLevel = 3;
+
+        public VehicleUpgradeState GetVehicleUpgrades(string vehicleId)
+        {
+            if (Data.vehicleUpgrades == null)
+                Data.vehicleUpgrades = new List<VehicleUpgradeState>();
+
+            for (int i = 0; i < Data.vehicleUpgrades.Count; i++)
+            {
+                if (string.Equals(Data.vehicleUpgrades[i].vehicleId, vehicleId, StringComparison.OrdinalIgnoreCase))
+                    return Data.vehicleUpgrades[i];
+            }
+
+            var st = new VehicleUpgradeState { vehicleId = vehicleId };
+            Data.vehicleUpgrades.Add(st);
+            return st;
+        }
+
+        public int GetUpgradeCost(int currentLevel)
+        {
+            return currentLevel switch
+            {
+                0 => 200,
+                1 => 450,
+                2 => 800,
+                _ => 0
+            };
+        }
+
+        public bool TryUpgradeVehicle(string vehicleId, string statName)
+        {
+            if (string.IsNullOrEmpty(vehicleId) || !IsVehicleOwned(vehicleId)) return false;
+            var st = GetVehicleUpgrades(vehicleId);
+            int cur = statName switch
+            {
+                "engine" => st.engineLevel,
+                "brakes" => st.brakeLevel,
+                "suspension" => st.suspensionLevel,
+                "tyres" => st.tyreLevel,
+                _ => MaxUpgradeLevel
+            };
+            if (cur >= MaxUpgradeLevel) return false;
+            int cost = GetUpgradeCost(cur);
+            if (!SpendCoins(cost)) return false;
+
+            switch (statName)
+            {
+                case "engine": st.engineLevel++; break;
+                case "brakes": st.brakeLevel++; break;
+                case "suspension": st.suspensionLevel++; break;
+                case "tyres": st.tyreLevel++; break;
+            }
+            Save();
+            OnProgressionChanged?.Invoke();
+            return true;
         }
     }
 }

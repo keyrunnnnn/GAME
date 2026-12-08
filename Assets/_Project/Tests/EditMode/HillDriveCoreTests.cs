@@ -78,5 +78,45 @@ namespace HillDrive.Tests
             var configs = Resources.LoadAll<ScriptableObject>("TrafficConfigs");
             Assert.GreaterOrEqual(configs.Length, 5, "Expected 5 MapTrafficConfigSO assets in Resources/TrafficConfigs (TRA-001)");
         }
+
+        [Test]
+        public void AllAudioConfigs_UseMultipleDistinctEngineClasses()
+        {
+            var configs = Resources.LoadAll<ScriptableObject>("AudioConfigs");
+            var distinctClips = new System.Collections.Generic.HashSet<string>();
+            foreach (var cfg in configs)
+            {
+                var clip = cfg.GetType().GetField("idleOrLowClip")?.GetValue(cfg) as AudioClip;
+                Assert.IsNotNull(clip, $"{cfg.name} missing idleOrLowClip");
+                distinctClips.Add(clip.name);
+            }
+            Assert.GreaterOrEqual(distinctClips.Count, 4, $"Expected >= 4 distinct engine classes, found {distinctClips.Count}");
+        }
+
+        [Test]
+        public void AllCarSpecs_HaveValidRhdFpvOffsetsInsideCabin()
+        {
+            var specs = Resources.LoadAll<ScriptableObject>("CarSpecs");
+            int checkedCount = 0;
+            foreach (var obj in specs)
+            {
+                if (obj.name.Contains("Defender") || obj.name.Contains("Isuzu")) continue;
+                var field = obj.GetType().GetField("fpvCameraLocalOffset");
+                Assert.IsNotNull(field, "CarSpecSO missing fpvCameraLocalOffset");
+                Vector3 fpv = (Vector3)field.GetValue(obj);
+                Assert.Greater(fpv.x, 0.20f, $"{obj.name} FPV x should be RHD (>0.20), got {fpv}");
+                Assert.GreaterOrEqual(fpv.y, 0.98f, $"{obj.name} FPV y too low: {fpv}");
+                Assert.LessOrEqual(fpv.y, 1.56f, $"{obj.name} FPV y above cabin roof: {fpv}");
+                checkedCount++;
+            }
+            Assert.GreaterOrEqual(checkedCount, 13);
+        }
+
+        [Test]
+        public void UiSfxClips_ExistInResourcesAudio()
+        {
+            Assert.IsNotNull(Resources.Load<AudioClip>("Audio/UI_Click"), "Missing Resources/Audio/UI_Click");
+            Assert.IsNotNull(Resources.Load<AudioClip>("Audio/UI_Unlock"), "Missing Resources/Audio/UI_Unlock");
+        }
     }
 }

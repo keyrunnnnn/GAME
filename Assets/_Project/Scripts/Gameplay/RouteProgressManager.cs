@@ -38,6 +38,7 @@ namespace HillDrive.Gameplay
         public int RespawnCount { get; private set; }
         public int LastEarnedStars { get; private set; }
         public int BestStars { get; private set; }
+        public float LastCheckpointDeltaSeconds { get; private set; } = float.NaN;
 
         public event Action<int, int> OnCheckpointReached;
         public event Action<float, bool> OnSummitCompleted;
@@ -245,6 +246,18 @@ namespace HillDrive.Gameplay
                         var r = _checkpointRenderers[nextCp];
                         if (r.material.HasProperty("_BaseColor")) r.material.SetColor("_BaseColor", new Color(0.18f, 0.92f, 0.35f));
                         if (r.material.HasProperty("_EmissionColor")) r.material.SetColor("_EmissionColor", new Color(0.25f, 1.8f, 0.45f));
+                    }
+                    string splitKey = $"HillDrive_CpSplit_{SceneManager.GetActiveScene().name}_{CurrentCheckpointIndex}";
+                    float prevSplit = PlayerPrefs.GetFloat(splitKey, 0f);
+                    if (prevSplit > 0.1f)
+                    {
+                        LastCheckpointDeltaSeconds = ElapsedSeconds - prevSplit;
+                        if (ElapsedSeconds < prevSplit) PlayerPrefs.SetFloat(splitKey, ElapsedSeconds);
+                    }
+                    else
+                    {
+                        LastCheckpointDeltaSeconds = float.NaN;
+                        PlayerPrefs.SetFloat(splitKey, ElapsedSeconds);
                     }
                     OnCheckpointReached?.Invoke(CurrentCheckpointIndex, _checkpoints.Count - 1);
 

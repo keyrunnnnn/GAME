@@ -130,7 +130,7 @@ MonoBehaviour:
   fuelTankCapacityLiters: 80
   fullTankDurationSeconds: 1750
   driverEyeOffset: {x: -0.36, y: 0.72, z: -0.06}
-  fpvCameraLocalOffset: {x: 0.36263037, y: 1.62, z: 0.61415625}
+  fpvCameraLocalOffset: {x: 0.36, y: 1.5480001, z: 0.57028794}
   fpvCameraLocalEuler: {x: 3, y: 0, z: 0}
   cockpitFov: 68
   engineIdleClip: {fileID: 0}
