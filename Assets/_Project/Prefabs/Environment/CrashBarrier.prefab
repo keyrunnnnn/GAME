@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5008077242073441660}
+  - component: {fileID: 505497941691058291}
   m_Layer: 0
   m_Name: CrashBarrier
   m_TagString: Untagged
@@ -34,6 +35,28 @@ Transform:
   - {fileID: 3430899454110917660}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &505497941691058291
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1750607679048343926}
+  serializedVersion: 3
+  m_LocalReferencePoint: {x: 0, y: 0.42, z: 0}
+  m_Size: 4.1
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.04
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 4981648745228079289}
+    - renderer: {fileID: 8843233531880905126}
+    - renderer: {fileID: 2640298048623050974}
+  m_Enabled: 1
+  m_GlobalIlluminationLOD: 0
 --- !u!1 &3958705272448702481
 GameObject:
   m_ObjectHideFlags: 0

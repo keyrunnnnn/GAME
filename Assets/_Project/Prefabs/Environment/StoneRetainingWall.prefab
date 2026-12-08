@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2781415660813530547}
+  - component: {fileID: 2929374019807854527}
   m_Layer: 0
   m_Name: StoneRetainingWall
   m_TagString: Untagged
@@ -33,6 +34,27 @@ Transform:
   - {fileID: 3687337014959132435}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &2929374019807854527
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1130435824545981247}
+  serializedVersion: 3
+  m_LocalReferencePoint: {x: 0, y: 0.93999994, z: 0}
+  m_Size: 5.3
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.04
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 6299720642970814673}
+    - renderer: {fileID: 3440383717805015408}
+  m_Enabled: 1
+  m_GlobalIlluminationLOD: 0
 --- !u!1 &2065957632075772084
 GameObject:
   m_ObjectHideFlags: 0

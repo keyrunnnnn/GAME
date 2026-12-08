@@ -1359,6 +1359,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7126827221239476966}
+  - component: {fileID: 6942265134666239114}
   m_Layer: 0
   m_Name: PrayerFlagString
   m_TagString: Untagged
@@ -1398,6 +1399,42 @@ Transform:
   - {fileID: 7335003216061627128}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &6942265134666239114
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8454712632321938929}
+  serializedVersion: 3
+  m_LocalReferencePoint: {x: 0, y: 1.9, z: -0.000000014901161}
+  m_Size: 9.12
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.04
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 3837979296962576087}
+    - renderer: {fileID: 8354914823870458272}
+    - renderer: {fileID: 7985631117977905124}
+    - renderer: {fileID: 8268383636827437594}
+    - renderer: {fileID: 6568568491877308990}
+    - renderer: {fileID: 872707646039359722}
+    - renderer: {fileID: 2510736442759188678}
+    - renderer: {fileID: 7133318321896022354}
+    - renderer: {fileID: 3589909601258504177}
+    - renderer: {fileID: 4106425242155385912}
+    - renderer: {fileID: 8859459218072916924}
+    - renderer: {fileID: 94718324936548731}
+    - renderer: {fileID: 1266500860406953819}
+    - renderer: {fileID: 4654624237303263174}
+    - renderer: {fileID: 2485610349584689472}
+    - renderer: {fileID: 8815906181795360480}
+    - renderer: {fileID: 262739955294781102}
+  m_Enabled: 1
+  m_GlobalIlluminationLOD: 0
 --- !u!1 &8898076754419343237
 GameObject:
   m_ObjectHideFlags: 0

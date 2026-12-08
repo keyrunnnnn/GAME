@@ -280,6 +280,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4860706257479215738}
   - component: {fileID: 1801581465916088151}
+  - component: {fileID: 8993354605732204531}
   m_Layer: 0
   m_Name: PahadiCottage
   m_TagString: Untagged
@@ -327,6 +328,29 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 7.4, y: 5.4, z: 5.8}
   m_Center: {x: 0, y: 2.7, z: 0.3}
+--- !u!205 &8993354605732204531
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5875035177101710248}
+  serializedVersion: 3
+  m_LocalReferencePoint: {x: 0, y: 2.775, z: 0.2750001}
+  m_Size: 7.400001
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.04
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 2795034222699536046}
+    - renderer: {fileID: 104864771855001244}
+    - renderer: {fileID: 5587117264036649208}
+    - renderer: {fileID: 6996424921419353206}
+  m_Enabled: 1
+  m_GlobalIlluminationLOD: 0
 --- !u!1 &6358774341544796385
 GameObject:
   m_ObjectHideFlags: 0

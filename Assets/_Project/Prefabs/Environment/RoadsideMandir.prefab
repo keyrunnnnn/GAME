@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5897656867056711115}
+  - component: {fileID: 6771775295441574647}
   m_Layer: 0
   m_Name: RoadsideMandir
   m_TagString: Untagged
@@ -37,6 +38,31 @@ Transform:
   - {fileID: 1847420263763603817}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &6771775295441574647
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4095666611365065618}
+  serializedVersion: 3
+  m_LocalReferencePoint: {x: 0.11250001, y: 1.35, z: 0}
+  m_Size: 2.7
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.04
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 5883594710208320778}
+    - renderer: {fileID: 7928637019701915222}
+    - renderer: {fileID: 7636676429905871155}
+    - renderer: {fileID: 270149248814992862}
+    - renderer: {fileID: 1482650492068463326}
+    - renderer: {fileID: 958574219270506431}
+  m_Enabled: 1
+  m_GlobalIlluminationLOD: 0
 --- !u!1 &4186566756974705843
 GameObject:
   m_ObjectHideFlags: 0

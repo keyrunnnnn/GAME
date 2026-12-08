@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 245613872224392721}
   - component: {fileID: 772460416165074842}
   - component: {fileID: 2556609776814836267}
+  - component: {fileID: 5763730647589654582}
   m_Layer: 0
   m_Name: MountainRock
   m_TagString: Untagged
@@ -113,3 +114,23 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 4300000, guid: 0612da149ab535d48b4aedf7c26fb72b, type: 2}
+--- !u!205 &5763730647589654582
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5114756728595335160}
+  serializedVersion: 3
+  m_LocalReferencePoint: {x: 0.026605606, y: 0, z: -0.005040288}
+  m_Size: 2.0830302
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.04
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 772460416165074842}
+  m_Enabled: 1
+  m_GlobalIlluminationLOD: 0
