@@ -1,66 +1,31 @@
 # 10 — Assets, Placeholders & Test/Debug Guide
 
----
-
-## 1. Packages & Third-Party Dependencies
-
-Observed from `Packages/manifest.json`:
-
-| Package | Version | Usage Status |
-| :--- | :---: | :--- |
-| `com.unity.render-pipelines.universal` (URP) | `17.6.0` | `WORKING` — Active render pipeline |
-| `com.unity.inputsystem` | `1.20.1` | `WORKING` — Editor keyboard & mobile touch/accel input |
-| `com.unity.splines` | `2.9.2` | `WORKING` — Mountain road splines (`UttarakhandRoute`, `RoadData`, `SingleLaneTrafficCar`) |
-| `com.unity.ugui` | `2.6.0` | `WORKING` — Main Menu & Driving HUD |
-| `com.unity.cinemachine` | `6.6.0` | `PLACEHOLDER / UNUSED` — Installed, replaced by custom `CameraManager` / `ChaseCameraController` |
-| `com.unity.recorder` | `5.1.8` | `PLACEHOLDER / UNUSED` — Installed, not used by runtime |
+**Last Updated:** 2026-12-08 (`feature/full-autopilot-stabilization`, commit `17ff670`)
 
 ---
 
-## 2. Vehicle Prefabs & Models
-
-### 2.1 Playable Gameplay Prefabs (`Assets/Resources/Vehicles/`)
-All **15** playable prefabs exist and match `VehicleCatalog.Vehicles[]`:
-- `AltoCar.prefab`, `BoleroCar.prefab`, `DefenderCar.prefab`, `DusterCar.prefab`, `FortunerCar.prefab`, `G63Car.prefab`, `GypsyCar.prefab`, `HiluxCar.prefab`, `JimnyCar.prefab`, `RaptorCar.prefab`, `SafariCar.prefab`, `ScorpioCar.prefab`, `ScorpioNCar.prefab`, `TharCar.prefab`, `WranglerCar.prefab`.
-
-### 2.2 Menu Showcase Preview Prefabs (`Assets/Resources/Prefabs/Showcase/`)
-All **15** lightweight preview-only prefabs (`Showcase_<Id>.prefab`) exist and are pooled by `MainMenuController`.
-
-### 2.3 Oversized / Unoptimized Source Meshes
-- `creta_hp.fbx` (`86.5 mb` in `ContentSizeSummary.txt`) is the largest single asset in the build; `Mesh` total is `343.0 mb` of `482.2 mb`.
+## 1. Active Vehicle & Traffic Assets
+- **13 Playable Vehicle Prefabs (`Assets/Resources/Vehicles/`):** `AltoCar`, `BoleroCar`, `DusterCar`, `FortunerCar`, `G63Car`, `GypsyCar`, `HiluxCar`, `JimnyCar`, `RaptorCar`, `SafariCar`, `ScorpioNCar`, `TharCar`, `WranglerCar`. (`DefenderCar` & `IsuzuCar` intentionally `IsAvailable = false`.)
+- **19 Traffic Prefabs (`Assets/_Project/Prefabs/Environment/Traffic_*.prefab`):** Cleaned of stray `CarController`/`SurfaceDetector` (`Traffic_Alto.prefab`) and `playOnAwake=true` audio sources.
+- **6 Mission Assets (`Assets/Resources/Missions/`):** `mission_first_summit`, `mission_uttarakhand_clean`, `mission_devprayag_speed`, `mission_nainital_climb`, `mission_bugyal_clean`, `mission_distance_25km`.
+- **5 Traffic Configs (`Assets/Resources/TrafficConfigs/`):** `TrafficConfig_{Uttarakhand,JoshimathBugyal,Devprayag,HaldwaniNainital,HillDrive}`.
+- **Weather Particle Materials (`Assets/_Project/Materials/`):** `Mat_Weather_Rain.mat`, `Mat_Weather_Snow.mat` (URP `Particles/Unlit` transparent).
+- **Fonts (`Assets/_Project/Fonts/`):** `DevanagariFallback SDF.asset` (repaired with embedded `64x64` Alpha8 atlas for Android builds).
 
 ---
 
-## 3. Procedural & Placeholder Assets (Exact Plug-In Slots)
-
-| Category | Current Asset / Implementation | Status | Plug-In Slot for Production Replacement |
-| :--- | :--- | :---: | :--- |
-| **Engine / Tyre / Ambient Audio** | 15 `.wav` clips in `Assets/_Project/Audio/` (`Engine_Loop_Placeholder.wav`, `Tire_Skid_Placeholder.wav`, `Dirt_Gravel_Placeholder.wav`, `Horn_Pahadi.wav`, etc.) | `PLACEHOLDER` | Replace `.wav` files in `Assets/_Project/Audio/` or assign on `CarEffectsController` / `HimalayanAmbienceController` / `WaterWadingHandler` / `RoadsideLivestock` |
-| **Unused Starter Audio** | `Assets/SourceFiles/SoundFX/` (`Music_Ethereal.ogg`, `Music_Exciting.ogg`, `Music_Suspenseful.ogg`, `TimmyRobot/Sfx/`) | `UNUSED` | Safe to remove or wire to `MainMenuController` BGM |
-| **Wheel Chock & Snow Chains** | Procedural/runtime visual geometry created by `HillStartAndChockSystem` / `TyreAndSurfaceSystem` | `PLACEHOLDER` | Assign dedicated prefabs on `HillStartAndChockSystem` / `TyreAndSurfaceSystem` |
-| **Menu Shadow** | `MenuBlobShadow` quad under `previewTurntable` in `MainMenu.unity` | `PLACEHOLDER / INTENTIONAL` | Kept intentionally for 60 FPS mobile menu performance |
-| **Roadside Livestock** | Procedural node animation (`headTransform`, `bodyTransform`, `legTransforms`) on `RoadsideLivestock` | `PLACEHOLDER` | Replace with rigged/animated cow & goat prefabs keeping `RoadsideLivestock` component |
-| **`CarSpecSO` Data** | Only 6 `.asset` files in `Assets/_Project/Data/CarSpecs/` (`Alto`, `Bolero`, `Duster`, `G63`, `Thar`, `Wrangler`) | `PARTIAL` | Move to `Assets/Resources/CarSpecs/` and create remaining 9 `CarSpecSO` assets |
+## 2. Remaining Placeholders & Replacement Slots
+| Category | Current State | Replacement Slot |
+| :--- | :--- | :--- |
+| **Vehicle Engine Loops** | All 13 `Resources/AudioConfigs/AudioConfig_*.asset` share `Engine_Loop_Placeholder` with per-class pitch curves (`Impact_Thud` cleared from `gearShiftClip`). | Assign real petrol/diesel/V8 `.wav`/`.ogg` clips to `idleOrLowClip` & `gearShiftClip` on each `AudioConfig_*.asset`. |
+| **Wheel Chock & Snow Chains** | Procedural meshes spawned by `HillStartAndChockSystem` / `TyreAndSurfaceSystem`. | Assign custom prefabs in Inspector. |
+| **Fallback Emissive Light Lenses** | `CarLightsController.CreateFallbackLightLenses()` creates procedural quads on vehicles whose FBX light meshes are fused/unnamed. | Author separated `Headlight_L/R` & `BrakeLight_L/R` meshes per vehicle FBX. |
+| **Damage / Puncture / Breakdown** | Event hooks in `CarEvents.cs` + `DebugPanel` triggers only. | Implement gameplay puncture/repair loop if desired. |
 
 ---
 
-## 4. Test & Debug Guide (`DebugPanel.cs` & Editor Tools)
-
-### 4.1 Runtime Debug Panel (`Assets/_Project/Scripts/UI/DebugPanel.cs`)
-On-screen `OnGUI` debug cheats (lines 119–191) for QA & device testing:
-- **Thermal:** `Heat Brakes (+120C)`, `Heat Engine (+30C)`, `Cool Down All`
-- **Recovery / Grip:** `Place/Remove Chock`, `Toggle Hill-Start`, `Equip/Remove Snow Chains`
-- **Tyre Pressure:** `Low PSI (20)`, `Std PSI (32)`, `High PSI (38)`
-- **Environment / Localization:** `Toggle Language (EN/HI)`, `Refuel 100%`, `Cycle Weather`
-- **Events:** `Test Puncture Event`, `Test Breakdown Event`
-
-### 4.2 Main Menu Dev Perf Overlay (`MainMenuController.cs`)
-- Wrapped in `#if DEVELOPMENT_BUILD || UNITY_EDITOR`: on-screen `PERF: ON/OFF` toggle displays live `FPS`, last vehicle switch `ms`, and switch GC `KB`.
-
-### 4.3 Keyboard Shortcuts in Editor (`CarInputProvider.cs`)
-- `WASD` / Arrow Keys: Throttle, Brake/Reverse, Steer
-- `Space`: Handbrake | `R`: Reset car | `C`: Cycle camera | `L`: Toggle lights | `V`: Horn
-
-### 4.4 Editor Menu Generators (`Assets/_Project/Scripts/Editor/`)
-- `AndroidMobileOptimizer.cs` (`HillDrive/5. Apply Android Mobile Optimizations`)
-- `MenuOptimizationUtility.cs`, `MainMenuBuilder.cs`, `UttarakhandRouteGenerator.cs`, `HaldwaniNainitalGenerator.cs`, `StageASceneSetup.cs`, `CarSpecFactory.cs`, `VehicleCatalogBuilder.cs`, `TrafficPrefabsBuilder.cs`, `SetupSceneTraffic.cs`.
+## 3. Useful Editor Menu Tools & Tests
+- **Run Automated Tests:** Unity Test Runner → `EditMode` & `PlayMode` → `HillDrive.Tests.HillDriveCoreTests` (`6/6 Passed`).
+- **Scene/Asset Maintenance Tool:** `HillDrive/Run Autopilot Scene & Asset Fixes` (`AutopilotSceneAndAssetFixer.cs`).
+- **APK Builder Menu:** `HillDrive/Build Final Test APK` (`BatchApkBuilder.cs` → `Builds/Final_Test/HillDrive_Uttarakhand_Final_Test.apk`).
+- **In-Game Debug Overlay:** `#if UNITY_EDITOR || DEVELOPMENT_BUILD` `DebugPanel` (`DEBUG` button top-left) — `GameplayTestMode.CleanRoad` is now **OFF by default** (`HD_CleanRoad_Master_v2`) and can be toggled ON manually for road-only QA.

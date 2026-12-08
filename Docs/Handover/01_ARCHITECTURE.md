@@ -1,89 +1,44 @@
 # 01. Architecture & Script Inventory
 
+**Last Updated:** 2026-12-08 (`feature/full-autopilot-stabilization`, commit `17ff670`)
+
 ## 1. Script Inventory by System
 
 ### Core (`Assets/_Project/Scripts/Core/`)
-- `LocalizationManager.cs`: Static EN/HI string table (`23` keys) persisted in `PlayerPrefs` (`HillDrive_Language`) with `OnLanguageChanged` event.
+- `BootLogger.cs` / `BuildInfo.cs` / `CrashAndPerfWatchdog.cs` / `ParityProbe.cs`: Startup telemetry, build metadata, watchdog, and physics/quality parity logging.
+- `GameSettings.cs`: Unified `PlayerPrefs` wrapper (`HillDrive_QualityPreset`, `HillDrive_VehicleIndex`, dirty-flag flushing).
+- `GameplayTestMode.cs`: Dev/Editor clean-road toggle (`HD_CleanRoad_Master_v2`). **Default is `false`** (opt-in only) so Traffic, Roadblocks, Hazards, and Livestock run normally in Editor & Dev builds.
+- `LocalizationManager.cs`: EN/HI dictionary (`PlayerPrefs` `HillDrive_Language`) with `OnLanguageChanged` event.
+
+### Audio (`Assets/_Project/Scripts/Audio/`)
+- `AudioManager.cs`: Singleton audio bus manager (`Master`, `Engine`, `SFX`, `Environment`, `Music`) persisted in `PlayerPrefs`.
+- `VehicleAudioConfigSO.cs`: Per-vehicle RPM/pitch/volume configuration (`Resources/AudioConfigs/AudioConfig_*.asset`).
+- `VehicleAudioController.cs`: Primary RPM-responsive vehicle audio controller; drives smooth pitch/volume from `CarController`, handles smooth automatic transmission RPM pitch-dip transitions (no harsh snapping SFX), and guards spawn-drop collision audio (`Time.timeSinceLevelLoad < 2.0f`).
+
+### Progression (`Assets/_Project/Scripts/Progression/`)
+- `PlayerProgressionManager.cs`: Singleton with versioned JSON persistence (`HillDrive_PlayerProgression_v1`), automatic legacy `HillDrive_Stars_<scene>` migration, Coins, XP, Level (`500 XP/level`), `TotalDistanceKm`, `TotalDriveSeconds`, starter vehicle unlocks (`BoleroCar`, `TharCar`, `Alto800Car`), and coin-priced vehicle ownership/unlocks.
+- `MissionConfigSO.cs` & `MissionManager.cs`: Loads 6 `MissionConfigSO` assets from `Resources/Missions/`, evaluates `CompleteRoute`, `TimeTrial`, `NoFallClimb`, and `DistanceMilestone` objectives, and grants Coins + XP rewards.
 
 ### Vehicle (`Assets/_Project/Scripts/Vehicle/`)
-- `CarController.cs`: Core `Rigidbody` + 4x `WheelCollider` vehicle physics, 6-speed gearbox, RPM, torque curve, AWD/4WD/RWD, anti-roll bars, downforce, reset.
-- `CarSpecSO.cs`: `ScriptableObject` holding per-vehicle physics, thermal, hill-start, tyre, fuel, cockpit, and audio parameters.
-- `CarEvents.cs`: Static C# event bus (`OnBrakeTemperatureChanged`, `OnEngineTemperatureChanged`, `OnChockPlaced`, `OnTyrePressureChanged`, `OnChainsStateChanged`, `OnTyrePunctured`, `OnVehicleBreakdown`, etc.).
-- `VehicleCatalog.cs`: Static catalog of 15 playable vehicles (`VehicleSpec[]`) + `LoadCarSpec(carId)` (`AssetDatabase` in Editor, runtime fallback needed for builds — see Section 9).
-- `VehicleThermalSystem.cs`: Per-wheel brake heating/cooling + fade curve (`brakeFadeMinMultiplier = 0.40`), engine heat/coolant/airflow model, overheat shutdown, and lower-gear hint.
-- `HillStartAndChockSystem.cs`: Slope hill-start brake hold (`1.5s`) and physical stone wheel chock (`Pathar`) placement/removal.
-- `TyreAndSurfaceSystem.cs`: Front/rear tyre PSI (`15–40 PSI`), snow chains, 8-surface classification (`HimalayanSurface`), and per-wheel `WheelFrictionCurve` modification.
-- `SurfaceDetector.cs`: Spline-based lateral edge detection, soft-shoulder drag, 65% sloped shoulder vs 35% sheer vertical cut fall physics, and auto-respawn.
-- `FuelSystem.cs`: RPM + 4L-load fuel drain (`fullTankDurationSeconds`), empty-tank engine cutoff, and `Refuel()`.
-- `WaterWadingHandler.cs`: Wheel submersion depth calculation, hydrodynamic drag, river flow push, splash particles, and hydro-lock engine stall above `0.60m`.
-- `CarCustomizationApplier.cs`: Applies saved paint color (`MaterialPropertyBlock`) and drive mode from `PlayerPrefs`.
-- `CarEffectsController.cs`: Engine pitch/volume, ignition crank SFX, skid/gravel loops, horn (`OnPlayerHornHonked`), and tyre smoke/dust particles.
-- `CarLightsController.cs`: Headlight toggle, brake lights, and reverse lights.
-- `CockpitDashboardAnimator.cs`: Animates interior steering wheel and speedometer needle in FPV/cockpit view.
+- `CarController.cs`: Core `Rigidbody` + 4x `WheelCollider` physics, 6-speed gearbox, RPM/torque curve, `ReverseButtonHeld` flag (prevents first-frame reverse cancellation), `ActiveSpec` accessor, and wobble-free separated steer (Y) / axle spin (X) wheel sync (`SyncAllWheelVisuals()`).
+- `CarSpecSO.cs`: Per-vehicle physics, thermal, hill-start, tyre, fuel, and **calibrated Indian RHD FPV camera** (`fpvCameraLocalOffset`, `fpvCameraLocalEuler`, `cockpitFov`) ScriptableObject.
+- `WheelVisualBinder.cs`: Rotation-independent `MeshFilter.sharedMesh.bounds` wheel pivot binder using `WheelCollider` mid-Z bucketing + geometric rescue pass (binds all 13 vehicles including `FortunerCar` `10,10,10,10` meshes).
+- `CarLightsController.cs`: Emissive headlights, brake lights, reverse lights, and front SpotLights. `HasAnyValidRenderer()` detects all-null arrays, auto-discovers by mesh/material name, falls back to procedural emissive lenses (`CreateFallbackLightLenses`), and auto-aligns `Headlight_L`/`R` beams to each car's front bounds.
+- `CarEffectsController.cs`: Yields engine audio exclusively to `VehicleAudioController` when present (`Awake()` forces `playOnAwake=false`), drives horn (`OnPlayerHornHonked`), skid/dirt particles, and impact SFX (with `2.0s` startup guard).
+- `CarCustomizationApplier.cs`, `VehicleCustomizationConfig.cs`, `VehicleCustomizationData.cs`: 9-category customization (`BodyColor`, `AlloyWheels`, `Tires`, `Headlights`, `FrontGrille`, `Fender`, `WindowTint` with URP Transparent surface setup, rotation-independent `NumberPlate`, raised/enlarged `RearWindowText`).
+- `CarContactShadow.cs`: Grounded contact shadow quad (uses `DestroyImmediate` on primitive collider to prevent dynamic-Rigidbody concave collider errors).
+- `VehicleThermalSystem.cs`, `HillStartAndChockSystem.cs`, `TyreAndSurfaceSystem.cs`, `SurfaceDetector.cs`, `FuelSystem.cs`, `WaterWadingHandler.cs`, `CockpitDashboardAnimator.cs`, `CarEvents.cs`, `VehicleCatalog.cs`.
 
-### Gameplay & Traffic (`Assets/_Project/Scripts/Gameplay/`)
-- `PlayerVehicleSpawner.cs` (`[DefaultExecutionOrder(-200)]`): Sets `Application.targetFrameRate = 60`, spawns selected vehicle from `Resources/Vehicles/`, binds `CameraManager`, `CarInputProvider`, `DriveHudController`, `RouteProgressManager`, `WeatherAndAtmosphereController`, `SurfaceDetector`, `VehicleSetupPanel`, `DebugPanel`.
-- `RouteProgressManager.cs`: Tracks distance `s` along `RoadSpline`, checkpoints/respawn, climb timer, and `PlayerPrefs` best climb times.
-- `RoadHazardZone.cs`: Trigger zones for mud, landslide rocks, and broken road patches modifying grip/drag.
-- `FuelPickup.cs`: Collectible jerrycan trigger restoring fuel.
-- `OncomingTrafficCar.cs`: Legacy simple oncoming spline car (used only on `HillDrive` / `HaldwaniNainital`).
-- `Traffic/RoadData.cs` **(New R1)**: Authoritative spline `s` evaluator, hill-side detector, 57 auto-generated `RoadPassingBay` entries with 5-point tuck paths, and Scene gizmos.
-- `Traffic/KinematicTrafficAgent.cs` **(New R2)**: Kinematic `Rigidbody.MovePosition`/`MoveRotation` spline follower with curvature speed control, surface raycast snap, and fake suspension.
-- `Traffic/PassingBayRegistry.cs`: Legacy bay registry (used by `SingleLaneTrafficCar`).
-- `Traffic/SingleLaneTrafficManager.cs` & `SingleLaneTrafficCar.cs` & `IYieldDecisionPolicy.cs` & `OverheadTrafficBillboard.cs`: Legacy Phase 5 traffic system (being replaced by R1–R5).
+### Gameplay & Unified Traffic (`Assets/_Project/Scripts/Gameplay/`)
+- `PlayerVehicleSpawner.cs` (`[DefaultExecutionOrder(-200)]`): Immediately disables scene `existingCar` before `Destroy()`, instantiates selected vehicle from `Resources/Vehicles/`, calls `ConfigureCarComponents()` **before** `BindAllSystems()` (so HUD/Camera/Input see all dynamic components), and binds all scene managers.
+- `RouteProgressManager.cs`: Tracks spline progress, checkpoints/respawn, 1–3 star ratings, best climb times, live 100m odometer tracking (`AddDriveStats` + `MissionManager.RecordDistance`), and summit Coin/XP/Mission completion rewards.
+- `Traffic/EncounterDirector.cs`: Unified traffic pool & streaming manager active on all 5 gameplay maps (`MapTrafficConfigSO` auto-loaded + scene-wired, 12–19 traffic prefabs, strips stray player controllers & `playOnAwake`, exposes `IsOncomingTrafficEnabled` with live `DespawnAllOncomingAgents()`).
+- `Traffic/KinematicTrafficAgent.cs`, `Traffic/RoadData.cs`, `Traffic/PassingBayRegistry.cs`, `Traffic/MapTrafficConfigSO.cs`, `Traffic/IYieldDecisionPolicy.cs`.
+- Legacy (Deactivated in scenes, kept for reference): `SingleLaneTrafficManager.cs`, `SingleLaneTrafficCar.cs`, `OncomingTrafficCar.cs`, `OverheadTrafficBillboard.cs`.
 
-### Camera, Input, Environment, UI
-- `Camera/CameraManager.cs`, `ChaseCameraController.cs`, `FixedAnchorCameraRig.cs`, `TouchOrbitZone.cs`: Multi-rig camera switcher (Chase, Hood, Cockpit/FPV) with touch orbit and terrain collision.
-- `Input/CarInputProvider.cs`: Multi-touch pedals (`Gas`, `Brake`, `Reverse`), `TouchSteeringWheel`, `Tilt` (accelerometer), `Buttons` steering, and Editor keyboard overlay.
-- `Environment/UttarakhandRouteConfig.cs`, `WeatherAndAtmosphereController.cs`, `HimalayanAmbienceController.cs`, `QualityPresetController.cs`, `WaterCrossingVolume.cs`, `RiverWaterFlowAnimator.cs`, `RoadsideLivestock.cs`.
-- `UI/MainMenuController.cs`, `DriveHudController.cs`, `VehicleSetupPanel.cs`, `DebugPanel.cs`, `CliffEdgeHudUI.cs`, `HoldButton.cs`, `TouchSteeringWheel.cs`.
-- `Editor/` (16 scripts): Procedural scene/map/prefab/UI builders (`UttarakhandRouteGenerator`, `VehicleCatalogBuilder`, `TrafficPrefabsBuilder`, `CarAndUiBuilder`, `MenuOptimizationUtility`, `CarSpecFactory`, etc.).
-
-## 2. Communication & Initialization Order
-1. `PlayerVehicleSpawner.Awake()` (`[DefaultExecutionOrder(-200)]`) runs first in gameplay scenes, instantiates the chosen `Resources/Vehicles/<Id>.prefab`, and calls `BindTarget(...)` / `BindCar(...)` on scene managers.
-2. **Runtime Communication:**
-   - Static C# event bus `CarEvents` decouples `VehicleThermalSystem`, `HillStartAndChockSystem`, and `TyreAndSurfaceSystem` from `DriveHudController` and `VehicleSetupPanel`.
-   - `LocalizationManager.OnLanguageChanged` notifies `VehicleSetupPanel` and `DebugPanel`.
-   - `CarEffectsController.OnPlayerHornHonked` notifies nearby AI traffic.
-
-## 3. Object Hierarchies
-
-### Gameplay Car Hierarchy (`Resources/Vehicles/<Id>.prefab`)
-```text
-<CarId> [Tag: Player] (Rigidbody, BoxCollider minY=+0.42m, CarController, CarLightsController, CarEffectsController, FuelSystem, CarCustomizationApplier, SurfaceDetector, VehicleThermalSystem, HillStartAndChockSystem, TyreAndSurfaceSystem)
-├── VisualModel (or Model_ReplaceableHere/Thar_Body on TharCar)
-├── WheelVisuals (enabled on TharCar; disabled on FBX cars with built-in wheels)
-├── WheelColliders (WC_FL, WC_FR, WC_RL, WC_RR)
-├── CockpitInterior (DashboardCowl, CockpitSteeringWheel, SpeedDialFace, Needle)
-├── HeadlightBeams (Headlight_L, Headlight_R)
-├── Audio_Engine, Audio_Skid, Audio_Dirt, Audio_Horn, Audio_Impact
-└── FX_TireSmoke, FX_DirtDust
-```
-
-### Gameplay Scene Hierarchy (`UttarakhandRoute.unity`)
-```text
-UttarakhandRoute
-├── Main Camera (Camera, AudioListener, CameraManager, ChaseCameraController, FixedAnchorCameraRig[Hood], FixedAnchorCameraRig[Cockpit])
-├── Directional Light
-├── HimalayanTerrain (Terrain, TerrainCollider)
-├── MountainRoadRoot (RoadSpline, MountainRoadMesh, MountainRoad_SoftShoulders, MountainRoad_SheerCurbs, CrashBarriers, RiverCrossing_WaterfallGorge, RiverbedWash_Valley1, Uttarakhand_BrokenRoadSections)
-├── GameSystems (PlayerVehicleSpawner, RouteProgressManager, WeatherAndAtmosphereController, QualityPresetController, HimalayanAmbienceController, RoadData, SingleLaneTrafficManager)
-├── HillDriveCanvas (DriveHudController, CliffEdgeHudUI, VehicleSetupPanel, SteeringSideRoot, PedalsSideRoot, TopBar, Telemetry)
-├── CarInputController (CarInputProvider)
-└── DebugPanel (DebugPanel - OnGUI)
-```
-
-### Main Menu Scene Hierarchy (`MainMenu.unity`)
-```text
-MainMenu
-├── Main Camera (Camera, AudioListener)
-├── Directional Light (shadows=None)
-├── TharTurntable (MenuBlobShadow + dynamically loaded active Showcase_<Id>)
-├── MainMenuStaticCanvas (Canvas: TitleText, SubtitleText)
-├── MainMenuCanvas (Canvas, MainMenuController: VehicleSwitcher, FloatingMenu, RouteSelectionDrawer, SettingsDrawer)
-└── EventSystem (InputSystemUIInputModule)
-```
-
-## 4. Design Patterns & Coupling Notes
-- **Patterns:** Static Event Bus (`CarEvents`, `LocalizationManager`), Strategy (`IYieldDecisionPolicy`), Adapter/Rig (`ICarCameraRig`), Data-Driven SO (`CarSpecSO`), LRU Cache (`MainMenuController`), Object Pool (`SingleLaneTrafficManager`).
-- **Coupling Issues:** Heavy reliance on `FindAnyObjectByType<T>()` during `Awake()`/`Start()` (50+ call sites across runtime/editor scripts, though none in `Update()`). `VehicleCatalog.LoadCarSpec()` uses `#if UNITY_EDITOR AssetDatabase.LoadAssetAtPath` and needs `CarSpecSO` assets moved into `Resources/` for Android runtime loading (currently returns `null` in APK builds).
+### Camera, Input, Environment, UI & Editor
+- `Camera/`: `CameraManager.cs`, `ChaseCameraController.cs`, `FixedAnchorCameraRig.cs` (reads `CarSpecSO.fpvCameraLocalOffset` + `nearClipPlane = 0.08f`), `TouchOrbitZone.cs`.
+- `Input/`: `CarInputProvider.cs` (speed-dependent steering damping `1.0x -> 0.68x`, `MoveTowards` smoothing, `ReverseButtonHeld` & clean release, `PositionHornOppositeSteering()` synced inside `ApplySteeringSideLayout()`).
+- `UI/`: `MainMenuController.cs` (5-button vertical menu, full-screen Route/Settings pages, `OncomingTrafficToggleBtn`, top-left `ProgressionHudBar` + `MissionsPopup`, vehicle `OWNED / LOCKED` badges), `DriveHudController.cs` (in-game `TRAFFIC: ONCOMING ON/OFF` toggle, Summit Coins/XP/Level display, Mission Complete banner), `VehicleCustomizeUI.cs`, `VehicleSetupPanel.cs`, `InteractiveTurntable.cs`, `TouchSteeringWheel.cs`, `HoldButton.cs`, `CliffEdgeHudUI.cs`, `SafeAreaFitter.cs`, `DebugPanel.cs`, `DriveDiagnostics.cs`, `StuckProbe.cs`.
+- `Environment/`: `QualityPresetController.cs` (guards shared URP asset mutation in Editor PlayMode), `WeatherAndAtmosphereController.cs`, `HimalayanAmbienceController.cs`, `RiverWaterFlowAnimator.cs` (handles both `Vector` and `Float` `_FlowSpeed` shader property types), `WaterCrossingVolume.cs`, `RoadsideLivestock.cs`, `UttarakhandRouteConfig.cs`.
+- `Editor/`: Map generators (`UttarakhandRouteGenerator`, `DevprayagRouteGenerator`, `HaldwaniNainitalGenerator`, `JoshimathBugyalRouteGenerator`), `AutopilotSceneAndAssetFixer.cs`, `BatchApkBuilder.cs`, `Step03TrafficUnifier.cs`, `Step04AudioSetup.cs`, `Phase1HomeAndCustomizeBuilder.cs`, `AndroidMobileOptimizer.cs`, `VehicleMeshBatcher.cs`, `MeshDecimatorAndLodUtility.cs`, `CarSpecValidator.cs`.

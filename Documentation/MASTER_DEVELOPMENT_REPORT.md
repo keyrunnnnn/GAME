@@ -1,17 +1,40 @@
-# HILL DRIVE UTTARAKHAND — MASTER DEVELOPMENT REPORT (FINAL CORRECTIVE PASS)
+# HILL DRIVE UTTARAKHAND — MASTER DEVELOPMENT REPORT
 
-- **Final Branch:** `feature/final-corrective-pass`
-- **Unity Version:** `6000.6.11f1` | **URP:** `17.6.0` | **Target:** Android ARM64 / IL2CPP
+**Last Updated:** 2026-12-08  
+**Current Branch / HEAD:** `feature/full-autopilot-stabilization` (`17ff670`)  
+**Unity Version:** `6000.6.11f1` | **URP:** `17.6.0` | **Target:** Android ARM64 / IL2CPP
 
-## Corrective Pass Status
-1. **Steering Sensitivity (`CarInputProvider.cs`):** **PASS** — Added speed-dependent steering damping (`1.0x` at low speed -> `0.68x` at 100 km/h) and smooth rate-limited steering (`MoveTowards`) while preserving max steering angle and keyboard/controller input.
-2. **Reverse Button (`CarInputProvider.cs`):** **PASS** — Clears `targetCar.IsReversing` cleanly on release at low speed (`< 1.5 km/h`) or gas transition (`< 3.5 km/h`).
-3. **Horn Activation:** **PASS** — Horn input remains active on `hornButton.IsPressed` and stops immediately on release; `HornButton` and `SteeringControl` remain separate controls.
-4. **FPV Camera Across 13 Vehicles (`FixedAnchorCameraRig.cs`):** **PASS** — `SetTarget()` now computes per-vehicle local `Renderer` bounds (`eyeY = Clamp(max.y * 0.78f, 1.15f, 1.72f)`, `eyeZ = Clamp(max.z * 0.42f, 0.72f, 1.25f)`) so all 13 vehicles (from `AltoCar` `maxY=1.46` to `RaptorCar` `maxY=2.11`) have an unobstructed exterior road view.
-5. **Progression & Economy (`PlayerProgressionManager.cs`, `MissionManager.cs`, `RouteProgressManager.cs`):** **PASS (Backend)** — Versioned JSON save, legacy star migration, 4 mission types, and summit Coin/XP rewards are implemented. Dedicated HUD/Menu coin/level UI labels remain minimal (`NOT TESTED` in live UI).
-6. **Step 07–08 Visual & Performance:** **PASS (Verified)** — `QualityPresetController`, `MeshDecimatorAndLodUtility`, `AndroidMobileOptimizer`, `CrashAndPerfWatchdog`, and `BootLogger` verified present.
+---
 
-## Unity Validation
-- **EditMode Tests:** `2/2 Passed` (`AllCarSpecs_HaveSufficientFuelAndValidGears`, `AllVehiclePrefabs_HavePhysicsAndControllers`).
-- **PlayMode Tests:** `2/2 Passed` (`AllCarSpecs_HaveSufficientFuelAndValidGears`, `AllVehiclePrefabs_HavePhysicsAndControllers`).
-- **Android Device Testing:** `NOT TESTED` (no physical device connected via ADB in this session).
+## 1. Git Development Progression
+- `feature/step-05-progression-economy` (`807afdf`): `PlayerProgressionManager`, `MissionConfigSO`, `MissionManager`, `RouteProgressManager` summit rewards.
+- `feature/step-06-ui-ux-polish` (`f328146`): Initial FPV offset & reverse release fixes.
+- `feature/step-07-map-visual-optimization` (`89660f2`): Map & visual verification.
+- `feature/step-08-performance-stability` (`528dcb4`): Performance & build readiness.
+- `feature/final-corrective-pass` (`8cef716`): Speed-dependent steering damping, 13-vehicle bounds FPV, reverse cleanup, `DevanagariFallback SDF.asset` atlas fix.
+- `feature/point-01-home-menu-redesign` (`b0884c0`): Right-side 5-button `VerticalLayoutGroup` Home Menu layout.
+- `feature/points-02-to-10-gameplay-fixes` (`edf4667` → `e19d8ed`): Gear shift RPM pitch-dip, separated wheel steer/spin wobble fix, opposite-side horn placement, `ReverseButtonHeld` fix, `CarLightsController` discovery/fallback, `EncounterDirector.IsOncomingTrafficEnabled`, full-screen 5-map Route & Settings pages, 9-category customization fixes.
+- `feature/full-autopilot-stabilization` (`17ff670`): Deep 6-scene + 13-vehicle audit and full stabilization resolving all 5 P0 blockers (`MAP-001`, `VIS-001`, `AUD-001`, `VEH-001`, `PROG-001`), newly discovered `GameplayTestMode.CleanRoad` & `Traffic_Alto` bugs, 4 runtime console errors (`0` errors, `0` warnings verified in live PlayMode), 6 `MissionConfigSO` assets, 5-map `EncounterDirector` traffic wiring, weather VFX materials, RHD FPV `CarSpecSO` calibration, and expanded `6/6` automated tests.
+
+---
+
+## 2. Current Verification Scorecard
+
+| Area | Status | Evidence |
+| :--- | :---: | :--- |
+| **EditMode Tests (`HillDriveCoreTests`)** | **PASS** | `6/6 Passed` |
+| **PlayMode Tests (`HillDriveCoreTests`)** | **PASS** | `6/6 Passed` |
+| **All 6 Scenes Static Health** | **PASS** | `0` missing scripts, `0` broken materials, `0` `playOnAwake` audio leaks, `0` active legacy traffic managers, `5/5` maps have `CarInputProvider` & configured `EncounterDirector` |
+| **5 Road Spline Grounding Checks** | **PASS** | `10/10` grounded raycasts on all 5 maps (`7,408m`, `4,635m`, `3,655m`, `2,554m`, `2,233m`) |
+| **UttarakhandRoute Live PlayMode** | **PASS** | `0` console errors, `0` warnings, `PlayingCarAudioCount=1`, `LIGHTS=2/2 & 4/4`, `TRAFFIC: 4 -> 0` on toggle OFF |
+| **JoshimathBugyalRoute Live PlayMode** | **PASS** | `0` console errors, `0` warnings, `car=GypsyCar`, `input=True`, `ED.enabled=True`, `activeAgents=4` |
+| **FortunerCar Wheel Binding (Live)** | **PASS** | `bound=True, fused=False, Bound 4 pivots (10,10,10,10 meshes)` |
+| **Latest APK on Disk** | **BUILT (Pre-`17ff670`)** | `Builds/Final_Test/HillDrive_Uttarakhand_Final_Test.apk` (`182.04 MB`, `12/8/2026 5:28 AM`) — rebuild recommended to include `17ff670` fixes |
+| **Full Start-to-Finish Manual Driving (5 Maps)** | **NOT TESTED** | Requires uninterrupted manual drive-through |
+| **Physical Android Device Testing** | **NOT TESTED** | No physical Android device connected via ADB |
+
+---
+
+## 3. Detailed Reports & Updated Handover Suite
+- **Handover Suite (`Docs/Handover/`):** All chapters `00`–`10`, `KEY_VALUES.md`, `FEATURE_STATUS_TABLE.csv`, and consolidated `HillDrive_FULL_HANDOVER.md` updated to `2026-12-08`.
+- **Deep Gameplay Audit & Autopilot Execution:** `Documentation/DEEP_GAMEPLAY_AUDIT/{COMPLETE_GAMEPLAY_AUDIT,ISSUE_REGISTER,MAP_AUDIT_MATRIX,VEHICLE_AUDIT_MATRIX,SYSTEM_COMPLETENESS_MATRIX,RECOMMENDED_DEVELOPMENT_ROADMAP,AUTOPILOT_EXECUTION_REPORT}.md`.

@@ -1,39 +1,23 @@
-# Key Numeric Tunables & Constants
+# Key Numeric Tunables, Paths & Verified Metrics
+
+**Last Updated:** 2026-12-08 (`feature/full-autopilot-stabilization`, commit `17ff670`)
 
 | Category | Parameter / Constant | Current Value | File / Location |
 | :--- | :--- | :--- | :--- |
-| **Physics / Time** | `Fixed Timestep` | `0.02` s (`50 Hz`) | `ProjectSettings/TimeManager.asset` |
-| **Physics / Time** | `Maximum Allowed Timestep` | `0.33333334` s | `ProjectSettings/TimeManager.asset` |
-| **Physics / World** | `Gravity` | `(0, -9.81, 0)` m/s^2 | `ProjectSettings/DynamicsManager.asset` |
-| **Physics / World** | `DefaultContactOffset` | `0.01` m | `ProjectSettings/DynamicsManager.asset` |
-| **Drivetrain** | 6-Speed Gear Ratios | `{4.15, 2.75, 1.85, 1.35, 1.00, 0.78}` | `CarController.cs` |
-| **Drivetrain** | `finalDriveRatio` | `3.85` | `CarController.cs` |
-| **Drivetrain** | AWD Torque Split | `45%` Front / `55%` Rear | `CarController.cs` |
-| **Brakes & Aero** | `maxBrakeTorque` | `3800` Nm | `CarController.cs` |
-| **Brakes & Aero** | `handbrakeTorque` | `4500` Nm | `CarController.cs` |
-| **Suspension** | `antiRollStiffness` | `6500` (Front) / `5500` (Rear) | `CarController.cs` |
-| **Aero** | `downforceFactor` | `35` | `CarController.cs` |
-| **Clearance** | `BoxCollider` `minY` | `+0.42` m | `CarController.cs` |
-| **Traffic (Legacy)** | `maxActiveVehicles` | `8` (70% oncoming / 30% same-dir) | `SingleLaneTrafficManager.cs` |
-| **Traffic (Legacy)** | `defaultCruiseSpeedMs` | `7.5` m/s (`~27 km/h`) | `SingleLaneTrafficManager.cs` / `SingleLaneTrafficCar.cs` |
-| **Traffic (Legacy)** | `reverseSpeedMs` | `2.4` m/s (`~8.6 km/h`) | `SingleLaneTrafficCar.cs` |
-| **Traffic (Legacy)** | `detectionDistance` / `stopDistanceBuffer` | `15.0` m / `9.0` m | `SingleLaneTrafficCar.cs` |
-| **Traffic (Legacy)** | `passingBayTuckOffset` | `1.45` m | `SingleLaneTrafficCar.cs` |
-| **Traffic (Legacy)** | `WaitingInBay` anti-deadlock timeout | `5.5` s | `SingleLaneTrafficCar.cs` |
-| **Traffic (New R1)** | `UttarakhandRoute` Spline Length | `7,404` m | `RoadData.cs` |
-| **Traffic (New R1)** | Passing Bay Count & Spacing | `57` bays (`91.7 m – 165.7 m`) | `RoadData.cs` |
-| **Livestock** | `approachDetectRadius` / `hornDetectRadius` | `22` m / `45` m | `RoadsideLivestock.cs` |
-| **Livestock** | `patienceWaitDelay` / `trotSpeed` | `3.2` s / `2.6` m/s | `RoadsideLivestock.cs` |
-| **Input** | `TouchSteeringWheel` `maxWheelAngle` | `220` deg | `TouchSteeringWheel.cs` |
-| **Input** | `TouchSteeringWheel` `responseExponent` | `1.55` | `TouchSteeringWheel.cs` |
-| **Input** | `tiltSensitivity` / `tiltDeadzone` | `1.45` / `0.06` | `CarInputProvider.cs` |
-| **Camera (FPV/Hood)** | `baseFov` / `maxFov` | `65` / `78` deg (at `100 km/h`) | `FixedAnchorCameraRig.cs` |
-| **Audio** | `minEnginePitch` / `maxEnginePitch` | `0.72` / `2.05` | `CarEffectsController.cs` |
-| **Audio** | `minImpactSpeed` / `impactCooldown` | `3.5` m/s / `0.35` s | `CarEffectsController.cs` |
-| **Main Menu Perf** | `maxPooledPreviews` / `mobileMenuRenderScale` | `4` / `0.80` | `MainMenuController.cs` |
-| **Main Menu Perf** | `MenuAwake` (Before -> After) | `748.45 ms` -> `157.53 ms` | Measured Play Mode logs |
-| **Main Menu Perf** | Pooled Car Switch (Before -> After) | `547–930 ms` -> `0.12 ms` (`0 KB` GC) | Measured Play Mode logs |
-| **Quality Presets** | `BatterySaver30` / `Balanced60` Render Scale | `0.80` (`30 FPS`) / `0.90` (`60 FPS`) | `QualityPresetController.cs` |
-| **Build / APK** | `HillDrive_Uttarakhand.apk` Size | `291,857,470` bytes (`~278 MB`) | `Builds/Android/HillDrive_Uttarakhand.apk` |
-| **Build / Content** | `ContentSizeSummary.txt` Total / Mesh | `482.2 mb` / `343.0 mb` | `Library/BuildHistory/.../ContentSizeSummary.txt` |
-| **Vehicle Specs** | `CarSpecSO` Count & Validation | `15/15` in `Assets/Resources/CarSpecs/` | `VehicleCatalog.cs` / `CarSpecValidator.cs` |
+| **Git / Branch** | Active Branch / Baseline | `feature/full-autopilot-stabilization` (`17ff670`) | Repository HEAD |
+| **Unity / Build** | Engine / URP / Backend | `6000.6.11f1` / URP `17.6.0` / IL2CPP ARM64 (API `26–36`) | `ProjectSettings/` |
+| **Tests** | Automated Suite | `6/6 Passed` (EditMode & PlayMode) | `Assets/_Project/Tests/EditMode/HillDriveCoreTests.cs` |
+| **Physics / Time** | `Fixed Timestep` / Gravity | `0.02 s` (`50 Hz`) / `(0, -9.81, 0)` | `ProjectSettings/TimeManager.asset` |
+| **Drivetrain** | AWD Split / Brake / Handbrake | `45%` F / `55%` R, `3800 Nm` / `4500 Nm`, `ReverseButtonHeld` | `CarController.cs` |
+| **Steering** | Speed Damping / Smooth Rate | `1.0x` (`<=25 km/h`) → `0.68x` (`100 km/h`), `10–16` `MoveTowards` | `CarInputProvider.cs` |
+| **Steering Wheel** | `maxWheelAngle` / `deadzone` | `270–540 deg` (`360` default) / `2.0 deg` | `TouchSteeringWheel.cs` |
+| **Horn** | Placement | Opposite steering side `(±130, 430)`, synced in `ApplySteeringSideLayout()` | `CarInputProvider.cs` |
+| **FPV Camera** | Per-Car RHD Offset / Near Clip | Stored in `CarSpecSO.fpvCameraLocalOffset` (e.g., `(0.26, 1.62, 0.59)` Gypsy), `nearClipPlane = 0.08` | `FixedAnchorCameraRig.cs`, `CarSpecSO.cs` |
+| **Gear Audio** | Automatic Shift Dip / Cooldown | `-0.10` upshift / `+0.08` downshift (`0.18s` dip, `0.55s` cooldown), `Impact_Thud` cleared | `VehicleAudioController.cs`, `Resources/AudioConfigs/` |
+| **Audio Guard** | Startup Impact Guard / `PoA` | `Time.timeSinceLevelLoad < 2.0f`; `0` `playOnAwake` sources across 6 scenes & 32 prefabs | `VehicleAudioController.cs`, `CarEffectsController.cs` |
+| **Lights** | Emission Boost / Fallback | Headlight `(3.5, 3.2, 2.6)`, Brake `(4.5, 0.15, 0.12)`, `HasAnyValidRenderer()` + auto-beams | `CarLightsController.cs` |
+| **Traffic AI** | Active System / Configs | `EncounterDirector` on 5/5 maps (`12–19` prefabs, `5` `TrafficConfig_*.asset`), `IsOncomingTrafficEnabled` | `EncounterDirector.cs`, `Resources/TrafficConfigs/` |
+| **Maps (5)** | Spline Lengths (All `10/10` Grounded) | Uttarakhand `7,408m`, HillDrive `4,635m`, Joshimath `3,655m`, Nainital `2,554m`, Devprayag `2,233m` | `Assets/_Project/Scenes/` |
+| **Progression** | Save Key / XP per Level / Missions | `HillDrive_PlayerProgression_v1`, `500 XP/level`, `6` missions in `Resources/Missions/`, `100m` odometer | `PlayerProgressionManager.cs`, `MissionManager.cs`, `RouteProgressManager.cs` |
+| **Quality / URP** | Presets (`Low / Bal / High`) | `renderScale`: `0.85 / 0.95 / 1.0`, `shadowDist`: `45 / 75 / 110`, Editor mutation guarded | `QualityPresetController.cs` |
+| **Assets / APK** | `Resources/` Size / Latest APK | `10.58 MB` / `Builds/Final_Test/HillDrive_Uttarakhand_Final_Test.apk` (`182.04 MB`, pre-`17ff670`) | Disk measurement |

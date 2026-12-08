@@ -1,35 +1,25 @@
 # 04. World & Maps
 
-## 1. Map Comparison
-| Map Scene | Route Length | Terrain / Height | Generation Method | Status |
-| :--- | :---: | :--- | :--- | :--- |
-| **`UttarakhandRoute.unity`** (Focus) | **7.40 km (`7,404 m`)** | Procedural Himalayan 3-ridge terrain (`38 m` start to `440 m` summit) | `UttarakhandRouteGenerator.cs` (`HillDrive/9. Build Uttarakhand Route Map`) | **WORKING** (main map, enhanced visuals + Indian signs) |
-| **`DevprayagRoute.unity`** (New) | **2.23 km (`2,233 m`)** | Sculpted `35–55°` river-gorge valley terrain (`16 m` river to `158 m` pass) | `DevprayagRouteGenerator.cs` (`HillDrive/Environment/Build Devprayag Reference Map`) | **WORKING** (reference-matched map, in `EditorBuildSettings`) |
-| **`HaldwaniNainital.unity`** | `~2.6 km` | Steep mountain gorge terrain (`HaldwaniNainitalTerrain`) + `NainiLake_Water` | `HaldwaniNainitalGenerator.cs` | **WORKING** (repaired spawn/cam; older HUD) |
-| **`HillDrive.unity`** | `~4.6 km` | Original foothills terrain (`HimalayanTerrain`) | `HimalayanTerrainGenerator.cs` + `MountainRoadGenerator.cs` | **WORKING** (repaired spawn/cam; older HUD) |
+**Last Updated:** 2026-12-08 (`feature/full-autopilot-stabilization`, commit `17ff670`)
 
-## 2. `UttarakhandRoute.unity` Details
-- **Road Generation:** `RoadSpline` (`UnityEngine.Splines.SplineContainer`) with 83+ knots across 3 ridges, 2 valleys, and 2 straightaways, grade-clamped via `ClampSplineGradeTangents(..., 0.142f)`.
-- **Road Width & Materials:** Variable width (`BaseSingleLaneWidth = 3.5 m`, `HairpinWidth = 5.2 m`, `PassingBayWidth = 5.5 m`), 3 submeshes (`Mat_WornAsphalt`, `Mat_PatchedAsphalt`, `Mat_GravelPothole`).
-- **Road Edges (Brief #2 Phase 6):**
-  - **~65% Sloped Shoulder:** `0.85 m` `MountainRoad_SoftShoulders` (`PhysicMaterial_SoftShoulder`) + gentle `0.65 m` skirt.
-  - **~35% Sheer Vertical Cut:** `t in [0.14..0.25], [0.45..0.57], [0.76..0.88]` — zero shoulder on valley side, `-18 m` vertical cliff drop, and visually obvious orange-amber `MountainRoad_SheerCurbs` (`4,156` verts).
-- **Barriers & Parapets:** ~35% patchy steel crash barriers + ~18% stone parapets.
-- **Hazards & Roadside Life:**
-  - `RiverCrossingBuilder.cs`: Valley 2 flowing river crossing (`WaterCrossingVolume`, `RiverWaterFlowAnimator`, boulders) + Valley 1 riverbed wash + 3 broken road patches (`RoadHazardZone`).
-  - `RoadblocksBuilder.cs`: Visible landslide debris/boulders with bypass lanes.
-  - `RoadsideLifeBuilder.cs`: Villages/houses, terraced fields, prayer flags, pine/deodar trees, and `RoadsideLivestock` (goats/cows).
-- **Sky, Lighting & Post-Processing:** Real-time `Directional Light` + `WeatherAndAtmosphereController` skybox/fog presets + `QualityPresetController` (Mobile Balanced 60 FPS) + `HillDriveVolumeProfile.asset` (ACES Tonemapping + Color Adjustments) + valley `ExponentialSquared` fog.
-- **Visual Enhancements (`UttarakhandVisualEnhancer.cs`):**
-  - Generated `512px ASTC_6x6` textures: `Himalayan_CliffRock.png`, `Himalayan_CutSoil.png`, `BRO_MountainAsphalt.png`, `Himalayan_RiverRapids.png`, `BRO_ParapetYellowBlack.png`, `IndianRoadSigns.png`, and `WildCliffPlant.png`.
-  - Custom lightweight URP water shader `Assets/_Project/Shaders/HimalayanRiverWater.shader` applied to `Mat_NainiLakeWater` and `Mat_AnimatedRiverStream`.
-  - `3,624` GPU-instanced Terrain trees/plants/rocks (`DeodarPine_Terrain`, `BuranshTree_Terrain`, `WildCliffPlant_Card`, `CliffRockOutcrop_Terrain`).
-  - Old `Uttarakhand_Landmarks` / `RoadArchway` boards removed and replaced with `22` real Indian IRC road signs (`Speed Limit 30/40`, `Curve Ahead`, `Narrow Road`).
+## 1. All 5 Gameplay Maps (Verified in `EditorBuildSettings`)
+All 5 routes have `0` missing scripts, `0` broken materials (`Weather_RainVFX` & `Weather_SnowVFX` fixed with URP transparent particle materials), `0` `playOnAwake` audio leaks, `CarInputProvider` present, `10/10` grounded road spline raycasts, and `EncounterDirector` wired to its dedicated `MapTrafficConfigSO` + `Traffic_*.prefab` pool:
 
-## 3. Editor World Generation Tools
-- `HillDrive/9. Build Uttarakhand Route Map` (`UttarakhandRouteGenerator.cs`) — rebuilds spline, terrain, road/shoulder/sheer-curb meshes, river crossing, roadblocks, roadside life, and HUD.
-- `HillDrive/Environment/Enhance Uttarakhand Visuals` (`UttarakhandVisualEnhancer.cs`) — applies generated PBR textures, river shader, GPU-instanced trees/plants/outcrops, Indian IRC signs, and ACES/fog look-dev.
-- `HillDrive/Environment/Build Devprayag Reference Map` (`DevprayagRouteGenerator.cs`) — builds the `2.23 km` `DevprayagRoute.unity` map with sculpted valley slopes, steel truss bridge, hairpin convex mirror, and `2,586` GPU-instanced trees/plants.
-- `HillDrive/Optimize Menu Assets & Scene` (`MenuOptimizationUtility.cs`) — optimizes vehicle textures/models and `MainMenu.unity`.
-- `HillDrive/Catalog/Build 15-Car Showcase and Gameplay Prefabs` (`VehicleCatalogBuilder.cs`) — regenerates all 15 `Resources/Vehicles/` & `Resources/Prefabs/Showcase/` prefabs.
-- `HillDrive/Traffic/Build All Textured Traffic Prefabs` (`TrafficPrefabsBuilder.cs`) — regenerates all 17 `Traffic_*.prefab` assets.
+| Map Scene | Spline Length | Knots | Terrain Size | MeshRenderers / LODGroups | Traffic Config & Prefabs | Special Features & Status |
+| :--- | :---: | :---: | :--- | :---: | :--- | :--- |
+| **`UttarakhandRoute.unity`** (Primary) | **`7,408 m`** (`7.41 km`) | `85` | `2400 x 650 x 2400` | `5,751` / `0` | `TrafficConfig_Uttarakhand` (`12` prefabs, `38` bays) | 3-ridge Alaknanda gorge, river crossing, 3 hazards, 3 fuel pickups, Indian IRC signs, legacy traffic disabled. **Live PlayMode Verified (`0` errors, `0` warnings).** Full drive `NOT TESTED`. |
+| **`JoshimathBugyalRoute.unity`** (New) | **`3,655 m`** (`3.66 km`) | `26` | `2000 x 520 x 2000` | `590` / `1` | `TrafficConfig_JoshimathBugyal` (`19` prefabs, `19` bays) | High-altitude meadows, tea gardens, river ford, 3 fuel pickups. **`CarInputController` (`MAP-001`) fixed.** **Live PlayMode Verified (`0` errors, `0` warnings, `4` active traffic agents).** Full drive `NOT TESTED`. |
+| **`DevprayagRoute.unity`** | **`2,233 m`** (`2.23 km`) | `23` | `1800 x 380 x 1800` | `1,120` / `0` | `TrafficConfig_Devprayag` (`19` prefabs) | Sculpted `35–55°` valley, steel truss bridge, hairpin convex mirror, 2 fuel pickups, legacy traffic disabled. Static verified; full drive `NOT TESTED`. |
+| **`HaldwaniNainital.unity`** | **`2,554 m`** (`2.55 km`) | `17` | `2400 x 620 x 2400` | `3,441` / `0` | `TrafficConfig_HaldwaniNainital` (`19` prefabs) | Jeolikote forest climb, tight hairpins, Naini Lake, 3 hazards, 3 fuel pickups. Static verified; full drive `NOT TESTED`. |
+| **`HillDrive.unity`** | **`4,635 m`** (`4.64 km`) | `28` | `2000 x 600 x 2000` | `4,826` / `0` | `TrafficConfig_HillDrive` (`19` prefabs) | Foothills mountain ascent, cliff drops, 3 hazards, 3 fuel pickups. Static verified; full drive `NOT TESTED`. |
+
+## 2. World & Environment Highlights
+- **Road Connectivity & Grounding:** Sampled 10 points along every map's `SplineContainer` (`0%` to `100%`) with downward physics raycasts — **10/10 grounded (`bad=0`) on all 5 maps**.
+- **Weather VFX Fixed (`VIS-002`):** Shared transparent URP materials (`Assets/_Project/Materials/Mat_Weather_Rain.mat` and `Mat_Weather_Snow.mat`) assigned to `Weather_RainVFX` & `Weather_SnowVFX` across `UttarakhandRoute`, `DevprayagRoute`, `HaldwaniNainital`, and `HillDrive`.
+- **River Water Shader Fix:** `RiverWaterFlowAnimator.cs` now checks `_FlowSpeed` property type (`Vector` vs `Float`), eliminating the `Property _FlowSpeed already exists with a different type: 2` runtime error on `UttarakhandRoute`.
+- **Auxiliary Light Shadows:** Disabled shadow casting on non-directional auxiliary lights across all 5 gameplay scenes to reduce mobile GPU overhead.
+
+## 3. Remaining Map Risks & Pending Verification
+- **Full Start-to-Finish Driving Traversal (`NOT TESTED`):** No map has yet undergone a complete manual start-to-finish drive from spawn to summit trigger.
+- **Scene LODGroups (`PERF-002`):** `UttarakhandRoute` (`5,751` MRs), `HillDrive` (`4,826` MRs), `HaldwaniNainital` (`3,441` MRs), and `DevprayagRoute` (`1,120` MRs) still have `0` `LODGroup`s on roadside props.
+- **Tree Shader Warnings (Editor):** Terrain tree prefabs (`DeodarPine_Terrain`, `BuranshTree_Terrain`, `WildCliffPlant_Card`, `CliffRockOutcrop_Terrain`) log Unity Terrain shader advisories in Editor when terrain initializes.

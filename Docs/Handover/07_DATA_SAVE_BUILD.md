@@ -1,77 +1,49 @@
-# 07 — Data, Save System & Build Pipeline
+# 07 — Data, Save System, Tests & Build Pipeline
 
-**Status Summary:**
-- **Vehicle Catalog (`VehicleCatalog`):** `WORKING` — 15 playable vehicles (`Vehicles[]` static array) with `ResourcePath` and `ShowcasePath`.
-- **`CarSpecSO` Loading (`VehicleCatalog.LoadCarSpec`):** `WORKING` — All 15 `CarSpec_*.asset` files reside in `Assets/Resources/CarSpecs/`, loaded via `Resources.Load<CarSpecSO>()` + static cache, and validated pre-build by `CarSpecValidator` (`15/15`).
-- **Save System (`PlayerPrefs`):** `WORKING` — 17 `HillDrive_*` keys persisted locally.
-- **Android Build Pipeline:** `WORKING` — Unity `6000.6.11f1`, IL2CPP / ARM64 (`AndroidTargetArchitectures: 2`), Min SDK `26`, latest Dev APK: `Builds/Android/HillDrive_0.9.4_dev.apk` (`242,683,669` bytes / `231.4 MB`).
+**Last Updated:** 2026-12-08 (`feature/full-autopilot-stabilization`, commit `17ff670`)
 
 ---
 
 ## 1. Vehicle Data & ScriptableObjects
-
-### 1.1 `VehicleCatalog` (`Assets/_Project/Scripts/Vehicle/VehicleCatalog.cs`)
-- Static catalog of **15 playable vehicles** (`Vehicles[]`), each defining `Id`, `DisplayName`, `Tagline`, `ResourcePath` (`Vehicles/<Id>`), `ShowcasePath` (`Prefabs/Showcase/Showcase_<Id>`), `MaxMotorTorque`, `MaxSpeedKmh`, `MassKg`, and `DefaultAllWheelDrive`.
-- Examples observed: `TharCar` (2400 Nm, 1750 kg), `BoleroCar` (2750 Nm, 1880 kg), `ScorpioCar` (2550 Nm, 1820 kg), `ScorpioNCar` (2800 Nm, 1880 kg), `WranglerCar` (2650 Nm, 1820 kg), `DefenderCar` (3100 Nm, 2100 kg), `G63Car` (3250 Nm, 2350 kg), `AltoCar` (1250 Nm, 780 kg, FWD/2WD default).
-
-### 1.2 `CarSpecSO` Assets (`Assets/Resources/CarSpecs/`)
-- All **15** `CarSpecSO` `.asset` files now exist in `Assets/Resources/CarSpecs/` (`CarSpec_Alto`, `CarSpec_Bolero`, `CarSpec_Defender`, `CarSpec_Duster`, `CarSpec_Fortuner`, `CarSpec_G63`, `CarSpec_Gypsy`, `CarSpec_Hilux`, `CarSpec_Jimny`, `CarSpec_Raptor`, `CarSpec_Safari`, `CarSpec_Scorpio`, `CarSpec_ScorpioN`, `CarSpec_Thar`, `CarSpec_Wrangler`).
-- `VehicleCatalog.LoadCarSpec(carId)` uses `Resources.Load<CarSpecSO>($"CarSpecs/CarSpec_{shortId}")` with a static `Dictionary<string, CarSpecSO>` cache and logs `[HD/Spec] MISSING <id>, using defaults` if missing. `CarSpecValidator` validates `15/15` specs on `HillDrive/Validate/CarSpecs` and blocks invalid builds via `IPreprocessBuildWithReport`.
+- **Playable Vehicles (`Assets/Resources/Vehicles/`):** **13** available drivable prefabs (`AltoCar`, `BoleroCar`, `DusterCar`, `FortunerCar`, `G63Car`, `GypsyCar`, `HiluxCar`, `JimnyCar`, `RaptorCar`, `SafariCar`, `ScorpioNCar`, `TharCar`, `WranglerCar`). `DefenderCar` and `IsuzuCar` are intentionally preserved as `IsAvailable = false` in `VehicleCatalog`.
+- **`CarSpecSO` (`Assets/Resources/CarSpecs/`):** 15 assets with physics, thermal, fuel, and calibrated RHD `fpvCameraLocalOffset`. Every playable prefab now has its own matching `CarSpecSO` serialized directly (fixed `JimnyCar` previously referencing `CarSpec_Thar` and 12 `NO_SPEC` prefabs). *(Note: 6 legacy duplicate specs still exist in `Assets/_Project/Data/CarSpecs/`.)*
+- **`VehicleAudioConfigSO` (`Assets/Resources/AudioConfigs/`):** 13 configs (all `Impact_Thud` `gearShiftClip` refs cleared).
+- **`MapTrafficConfigSO` (`Assets/Resources/TrafficConfigs/`):** 5 configs (`TrafficConfig_Uttarakhand`, `TrafficConfig_JoshimathBugyal`, `TrafficConfig_Devprayag`, `TrafficConfig_HaldwaniNainital`, `TrafficConfig_HillDrive`) wired to all 5 gameplay scenes.
+- **`MissionConfigSO` (`Assets/Resources/Missions/`):** 6 mission assets (`mission_first_summit`, `mission_uttarakhand_clean`, `mission_devprayag_speed`, `mission_nainital_climb`, `mission_bugyal_clean`, `mission_distance_25km`).
 
 ---
 
-## 2. Save System (`PlayerPrefs`)
-
-All persistence uses Unity `PlayerPrefs` (no JSON/binary save file or cloud sync):
-
+## 2. Save System (`PlayerPrefs` + Versioned JSON)
 | Key | Type | Purpose / Owner |
 | :--- | :---: | :--- |
-| `HillDrive_VehicleIndex` | `int` | Selected vehicle index in `VehicleCatalog` |
-| `HillDrive_SteeringSide` | `int` | `0 = Right` (default), `1 = Left` (`MainMenuController` / `CarInputProvider`) |
-| `HillDrive_SteeringControlMode` | `int` | `0 = Wheel`, `1 = Tilt`, `2 = Buttons` (`CarInputProvider`) |
-| `HillDrive_UseTiltSteer` | `int` | Legacy tilt toggle (`CarInputProvider`) |
-| `HillDrive_SteerSens` | `float` | Steering sensitivity multiplier (`CarInputProvider` / `DriveHudController`) |
-| `HillDrive_QualityPreset` | `int` | Graphics quality preset index (`QualityPresetController` / `MainMenuController`) |
-| `HillDrive_BestClimbSeconds_UttarakhandRoute` | `float` | Best summit time for `UttarakhandRoute` |
-| `HillDrive_BestClimbSeconds_HaldwaniNainital` | `float` | Best summit time for `HaldwaniNainital` |
-| `HillDrive_BestClimbSeconds_HillDrive` | `float` | Best summit time for `HillDrive` |
-| `HillDrive_BestClimbSeconds` | `float` | Legacy fallback best climb time |
-| `HillDrive_Language` | `int` | `0 = English`, `1 = Hindi` (`LocalizationManager`) |
-| `HillDrive_HillStartAssist` | `int` | Hill-Start Assist enabled (`HillStartAndChockSystem`) |
-| `HillDrive_TyrePsiFront` | `float` | Front tyre PSI (`TyreAndSurfaceSystem` / `VehicleSetupPanel`) |
-| `HillDrive_TyrePsiRear` | `float` | Rear tyre PSI (`TyreAndSurfaceSystem` / `VehicleSetupPanel`) |
-| `HillDrive_ChainsEquipped` | `int` | Snow chains equipped (`TyreAndSurfaceSystem`) |
-| `HillDrive_PaintIndex` | `int` | Selected vehicle paint index (`CarCustomizationApplier`) |
-| `HillDrive_DriveIndex` | `int` | Selected drivetrain/customization index (`CarCustomizationApplier`) |
+| `HillDrive_PlayerProgression_v1` | `JSON string` | Versioned progression save (`saveVersion`, `coins`, `xp`, `totalDistanceKm`, `totalDriveSeconds`, `ownedVehicleIds`, `missionProgress`) with legacy star migration (`PlayerProgressionManager`) |
+| `HillDrive_OncomingTraffic` | `int` | `1 = ON` (default), `0 = OFF` (`EncounterDirector`, MainMenu & HUD toggles) |
+| `HillDrive_VehicleIndex` / `HillDrive_VehicleCatalogVer` | `int` | Selected vehicle index & v2 catalog migration (`VehicleCatalog`) |
+| `HillDrive_SteeringSide` / `HillDrive_SteeringControlMode` / `HillDrive_SteerSens` | `int` / `float` | Steering side, mode (Wheel/Tilt/Buttons), sensitivity (`CarInputProvider`) |
+| `HillDrive_QualityPreset` | `int` | `0 = Low (30)`, `1 = Balanced (60)`, `2 = High (60)` (`QualityPresetController`) |
+| `HillDrive_CameraMode` | `int` | Persisted Chase / FPV camera selection (`CameraManager`) |
+| `HillDrive_BestClimbSeconds_<Scene>` / `HillDrive_Stars_<Scene>` | `float` / `int` | Best summit times & 1–3 star ratings per map (`RouteProgressManager`) |
+| `HillDrive_Language` | `int` | `0 = EN`, `1 = HI` (`LocalizationManager`) |
+| `HillDrive_HillStartAssist` / `TyrePsiFront` / `TyrePsiRear` / `ChainsEquipped` | `int` / `float` | Stage A vehicle setup state |
+| `HillDrive_Audio_*` | `float` | Master / Engine / SFX / Environment / Music bus volumes (`AudioManager`) |
+| `HD_CleanRoad_Master_v2` (+ sub-flags) | `int` | Dev/Editor opt-in clean-road test mode (`0 = OFF` default in `GameplayTestMode`) |
 
 ---
 
-## 3. Build Settings & Android Player Configuration
-
-Observed from `ProjectSettings/ProjectVersion.txt`, `ProjectSettings/EditorBuildSettings.asset`, and `ProjectSettings/ProjectSettings.asset`:
-
-- **Unity Version:** `6000.6.11f1 (34837772f4f8)`
-- **Company / Product:** `Digitastic` / `HillDrive`
-- **Version:** `bundleVersion: 4.0.1`, `AndroidBundleVersionCode: 1`
-- **Color Space:** Linear (`m_ActiveColorSpace: 1`)
-- **Orientation:** Auto-Rotation Landscape (`defaultScreenOrientation: 4`)
-- **Android Min SDK:** API `26` (`AndroidMinSdkVersion: 26`)
-- **Android Target SDK:** `0` (Automatic / highest installed)
-- **Android Architecture:** ARM64 (`AndroidTargetArchitectures: 2`)
-- **Enabled Build Scenes (5):**
-  - `0`: `Assets/_Project/Scenes/MainMenu.unity`
-  - `1`: `Assets/_Project/Scenes/UttarakhandRoute.unity`
-  - `2`: `Assets/_Project/Scenes/HaldwaniNainital.unity`
-  - `3`: `Assets/_Project/Scenes/HillDrive.unity`
-  - `4`: `Assets/_Project/Scenes/DevprayagRoute.unity`
+## 3. Automated Tests (`Assets/_Project/Tests/EditMode/HillDriveCoreTests.cs`)
+Latest verified run: **`6/6 Passed` in EditMode AND `6/6 Passed` in PlayMode**:
+1. `AllCarSpecs_HaveSufficientFuelAndValidGears` — PASS
+2. `AllVehiclePrefabs_HavePhysicsAndControllers` — PASS
+3. `AllMissions_ExistInResources` (`>= 6` assets) — PASS
+4. `AllAudioConfigs_DoNotUseImpactThudForGearShift` — PASS
+5. `AllVehiclePrefabs_HaveNoPlayOnAwakeAudioSources` — PASS
+6. `All5TrafficConfigs_ExistInResources` — PASS
 
 ---
 
-## 4. Build Size & Asset Breakdown
-
-Observed from `Builds/Android/` and Unity Editor Build Reports:
-
-- **Latest Dev APK:** `Builds/Android/HillDrive_0.9.4_dev.apk` — **`242,683,669` bytes (`231.4 MB`)** *(includes new `DevprayagRoute.unity`, generated environment textures, and all 7 APK fixes)*.
-- **Optimization Milestone (`0.9.3_dev` vs `HillDrive_Uttarakhand.apk`):**
-  - `HillDrive_Uttarakhand.apk`: `291,857,470` bytes (`278.3 MB`) → `HillDrive_0.9.3_dev.apk`: `238,044,847` bytes (`227.0 MB`) (`-53.81 MB` / `-18.4%`).
-  - Uncompressed User Assets reduced from `482.2 MB` (`Mesh 343.0 MB`, `Textures+Cubemaps 111.8 MB`) down to `291.7 MB` (`Mesh 209.1 MB`, `Textures 53.7 MB`, `Sounds 453.9 KB`, `Shaders 6.0 MB`) by removing `creta_hp.fbx` (`Traffic_Creta`), compressing textures/cubemaps to `ASTC_6x6 <=1024px`, and compressing audio to Vorbis.
+## 4. Android Build Pipeline & Latest APK
+- **Unity:** `6000.6.11f1` | **Backend:** IL2CPP | **Arch:** ARM64 | **Min SDK:** API `26` | **Target SDK:** API `36` | **Color Space:** Linear.
+- **Build Blocker Fixed:** `Assets/_Project/Fonts/DevanagariFallback SDF.asset` had null `m_AtlasTextures` (`UnassignedReferenceException` failing Android builds); fixed with embedded `64x64` Alpha8 atlas texture.
+- **Batch/Menu Builder:** `Assets/_Project/Scripts/Editor/BatchApkBuilder.cs` (`HillDrive/Build Final Test APK`).
+- **Latest APK on Disk:** `Builds/Final_Test/HillDrive_Uttarakhand_Final_Test.apk` (`182.04 MB`, built `2026-12-08 05:28:12 AM` — **pre-autopilot stabilization**; a fresh APK build is recommended after reviewing commit `17ff670`).
+- **Android Physical Device Testing:** **`NOT TESTED`** (no device connected via ADB).

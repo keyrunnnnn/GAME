@@ -1,69 +1,39 @@
 # 08 — Performance & Mobile Optimization
 
-**Status Summary:**
-- **Main Menu Performance:** `WORKING` — Heavily optimized (`MenuAwake` reduced from `748.45 ms` to `157.53 ms`, pooled car switch `0.12 ms` with `0 KB` GC, `61 FPS`).
-- **Gameplay Mobile Optimizations (`AndroidMobileOptimizer`, `QualityPresetController`, `VehicleMeshBatcher`):** `WORKING` — ASTC_6x6 texture compression (`<=1024px`, cubemaps `1024px ASTC_6x6`), `Vorbis` (`0.45f`, `22050 Hz`) audio compression, `Physics.autoSyncTransforms = false`, `VehicleMeshBatcher` (`8,944 -> 3,900` renderers across 7 heavy prefabs), and `1,465` small traffic shadow casters disabled.
-- **Mesh/Memory Footprint:** `IMPROVED` — Uncompressed user assets reduced from `482.2 mb` to `291.7 mb` (`Mesh 209.1 mb`, `Textures 53.7 mb`), bringing Dev APK size down from `~278 MB` (`HillDrive_Uttarakhand.apk`) to `227.0 MB` (`0.9.3_dev`) / `231.4 MB` (`0.9.4_dev` with new `DevprayagRoute`).
+**Last Updated:** 2026-12-08 (`feature/full-autopilot-stabilization`, commit `17ff670`)
 
 ---
 
-## 1. Main Menu Optimization Benchmarks (Measured)
-
-Measured in Play Mode around `MainMenuController.cs` + `MenuOptimizationUtility.cs`:
-
-| Metric | Baseline (Before) | Optimized (After) | Notes |
-| :--- | :---: | :---: | :--- |
-| **`MenuAwake` Time** | `748.45 ms` | `157.53 ms` | Preloaded `CarSpecSO` dict, `mobileMenuRenderScale = 0.80f` |
-| **`MonoHeap` Size** | `140,016 KB` | `88,328 KB` | Preview-only prefabs (no physics/audio/scripts) |
-| **Car Switch Time** | `547.29 ms` (`HiluxCar`), `802.00 ms` (`ScorpioCar`), `929.99 ms` (`FortunerCar`) | `0.12 ms` (pooled) | LRU pool (`maxPooledPreviews = 4`) eliminates `Instantiate`/`Destroy` |
-| **Switch GC Alloc** | `1,992 KB` (`HiluxCar`) | `0 KB` (pooled) | Zero-alloc switch for cached vehicles |
-| **Menu FPS** | Uncapped / hitching | `61 FPS` | Target `60 FPS`, fake `MenuBlobShadow` quad, split `MainMenuStaticCanvas` + `MainMenuCanvas` |
-
----
-
-## 2. Quality Presets & Mobile Rendering (`QualityPresetController`, `AndroidMobileOptimizer`)
-
-### 2.1 `QualityPresetController` (`Assets/_Project/Scripts/Environment/QualityPresetController.cs`)
-Three runtime presets (`MobileQualityPreset` enum):
-1. **`BatterySaver30` (`LOW (30 FPS)`):**
-   - `targetFrameRate = 30`, `vSyncCount = 0`
-   - URP `shadowDistance = 35f`, `renderScale = 0.80f`
-   - Terrain: `heightmapPixelError = 9f`, `treeDistance = 220f`, `treeBillboardDistance = 100f`, `detailObjectDistance = 50f`, `basemapDistance = 380f`
-2. **`Balanced60` (`BALANCED (60 FPS)` — default):**
-   - `targetFrameRate = 60`, `vSyncCount = 0`
-   - URP `shadowDistance = 55f`, `renderScale = 0.90f`
-3. **`HighFidelity60` (`HIGH (60 FPS)`):**
-   - `targetFrameRate = 60`
-
-*(Note: `GameSettings` unified quality prefs to `HillDrive_QualityPreset` with automatic migration from legacy `HillDrive_MobileQualityPreset`.)*
-
-### 2.2 `AndroidMobileOptimizer` (`Assets/_Project/Scripts/Editor/AndroidMobileOptimizer.cs`)
-Editor pipeline (`HillDrive/5. Apply Android Mobile Optimizations`) applied:
-- GPU Instancing enabled on materials in `Assets/_Project/Materials`.
-- `375` textures capped to `1024px` with `ASTC_6x6` compression.
-- `18` vehicle FBX models set to `High` mesh compression.
-- Terrain tuning: `heightmapPixelError = 6.0f`, `treeDistance = 320f`, `treeBillboardDistance = 130f`, `detailObjectDistance = 75f`, `basemapDistance = 480f`.
-- Physics fixed timestep locked at `0.02s` (`50 Hz`).
+## 1. Current Android Rendering & Runtime Configuration
+- **URP Asset:** `Assets/_Project/Settings/HillDrive_URP_Asset.asset` (`renderScale = 0.95`, `msaa = 2`, `shadowDistance = 75`, `shadowCascades = 2`, `hdr = True`, `mainLightShadows = True`, `addLightShadows = False`).
+- **Quality Presets (`QualityPresetController.cs`):**
+  - `BatterySaver30` (`LOW 30 FPS`): `renderScale=0.85`, `shadowDist=45`, `msaa=1`, `heightmapPixelError=9`.
+  - `Balanced60` (`BALANCED 60 FPS`, default): `renderScale=0.95`, `shadowDist=75`, `msaa=2`, `heightmapPixelError=6`.
+  - `HighFidelity60` (`HIGH 60 FPS`): `renderScale=1.0`, `shadowDist=110`, `msaa=4`, `heightmapPixelError=4.5`.
+  - **Fix Applied (`TECH-003`):** Guarded URP asset mutations with `!Application.isEditor` so Editor PlayMode no longer dirties `HillDrive_URP_Asset.asset` in Git.
+- **Resources Folder Footprint:** `Assets/Resources/` is compact at **`10.58 MB`**.
+- **Latest APK Size:** `Builds/Final_Test/HillDrive_Uttarakhand_Final_Test.apk` = **`182.04 MB`** (down from `278.34 MB` early baseline / `235.08 MB` `0.9.12_dev`).
+- **Auxiliary Light Shadows:** Disabled shadow casting on non-directional lights across all 5 gameplay scenes.
 
 ---
 
-## 3. Object Pooling & Zero-GC Practices
-
-- **Main Menu:** `MainMenuController` LRU pool (`maxPooledPreviews = 4`).
-- **Traffic:** `SingleLaneTrafficManager` pools up to `maxActiveVehicles = 8` AI cars under `TrafficPool_Root`.
-- **HUD:** `DriveHudController` caches previous telemetry values to avoid per-frame string allocations.
+## 2. Measured Main Menu Benchmarks (Preserved)
+- `MenuAwake`: `748.45 ms -> 157.53 ms` (`MonoHeap`: `140 MB -> 88 MB`).
+- Pooled car switch (`maxPooledPreviews = 4`): `547–930 ms -> 0.12 ms` (`0 KB` GC).
 
 ---
 
-## 4. Top 10 Performance Risks (Ranked)
-
-1. **High-Poly Vehicle Meshes (`343.0 mb` Mesh / `creta_hp.fbx` `86.5 mb`):** Un-decimated vehicle FBX models bloat RAM, GPU vertex throughput, and APK size (`278 MB`).
-2. **Legacy Traffic `Update()` Raycasts & `FindAnyObjectByType`:** `SingleLaneTrafficCar` runs `RaycastAll` ground snapping + `SphereCastAll` every frame across 8 active AI cars.
-3. **Runtime `FindAnyObjectByType` Fallbacks:** Multiple gameplay/UI scripts (`SingleLaneTrafficCar`, `SingleLaneTrafficManager`, `PassingBayRegistry`, `OncomingTrafficCar`, `VehicleSetupPanel`) call `FindAnyObjectByType` in `Awake`/`Start` or when references are null.
-4. **64-bit `LayerCollisionMatrix` (`fff...`):** All physics layers collide with all layers in `DynamicsManager.asset`, increasing broadphase physics overhead.
-5. **Terrain Tree & Detail Overdraw:** On mid-range Android GPUs, `treeDistance = 320f` and `detailObjectDistance = 75f` in `Balanced60` can still spike fragment/vertex time on dense slopes.
-6. **Duplicate Grip Updates (`SurfaceDetector` + `TyreAndSurfaceSystem`):** Both run in `FixedUpdate()` and call `car.SetSurfaceGripMultiplier()`.
-7. **Uncompressed Audio Clips (`.wav`):** All 15 clips in `Assets/_Project/Audio/` are `.wav`; mobile builds should ensure Vorbis/ADPCM compression is configured in import settings.
-8. **Legacy HUD Overdraw on Secondary Maps:** `HaldwaniNainital.unity` and `HillDrive.unity` have not received the `MainMenu`/Uttarakhand UI cleanup.
-9. **Cubemap Memory (`48.5 mb`):** High-res skybox/reflection cubemaps consume ~48.5 MB in `ContentSizeSummary.txt`.
-10. **`WheelCollider` Sub-stepping at 50 Hz:** With `Fixed Timestep = 0.02`, physics spikes on low-end phones can hit `Maximum Allowed Timestep = 0.33333334` (up to 16 physics steps per frame).
+## 3. Top Remaining Android Performance Hazards (Measured Dec 8, 2026)
+1. **High-Poly / High-Draw-Call Player Vehicles (`PERF-001` — HIGH RISK):**
+   - `FortunerCar`: **`1,239,901` triangles**, `329` MeshRenderers.
+   - `JimnyCar`: **`3,290` MeshRenderers** (`1,790` on wheels alone!), `602,006` triangles.
+   - `G63Car`: **`764` MeshRenderers**, `377,566` triangles.
+   - `AltoCar`: `696,774` triangles (`216` MRs) | `GypsyCar`: `637,894` tris | `SafariCar`: `502,128` tris | `HiluxCar`: `428,678` tris | `ScorpioNCar`: `394,466` tris.
+   - Only `BoleroCar` (`35k`), `DusterCar` (`38k`), and `WranglerCar` (`49k`) currently meet `< 80k` mobile triangle targets.
+2. **Scene Renderer Counts & Missing LODGroups (`PERF-002` — HIGH RISK):**
+   - `UttarakhandRoute`: `5,751` MeshRenderers, `0` LODGroups.
+   - `HillDrive`: `4,826` MeshRenderers, `0` LODGroups.
+   - `HaldwaniNainital`: `3,441` MeshRenderers, `0` LODGroups.
+   - `DevprayagRoute`: `1,120` MeshRenderers, `0` LODGroups.
+3. **Large Unshipped Raw Source Models in `Assets/` (`TECH-001`):** `Creta` (`83.6 MB` + `31.2 MB` normal map), `SwiftDzire` (`54.2 MB`), `Innova` (`26.7 MB`) bloat repository/import time.
+4. **Real-Device Android Profiling (`NOT TESTED`):** 15-minute FPS pacing, GPU frame time, PSS memory peak, and thermal throttling on mid-range ARM64 hardware have not been measured yet.

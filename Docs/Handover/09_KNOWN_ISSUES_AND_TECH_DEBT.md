@@ -1,70 +1,33 @@
-# 09 — Known Issues, Tech Debt & Recommended Roadmap
+# 09 — Known Issues, Resolved Defects & Next Roadmap
+
+**Last Updated:** 2026-12-08 (`feature/full-autopilot-stabilization`, commit `17ff670`)
 
 ---
 
-### Resolved Since Initial Audit (`0.9.3_dev` – `0.9.4_dev`, Dec 1, 2026)
-- **Resolved (`CarSpecSO` in APK):** All 15 `CarSpec_*.asset` files moved to `Assets/Resources/CarSpecs/` with `CarSpecValidator` (`15/15 OK`).
-- **Resolved (Grip Overwrite Conflict):** Unified per-wheel `GripSource` matrix in `CarController` (`Surface`, `Tyre`, `Hazard`, `Weather`, `Damage`).
-- **Resolved (`QualityPreset` Key Mismatch):** `GameSettings` unified on `HillDrive_QualityPreset`.
-- **Resolved (`creta_hp.fbx` / Unused Packages / Dead Resources):** Cleared `Traffic_Creta` from `UttarakhandRoute`, quarantined dead `Scorpio`/`Defender` prefabs, removed `cinemachine`, `recorder`, `iet-framework`, compressed textures/cubemaps (`ASTC_6x6`) & audio (`Vorbis`), and batched static meshes on `Jimny`/`G63`/`Traffic_*` (`8,944 -> 3,900` renderers).
-- **Resolved (APK Vehicle & Gameplay Bugs in `0.9.4_dev`):**
-  - `WheelVisualBinder`: Fixed empty `WheelPivot_*` prefabs (`HasValidWheelChildren` self-heal + `lc.y < 0.85f` steering-wheel filter) so **13/13** vehicles spin/steer wheels at runtime.
-  - `AltoCar` / `Showcase_AltoCar`: Rotated `VisualModel` `(0, 180, 0)` to face `+Z`.
-  - `Showcase_TharCar`: Assigned `Mat_TharBody` + `CarCustomizationApplier` so Thar is no longer black on the home screen.
-  - `CarInputProvider`: `R` button slows forward motion (`> 2.5 km/h`) and engages Reverse + throttle cleanly.
-  - `LayerSetupUtility`: Enabled `Player (8)` ↔ `Traffic (9)` collision (`IgnoreLayerCollision(8, 9, false)`).
-  - `CarEffectsController`: Muted `skidAudio` (`peee`) and `dirtAudio` (`shhh` hiss) while braking (`BrakeNormalized > 0.05f`).
-  - `UttarakhandRoute`: Removed `Uttarakhand_Landmarks` / `RoadArchway` boards and placed `22` Indian IRC road signs (`IndianRoadSigns.png`).
+## 1. Resolved Defects (Dec 8, 2026 — Steps 05–08, Points 01–10 & Autopilot Stabilization)
+- **Resolved (`MAP-001` — P0):** Added & wired missing `CarInputController` (`CarInputProvider`) in `JoshimathBugyalRoute.unity`.
+- **Resolved (`GameplayTestMode` — P0):** Switched `CleanRoad` default from `true` to opt-in `false` (`HD_CleanRoad_Master_v2`) so Traffic, Roadblocks, and Hazards actually run in Editor & Dev builds.
+- **Resolved (`VIS-001` & `VIS-003` — P0):** Fixed `CarLightsController.AutoDiscoverRenderersIfEmpty()` to check non-null renderers, stripped all-null cloned light arrays from 12 non-Thar prefabs, and auto-aligned `Headlight_L`/`R` beams (`headNonNull=2/2, brakeNonNull=4/4` live verified).
+- **Resolved (`AUD-001`, `AUD-002`, `AUD-003`, `AUD-004` — P0/P1):** Eliminated dual competing engine loops (`PlayingCarAudioCount=1`), cleared `Impact_Thud` from all 13 `AudioConfig_*.asset` files + replaced with smooth RPM pitch-dip shifts, disabled `playOnAwake` across all 6 scenes / 13 vehicle prefabs / 19 traffic prefabs (`PoA=0`), deactivated baked `existingCar` before `Destroy()`, and added `2.0s` startup collision audio guard.
+- **Resolved (`VEH-001` & `VEH-002` — P0/P2):** Fixed `FortunerCar` front wheel binding (`bound=True, 10,10,10,10 meshes` live verified), eliminated wheel vertical wobble (`CarController.SyncAllWheelVisuals`), and assigned matching `CarSpecSO` directly on all 13 prefabs (fixed `JimnyCar`).
+- **Resolved (`Point 05` — P0):** Added `CarController.ReverseButtonHeld` so holding Reverse drives backward instead of canceling on frame 1.
+- **Resolved (`TRA-001`, `TRA-002`, `TRA-003` — P1):** Wired `TrafficConfig_*.asset` + `19` traffic prefabs onto `EncounterDirector` on all 5 maps, deactivated legacy `SingleLaneTrafficManager` on `UttarakhandRoute` & `DevprayagRoute`, stripped stray `CarController`/`SurfaceDetector` from `Traffic_Alto.prefab`, added live `DespawnAllOncomingAgents()` (`4 -> 0` verified) + Main Menu & in-game toggles.
+- **Resolved (`PROG-001` & `PROG-002` — P0/P1):** Created 6 `MissionConfigSO` assets in `Resources/Missions/`, added live 100m odometer tracking in `RouteProgressManager`, added top-left `ProgressionHudBar` + `MissionsPopup` + `OWNED/LOCKED` badges in `MainMenuController`, and added Summit Coin/XP/Level display in `DriveHudController`.
+- **Resolved (`VIS-002`, `DevanagariFallback`, Console Errors):** Fixed `Weather_RainVFX` & `Weather_SnowVFX` null materials across 4 maps (`BrokenMats=0`), fixed `DevanagariFallback SDF.asset` null `m_AtlasTextures`, fixed concave `Quad` collider errors (`DestroyImmediate`), and fixed `RiverWaterFlowAnimator` `_FlowSpeed` Vector/Float mismatch (`0` console errors, `0` warnings in live PlayMode).
+- **Resolved (`Point 01`, `UI-001`, `CAM-001`, `TECH-002`, `TECH-003`):** Redesigned Home Menu vertical layout & full-screen 5-map Route/Settings pages, synced `PositionHornOppositeSteering()`, calibrated RHD `fpvCameraLocalOffset` on all 13 `CarSpecSO`s, expanded automated tests to `6/6 Passed`, and guarded URP asset dirtying in Editor.
 
 ---
 
-## 1. Known Issues (Remaining — Ranked by Priority)
+## 2. Remaining Open Issues & Untested Areas
 
-### P0 — Critical / Gameplay-Blocking
-1. **AI Traffic Mid-Transition (Legacy Broken, New R3–R5 Pending):**
-   - `UttarakhandRoute.unity` still uses legacy `SingleLaneTrafficManager` / `SingleLaneTrafficCar`; R1 (`RoadData.cs`, 57 bays) and R2 (`KinematicTrafficAgent.cs`) are built, while **R3–R5** (detection, braking, honk, yield negotiation, reversing/tucking, `EncounterDirector`) remain **PENDING**.
+### P1 — High Priority (Next Engineering Sprint)
+1. **High-Poly Vehicle Decimation & Mesh Batching (`PERF-001`):** Decimate/batch `FortunerCar` (`1.24M` tris), `JimnyCar` (`3,290` MRs), `G63Car` (`764` MRs), `AltoCar` (`696k`), `GypsyCar` (`637k`), `SafariCar` (`502k`), `HiluxCar` (`428k`), and `ScorpioNCar` (`394k`) to `< 80k` tris & `< 25` MRs per car for Android GPU/RAM stability.
+2. **Scene `LODGroup` & Static Batching (`PERF-002`):** Add LOD culling/batching to roadside props across `UttarakhandRoute` (`5,751` MRs), `HillDrive` (`4,826` MRs), `HaldwaniNainital` (`3,441` MRs), and `DevprayagRoute` (`1,120` MRs).
+3. **Full Start-to-Finish Live Driving Traversal (`NOT TESTED`):** Complete uninterrupted manual drive-throughs on all 5 maps verifying road collider seams, hairpins, passing-bay traffic encounters, fuel balance, checkpoints, and summit triggers.
+4. **Fresh Post-Stabilization APK & Physical Android Device QA (`NOT TESTED`):** Build a new APK from commit `17ff670+` and test on real Android ARM64 hardware (multitouch controls, audio latency, 15-min thermal/FPS pacing, 16:9 / 20:9 / tablet aspect ratios).
 
-### P1 — Major / Functional Divergence
-2. **Secondary Map HUD Divergence (`HaldwaniNainital.unity` & `HillDrive.unity`):**
-   - `UttarakhandRoute.unity` (and `DevprayagRoute.unity`) have the revamped HUD (`SteeringSideRoot` right, left pedals, dedicated `R` button), whereas `HaldwaniNainital.unity` and `HillDrive.unity` still use the older HUD layout.
-3. **Legacy Yield Policy Variants Unimplemented (`IYieldDecisionPolicy.cs`):**
-   - `YieldRuleType.UphillYieldsToDownhill` and `YieldRuleType.SmallerYieldsToLarger` exist in the enum, but `YieldPolicyFactory.CreatePolicy()` falls through to `AiAlwaysYieldsPolicy`.
-
-### P2 — Minor / Polish & Footprint
-4. **Remaining Heavy Vehicle Meshes (`209.1 mb` Mesh in Build Report):**
-   - `fortuner_2021.fbx` (`18.8 mb`), `scorpio_n.fbx` (`18.8 mb`), `Suzuki_Gypsy_2016.obj` (`14.8 mb`), `hilux.fbx` (`12.9 mb`), `safari.fbx` (`11.9 mb`), and `Maruti 800 AC.fbx` (`8.5 mb`) still account for most of the `231.4 MB` APK — mesh decimation in Blender/DCC is needed to reach `< 150 MB`.
-5. **Placeholder Audio & Procedural Fallback Meshes:**
-   - Engine/horn/impact `.wav` clips in `Assets/_Project/Audio/` are still placeholders (Phase 5 Stage D).
-
----
-
-## 2. Tech Debt Audit
-
-### 2.1 Runtime `FindAnyObjectByType` Audit
-Observed runtime calls in `Assets/_Project/Scripts/` (excluding `Editor/`):
-- **Gameplay / Traffic:** `SingleLaneTrafficManager.cs` (lines 82–84), `SingleLaneTrafficCar.cs` (lines 212, 227), `PassingBayRegistry.cs` (lines 47–48), `OncomingTrafficCar.cs` (lines 35–36), `PlayerVehicleSpawner.cs` (lines 79, 82, 85, 88, 91, 126, 129, 132), `RouteProgressManager.cs` (lines 61–62).
-- **Vehicle:** `SurfaceDetector.cs` (lines 133–135), `TyreAndSurfaceSystem.cs` (line 69).
-- **Environment:** `HimalayanAmbienceController.cs` (lines 113, 115), `RoadsideLivestock.cs` (line 145), `WeatherAndAtmosphereController.cs` (lines 72, 79–80).
-- **UI:** `CliffEdgeHudUI.cs` (line 32), `DebugPanel.cs` (lines 41, 46), `DriveHudController.cs` (lines 176, 239), `VehicleSetupPanel.cs` (line 56).
-
-### 2.2 Hardcoded Values & Legacy Coupling
-- `SingleLaneTrafficCar` hardcodes `passingBayTuckOffset = 1.45f` and `5.5s` wait timeout instead of reading `PassingBay` geometry from `RoadData`.
-- `CarController` hardcodes 6-speed gear ratios `{4.15, 2.75, 1.85, 1.35, 1.00, 0.78}` and `finalDriveRatio = 3.85` rather than reading per-vehicle drivetrains from `CarSpecSO`.
-- `VehicleCatalog.Vehicles[]` duplicates torque/speed/mass data alongside `CarSpecSO`.
-
----
-
-## 3. WHAT I RECOMMEND NEXT (Top 10 Prioritized Tasks)
-
-| Priority | Task | Effort | Key Risk / Dependency |
-| :---: | :--- | :---: | :--- |
-| **1** | **Complete AI Traffic Phases R3–R5** (`KinematicTrafficAgent` detection, braking, honk, yield negotiation, bay reverse/tuck + `EncounterDirector`, then disable `SingleLaneTrafficManager`). | **L** | Must preserve `0.000m` spline accuracy on hairpins and prevent deadlocks with player. |
-| **2** | **Move `CarSpec_*.asset` to `Assets/Resources/CarSpecs/` & author missing 9 `CarSpecSO` assets** so `VehicleCatalog.LoadCarSpec()` works in Android APKs for all 15 vehicles. | **S** | Low risk; verify `CarController` + Stage A systems pick up non-null `CarSpecSO` on device. |
-| **3** | **Unify `SurfaceDetector` & `TyreAndSurfaceSystem` grip multipliers** into a single multiplicative pipeline (e.g., `baseSurfaceGrip * tyreModifier`) instead of two `SetSurfaceGripMultiplier()` calls. | **S** | Needs quick drive test on mud/gravel/snow to confirm climb traction balance. |
-| **4** | **Unify `QualityPresetController` & `MainMenuController` pref key** (`HillDrive_QualityPreset` vs `HillDrive_MobileQualityPreset`). | **S** | Zero risk; immediate fix for quality setting persistence. |
-| **5** | **Sync revamped HUD prefab/layout to `HaldwaniNainital.unity` & `HillDrive.unity`** so all 3 driving maps match `UttarakhandRoute.unity`. | **M** | Check `CarInputProvider` & `DriveHudController` scene serialized references. |
-| **6** | **Decimate/LOD oversized vehicle FBX meshes** (especially `creta_hp.fbx` at `86.5 mb`) to shrink APK from `~278 MB` under `150 MB` and cut mobile RAM. | **M** | Verify wheel pivots and `BoxCollider` clearance (`minY = +0.42m`) remain intact. |
-| **7** | **Configure `DynamicsManager.asset` Layer Collision Matrix** to stop unnecessary layer-vs-layer broadphase checks. | **S** | Verify `WheelCollider`s, `RoadHazardZone`, and `WaterCrossingVolume` triggers still fire. |
-| **8** | **Replace placeholder `.wav` audio clips** with authentic diesel/petrol engine loops, pahadi horn, and compressed Vorbis/ADPCM import settings. | **M** | Audio balancing across `CarEffectsController` & `HimalayanAmbienceController`. |
-| **9** | **Eliminate runtime `FindAnyObjectByType` calls** via explicit inspector wiring or `PlayerVehicleSpawner` dependency injection. | **M** | Reduces scene load hiccups and null-ref surprises. |
-| **10** | **Remove unused `Cinemachine` & `Recorder` packages** from `Packages/manifest.json` after confirming zero references. | **S** | Check Editor scripts for any incidental imports before removing. |
+### P2 — Medium Priority (Polish & Tech Debt)
+5. **Distinct Engine Audio Clips (`AUD-003`):** Replace shared `Engine_Loop_Placeholder` across the 13 `AudioConfig_*.asset` files with class-distinct petrol/diesel/V8 engine recordings.
+6. **Visual FPV & Customization Inspection Across All 13 Vehicles (`CAM-001`):** Visually inspect cabin/dashboard/windscreen framing and all 9 customization categories across all 13 vehicles in PlayMode.
+7. **Interactive Vehicle Purchase Flow (`PROG-001`):** Add an explicit "UNLOCK FOR N COINS" click button in `MainMenuController` when viewing locked vehicles (currently shows `LOCKED (N COINS)` badge; backend `TryPurchaseVehicle()` is ready).
+8. **Code & Asset Cleanup (`VEH-002`, `VEH-003`, `TECH-001`):** Remove 6 duplicate `Assets/_Project/Data/CarSpecs/` assets after verifying references, retire dead legacy drivetrain block in `CarController.cs`, and archive unused prototype models (`Creta`, `SwiftDzire`, `Innova`) outside `Assets/`.

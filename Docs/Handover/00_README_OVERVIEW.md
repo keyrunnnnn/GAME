@@ -1,53 +1,59 @@
 # 00. Project Overview — HillDrive: Uttarakhand
 
+**Last Updated:** 2026-12-08  
+**Active Branch / Baseline Commit:** `feature/full-autopilot-stabilization` (`17ff670`)
+
 ## 1. Concept & Target Platform
-- **Game Concept:** 3D off-road hill-driving and expedition simulator set on narrow Himalayan single-lane mountain roads (Uttarakhand / Haldwani-Nainital / Himalayan Foothills). Features steep climbs, hairpin switchbacks, soft shoulders, sheer cliff edges, river crossings, broken road patches, oncoming mountain traffic, and realistic vehicle systems (thermal brake fade, engine overheating, tyre pressure, snow chains, hill-start assist, and wheel chock).
+- **Game Concept:** 3D off-road hill-driving and expedition simulator set across 5 Himalayan mountain routes in Uttarakhand (`UttarakhandRoute`, `HaldwaniNainital`, `HillDrive`, `DevprayagRoute`, `JoshimathBugyalRoute`). Features steep climbs, hairpin switchbacks, soft shoulders, sheer cliff edges, river crossings, broken road patches, unified oncoming/same-direction mountain traffic, 13 drivable Indian/off-road vehicles, 9-category vehicle customization, progression/missions economy, and realistic vehicle systems (thermal brake fade, engine overheating, tyre pressure, snow chains, hill-start assist, and wheel chock).
 - **Target Platform:** Android (ARM64, Landscape).
 - **Company / Product Name:** `Digitastic` / `HillDrive` (`ProjectSettings/ProjectSettings.asset`).
-- **Version / Bundle:** `bundleVersion = 4.0.1`, `AndroidBundleVersionCode = 1` (`ProjectSettings/ProjectSettings.asset`).
-- **Unity Version:** `6000.6.11f1` (`34837772f4f8`) (`ProjectSettings/ProjectVersion.txt`).
-- **Render Pipeline:** Universal Render Pipeline (URP) `17.6.0` (`Assets/SourceFiles/Settings/Mobile_RPAsset.asset`).
+- **Version / Bundle:** `bundleVersion = 4.0.1`, `AndroidBundleVersionCode = 1`.
+- **Unity Version:** `6000.6.11f1` (`ProjectSettings/ProjectVersion.txt`).
+- **Render Pipeline:** Universal Render Pipeline (URP) `17.6.0` (`Assets/_Project/Settings/HillDrive_URP_Asset.asset`).
 - **Scripting Backend & Target API:**
-  - Scripting Backend: IL2CPP (`BuildOptions.Il2CPP`, ARM64 `AndroidTargetArchitectures: 2`).
-  - Min SDK: Android 8.0 (`AndroidMinSdkVersion: 26`); Target SDK: Automatic (`AndroidTargetSdkVersion: 0`).
+  - Scripting Backend: IL2CPP (`ARM64`, `AndroidTargetArchitectures: ARM64`).
+  - Min SDK: Android 8.0 (`API 26`); Target SDK: `API 36` / Automatic.
   - Color Space: Linear (`m_ActiveColorSpace: 1`).
+- **Automated Test Suite:** `6/6 Passed` in both EditMode and PlayMode (`Assets/_Project/Tests/EditMode/HillDriveCoreTests.cs`).
 
 ## 2. Scenes & Build Settings Order
-From `ProjectSettings/EditorBuildSettings.asset`:
-| Index | Scene Path | Enabled | Role | Status |
-| :---: | :--- | :---: | :--- | :--- |
-| 0 | `Assets/_Project/Scenes/MainMenu.unity` | Yes | Home screen, 3D turntable car selector, map & settings drawers | WORKING (optimized) |
-| 1 | `Assets/_Project/Scenes/UttarakhandRoute.unity` | Yes | **Primary focus map** — 7.40 km (7,404 m) 3-ridge Himalayan route | WORKING (enhanced visuals, Indian IRC signs, AI R1–R2 done, R3–R5 pending) |
-| 2 | `Assets/_Project/Scenes/HaldwaniNainital.unity` | Yes | 2.6 km Haldwani–Nainital mountain climb | WORKING (repaired; uses older HUD layout) |
-| 3 | `Assets/_Project/Scenes/HillDrive.unity` | Yes | 4.6 km Himalayan Foothills original route | WORKING (repaired; uses older HUD layout) |
-| 4 | `Assets/_Project/Scenes/DevprayagRoute.unity` | Yes | **New reference-matched map** — 2.23 km (2,233 m) sculpted valley, steel truss bridge, hairpin mirror, river crossing | WORKING (built via `DevprayagRouteGenerator.cs`) |
+From `ProjectSettings/EditorBuildSettings.asset` (all 6 enabled; `0` missing scripts, `0` broken materials, `0` unintended `playOnAwake` audio sources across all 6 scenes):
+| Index | Scene Path | Enabled | Route Length | Role & Current Status |
+| :---: | :--- | :---: | :---: | :--- |
+| 0 | `Assets/_Project/Scenes/MainMenu.unity` | Yes | — | Redesigned right-side 5-button menu (`VerticalLayoutGroup`), interactive 3D turntable, full-screen Route Selector (all 5 maps + `< BACK`), full-screen Settings (Quality, Steering Side, Oncoming Traffic toggle), 9-category Customize panel, top-left Progression/Missions HUD pill. |
+| 1 | `Assets/_Project/Scenes/UttarakhandRoute.unity` | Yes | `7,408 m` (`7.41 km`) | **Primary map** — 3-ridge Alaknanda gorge route, 38 passing bays, unified `EncounterDirector` (`TrafficConfig_Uttarakhand`), legacy traffic deactivated, weather VFX materials fixed. Live PlayMode verified (`0` errors, `0` warnings; full manual drive `NOT TESTED`). |
+| 2 | `Assets/_Project/Scenes/HaldwaniNainital.unity` | Yes | `2,554 m` (`2.55 km`) | Haldwani–Nainital climb, unified `EncounterDirector` (`TrafficConfig_HaldwaniNainital`, 19 traffic prefabs), weather VFX materials fixed. Full manual drive `NOT TESTED`. |
+| 3 | `Assets/_Project/Scenes/HillDrive.unity` | Yes | `4,635 m` (`4.64 km`) | Foothills ascent route, unified `EncounterDirector` (`TrafficConfig_HillDrive`, 19 traffic prefabs), weather VFX materials fixed. Full manual drive `NOT TESTED`. |
+| 4 | `Assets/_Project/Scenes/DevprayagRoute.unity` | Yes | `2,233 m` (`2.23 km`) | Sculpted valley & steel truss bridge route, unified `EncounterDirector` (`TrafficConfig_Devprayag`, 19 traffic prefabs), legacy traffic deactivated, weather VFX materials fixed. Full manual drive `NOT TESTED`. |
+| 5 | `Assets/_Project/Scenes/JoshimathBugyalRoute.unity` | Yes | `3,655 m` (`3.66 km`) | High-altitude alpine meadow & river ford route, `CarInputController` added & wired (`MAP-001` fixed), unified `EncounterDirector` (`TrafficConfig_JoshimathBugyal`, 19 traffic prefabs). Live PlayMode verified (`0` errors, `0` warnings; full manual drive `NOT TESTED`). |
 
 ## 3. Installed Packages (`Packages/manifest.json`)
 | Package | Version | Actually Used? | Notes |
 | :--- | :---: | :---: | :--- |
-| `com.unity.render-pipelines.universal` | `17.6.0` | **Yes** | Active URP pipeline (`Mobile_RPAsset.asset`, `Mobile_Renderer.asset`) |
+| `com.unity.render-pipelines.universal` | `17.6.0` | **Yes** | Active URP pipeline (`HillDrive_URP_Asset.asset`) |
 | `com.unity.inputsystem` | `1.20.1` | **Yes** | `InputSystemUIInputModule`, `Keyboard`, `Accelerometer` in `CarInputProvider.cs` |
 | `com.unity.splines` | `2.9.2` | **Yes** | `SplineContainer` / `SplineUtility` for roads, checkpoints, `RoadData`, `SurfaceDetector` |
-| `com.unity.ugui` | `2.6.0` | **Yes** | All runtime HUD, MainMenu, and TextMeshPro UI |
-| `com.unity.pipeline` | `1.0.1` | **Editor/MCP** | Automation/build pipeline tooling |
+| `com.unity.ugui` | `2.6.0` | **Yes** | All runtime HUD, MainMenu, Customize panel, and TextMeshPro UI |
+| `com.unity.pipeline` | `1.0.1` | **Editor/MCP** | Automation/MCP tooling |
 | `com.unity.ide.rider` / `visualstudio` | `3.1.0` / `2.0.27` | **IDE** | IDE integration |
 
 *(Removed unused packages: `com.unity.cinemachine`, `com.unity.recorder`, `com.unity.learn.iet-framework`.)*
 
 ## 4. `Assets/` Folder Structure
-- `Assets/_Project/`: All project-authored code, scenes, data, materials, audio, terrain, and models.
-  - `_Project/Data/CarSpecs/`: `CarSpecSO` ScriptableObject assets (`CarSpec_Thar.asset`, `CarSpec_Bolero.asset`, `CarSpec_Alto.asset`, `CarSpec_Wrangler.asset`, `CarSpec_Duster.asset`, `CarSpec_G63.asset`).
-  - `_Project/Audio/`: Synthesized/custom `.wav` clips (ignition, engine loop, horn, birds, wind, river, splash, wading, gravel, impact, cliff beep).
-  - `_Project/Materials/`: Road, shoulder, sheer-curb, blob shadow, water, and vehicle materials (`PhysicMaterial_SoftShoulder`, `PhysicMaterial_PavedAsphalt`).
-  - `_Project/Models/`: Imported 3D `.fbx` / `.obj` vehicle assets (17 vehicles + Thar) and props.
-  - `_Project/Prefabs/`: Environment prefabs, 17 `Traffic_*.prefab` assets, river crossing & roadblock prefabs.
-  - `_Project/Scenes/`: `MainMenu.unity`, `UttarakhandRoute.unity`, `HaldwaniNainital.unity`, `HillDrive.unity`.
-  - `_Project/Scripts/`: All C# runtime and Editor scripts (`Camera`, `Core`, `Editor`, `Environment`, `Gameplay`, `Input`, `UI`, `Vehicle`).
-  - `_Project/Terrain/`: TerrainData assets and generated road/shoulder mesh assets.
-  - `_Project/UI/`: UI sprites (`SteeringWheel.png`, `MenuBlobShadow.png`).
-- `Assets/Resources/`: Runtime-loaded assets via `Resources.Load`:
-  - `Resources/Vehicles/`: 15 playable vehicle prefabs (`TharCar.prefab` .. `AltoCar.prefab`).
-  - `Resources/Prefabs/Showcase/`: 15 visual-only menu preview prefabs (`Showcase_TharCar.prefab` .. `Showcase_AltoCar.prefab`).
-- `Assets/SourceFiles/`: Template/starter URP settings, skyboxes, and unused starter SFX/robot files.
-- `Assets/Audio/`, `Materials/`, `Prefabs/`, `Scenes/`, `Skyboxes/`, `UI/`, `VFX/`: Legacy/template root folders; active project assets live under `Assets/_Project/` and `Assets/Resources/`.
-- `Assets/TextMesh Pro/`: TMP fonts and settings (`LiberationSans SDF`).
+- `Assets/_Project/`: All project-authored code, scenes, data, materials, audio, terrain, fonts, and models.
+  - `_Project/Audio/`: Engine, ignition, horn, wind, birds, river, splash, wading, gravel, impact, cliff beep `.wav` clips.
+  - `_Project/Fonts/`: TMP fallback fonts (`DevanagariFallback SDF.asset` — embedded `64x64` Alpha8 atlas fixed for clean Android builds).
+  - `_Project/Materials/`: Road, shoulder, sheer-curb, water, vehicle, and weather particle materials (`Mat_Weather_Rain.mat`, `Mat_Weather_Snow.mat`).
+  - `_Project/Models/`: Source 3D `.fbx` / `.obj` / `.glb` / `.dae` vehicle and environment models.
+  - `_Project/Prefabs/`: Environment prefabs, 19 `Traffic_*.prefab` assets (cleaned of stray player controllers & `playOnAwake`), river crossing & roadblock prefabs.
+  - `_Project/Scenes/`: `MainMenu` + 5 gameplay route scenes.
+  - `_Project/Scripts/`: `Audio`, `Camera`, `Core`, `Editor`, `Environment`, `Gameplay` (including `Traffic`), `Input`, `Progression`, `UI`, `Vehicle`.
+  - `_Project/Settings/`: `HillDrive_URP_Asset.asset` and volume profiles.
+  - `_Project/Tests/EditMode/`: `HillDriveCoreTests.cs` (`6` automated tests).
+- `Assets/Resources/` (`10.58 MB` total):
+  - `Resources/Vehicles/`: **13** playable vehicle prefabs (`AltoCar`..`WranglerCar`), each with its own `CarSpecSO` assigned, `playOnAwake=false`, and clean `CarLightsController` refs. (`DefenderCar` and `IsuzuCar` preserved as `IsAvailable = false` in `VehicleCatalog`).
+  - `Resources/Prefabs/Showcase/`: Lightweight visual-only showcase prefabs for MainMenu turntable.
+  - `Resources/CarSpecs/`: 15 `CarSpecSO` assets with calibrated Indian RHD `fpvCameraLocalOffset`.
+  - `Resources/AudioConfigs/`: 13 `VehicleAudioConfigSO` assets (cleaned of `Impact_Thud` on `gearShiftClip`).
+  - `Resources/TrafficConfigs/`: 5 `MapTrafficConfigSO` assets (one per gameplay map).
+  - `Resources/Missions/`: **6** `MissionConfigSO` assets (`CompleteRoute`, `NoFallClimb`, `TimeTrial`, `DistanceMilestone`).
