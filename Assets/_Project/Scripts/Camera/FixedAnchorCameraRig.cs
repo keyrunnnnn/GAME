@@ -9,15 +9,28 @@ namespace HillDrive.CameraSystem
     public class FixedAnchorCameraRig : MonoBehaviour, ICarCameraRig
     {
         [SerializeField] private CarController targetCar;
-        [SerializeField] private Vector3 localAnchorOffset = new Vector3(0f, 1.42f, 0.98f);
-        [SerializeField] private Vector3 localEulerOffset = new Vector3(3f, 0f, 0f);
-        [SerializeField] private float baseFov = 65f;
-        [SerializeField] private float maxFov = 78f;
+        [SerializeField] private Vector3 localAnchorOffset = new Vector3(0.32f, 1.46f, 0.86f);
+        [SerializeField] private Vector3 localEulerOffset = new Vector3(5.5f, 0f, 0f);
+        [SerializeField] private float baseFov = 76f;
+        [SerializeField] private float maxFov = 86f;
         [SerializeField] private float maxFovSpeedKmh = 100f;
         [SerializeField] private float positionSmooth = 35f;
         [SerializeField] private float rotationSmooth = 24f;
 
         private Camera _cam;
+        private float _lookYaw;
+        private float _lookPitch;
+        private bool _isLookDragging;
+
+        public void OnLookDragStart() => _isLookDragging = true;
+
+        public void AddLookDelta(float deltaYaw, float deltaPitch)
+        {
+            _lookYaw = Mathf.Clamp(_lookYaw + deltaYaw, -75f, 75f);
+            _lookPitch = Mathf.Clamp(_lookPitch + deltaPitch, -25f, 25f);
+        }
+
+        public void OnLookDragEnd() => _isLookDragging = false;
 
         private void Awake()
         {
@@ -34,9 +47,11 @@ namespace HillDrive.CameraSystem
             var spec = targetCar.ActiveSpec;
             if (spec != null && spec.fpvCameraLocalOffset.sqrMagnitude > 0.01f)
             {
-                localAnchorOffset = spec.fpvCameraLocalOffset;
-                localEulerOffset = spec.fpvCameraLocalEuler;
-                if (spec.cockpitFov >= 50f && spec.cockpitFov <= 90f) baseFov = spec.cockpitFov;
+                // Pull slightly back & upright with >=5 deg downward pitch so hood lift never clips dash/black panel
+                localAnchorOffset = spec.fpvCameraLocalOffset + new Vector3(0f, 0.04f, -0.08f);
+                localEulerOffset = new Vector3(Mathf.Max(5.0f, spec.fpvCameraLocalEuler.x + 2.0f), spec.fpvCameraLocalEuler.y, spec.fpvCameraLocalEuler.z);
+                baseFov = Mathf.Clamp(Mathf.Max(76f, spec.cockpitFov), 75f, 82f);
+                maxFov = Mathf.Clamp(baseFov + 8f, 82f, 92f);
                 return;
             }
 
@@ -81,9 +96,20 @@ namespace HillDrive.CameraSystem
         {
             if (targetCar == null) return;
 
+            if (!_isLookDragging)
+            {
+                float resetT = 1f - Mathf.Exp(-10f * deltaTime);
+                _lookYaw = Mathf.Lerp(_lookYaw, 0f, resetT);
+                _lookPitch = Mathf.Lerp(_lookPitch, 0f, resetT);
+            }
+
             Transform carT = targetCar.transform;
             Vector3 desiredPos = carT.TransformPoint(localAnchorOffset);
-            Quaternion desiredRot = carT.rotation * Quaternion.Euler(localEulerOffset);
+            // Stabilize horizon pitch against sudden suspension squat on throttle while keeping road slope
+            Vector3 flatFwd = Vector3.ProjectOnPlane(carT.forward, Vector3.up);
+            if (flatFwd.sqrMagnitude < 0.001f) flatFwd = carT.forward;
+            Quaternion slopeRot = Quaternion.LookRotation(Vector3.Slerp(flatFwd.normalized, carT.forward, 0.72f), Vector3.up);
+            Quaternion desiredRot = slopeRot * Quaternion.Euler(localEulerOffset.x + _lookPitch, localEulerOffset.y + _lookYaw, 0f);
 
             transform.position = Vector3.Lerp(transform.position, desiredPos, 1f - Mathf.Exp(-positionSmooth * deltaTime));
             transform.rotation = Quaternion.Slerp(transform.rotation, desiredRot, 1f - Mathf.Exp(-rotationSmooth * deltaTime));

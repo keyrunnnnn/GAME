@@ -31,7 +31,7 @@ namespace HillDrive.Environment
         public string CurrentPresetDisplay => currentPreset switch
         {
             MobileQualityPreset.BatterySaver30 => "LOW (30 FPS)",
-            MobileQualityPreset.Balanced60 => "BALANCED (60 FPS)",
+            MobileQualityPreset.Balanced60 => "BALANCED (30 FPS)",
             MobileQualityPreset.HighFidelity60 => "HIGH (60 FPS)",
             _ => "BALANCED"
         };
@@ -78,26 +78,26 @@ namespace HillDrive.Environment
                     {
                         sceneTerrain.heightmapPixelError = 9f;
                         sceneTerrain.treeDistance = 240f;
-                        sceneTerrain.treeBillboardDistance = 1000f;
+                        sceneTerrain.treeBillboardDistance = 130f;
                         sceneTerrain.detailObjectDistance = 50f;
                         sceneTerrain.basemapDistance = 380f;
                     }
                     break;
 
                 case MobileQualityPreset.Balanced60:
-                    Application.targetFrameRate = 60;
+                    Application.targetFrameRate = 30;
                     QualitySettings.vSyncCount = 0;
                     if (canMutateUrp && urpAsset != null)
                     {
-                        urpAsset.shadowDistance = 75f;
-                        urpAsset.renderScale = 0.95f;
-                        urpAsset.msaaSampleCount = 2;
+                        urpAsset.shadowDistance = 45f;
+                        urpAsset.renderScale = 0.80f;
+                        urpAsset.msaaSampleCount = 1;
                     }
                     if (sceneTerrain != null)
                     {
                         sceneTerrain.heightmapPixelError = 6f;
                         sceneTerrain.treeDistance = 360f;
-                        sceneTerrain.treeBillboardDistance = 1000f;
+                        sceneTerrain.treeBillboardDistance = 200f;
                         sceneTerrain.detailObjectDistance = 75f;
                         sceneTerrain.basemapDistance = 480f;
                     }
@@ -116,7 +116,7 @@ namespace HillDrive.Environment
                     {
                         sceneTerrain.heightmapPixelError = 4.5f;
                         sceneTerrain.treeDistance = 480f;
-                        sceneTerrain.treeBillboardDistance = 1000f;
+                        sceneTerrain.treeBillboardDistance = 260f;
                         sceneTerrain.detailObjectDistance = 110f;
                         sceneTerrain.basemapDistance = 600f;
                     }

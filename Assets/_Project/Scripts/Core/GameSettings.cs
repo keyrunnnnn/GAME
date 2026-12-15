@@ -28,6 +28,7 @@ namespace HillDrive.Core
         public const string KeyDriveIndex = "HillDrive_DriveIndex";
         public const string KeyAudioMuted = "HillDrive_AudioMuted";
         public const string KeyWheelMaxAngle = "HillDrive_WheelMaxAngle";
+        public const string KeySteeringSize = "HillDrive_SteeringSize";
 
         private static bool _migrated;
         private static bool _dirty;
@@ -126,6 +127,12 @@ namespace HillDrive.Core
         {
             get => PlayerPrefs.GetFloat(KeyWheelMaxAngle, 360f);
             set { PlayerPrefs.SetFloat(KeyWheelMaxAngle, Mathf.Clamp(value, 270f, 540f)); _dirty = true; }
+        }
+
+        public static float SteeringSize
+        {
+            get => Mathf.Clamp(PlayerPrefs.GetFloat(KeySteeringSize, 1.0f), 0.8f, 1.2f);
+            set { PlayerPrefs.SetFloat(KeySteeringSize, Mathf.Clamp(value, 0.8f, 1.2f)); _dirty = true; }
         }
     }
 

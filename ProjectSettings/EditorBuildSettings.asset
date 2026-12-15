@@ -23,5 +23,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Project/Scenes/JoshimathBugyalRoute.unity
     guid: 65f20a6144a6ad9468be4bd2bb41db8e
+  - enabled: 1
+    path: Assets/_Project/Scenes/RudraprayagRoute.unity
+    guid: 5bf3a65c72c4c6b478f4b5cae49c86fc
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

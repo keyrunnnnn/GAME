@@ -151,6 +151,7 @@ namespace HillDrive.UI
             RefreshBestTimes();
             RefreshSettingsLabels();
             EnsureOncomingTrafficToggleButton();
+            EnsureSteeringSizeSlider();
             EnsureProgressionHudUi();
 
             // Load initial vehicle asynchronously so first frame never stalls
@@ -198,6 +199,109 @@ namespace HillDrive.UI
             }
         }
 
+        private void EnsureSteeringSizeSlider()
+        {
+            if (settingsDrawer == null || toggleSteeringSideButton == null) return;
+            var parent = toggleSteeringSideButton.transform.parent;
+            if (parent.Find("SteeringSizeSliderGroup") != null) return;
+
+            var srcRt = toggleSteeringSideButton.GetComponent<RectTransform>();
+            var groupGo = new GameObject("SteeringSizeSliderGroup", typeof(RectTransform));
+            groupGo.transform.SetParent(parent, false);
+            var groupRt = groupGo.GetComponent<RectTransform>();
+            if (srcRt != null)
+            {
+                groupRt.anchorMin = srcRt.anchorMin;
+                groupRt.anchorMax = srcRt.anchorMax;
+                groupRt.pivot = srcRt.pivot;
+                groupRt.sizeDelta = new Vector2(Mathf.Max(srcRt.sizeDelta.x, 320f), 84f);
+                groupRt.anchoredPosition = srcRt.anchoredPosition + new Vector2(0f, -215f);
+            }
+
+            // Label
+            var labelGo = new GameObject("Label", typeof(RectTransform), typeof(TextMeshProUGUI));
+            labelGo.transform.SetParent(groupGo.transform, false);
+            var labelRt = labelGo.GetComponent<RectTransform>();
+            labelRt.anchorMin = new Vector2(0f, 0.52f);
+            labelRt.anchorMax = new Vector2(1f, 1f);
+            labelRt.offsetMin = Vector2.zero;
+            labelRt.offsetMax = Vector2.zero;
+            var label = labelGo.GetComponent<TextMeshProUGUI>();
+            var srcTmp = toggleSteeringSideButton.GetComponentInChildren<TextMeshProUGUI>(true);
+            if (srcTmp != null) label.font = srcTmp.font;
+            label.fontSize = 20f;
+            label.alignment = TextAlignmentOptions.Center;
+            label.color = Color.white;
+
+            // Slider
+            var sliderGo = new GameObject("SteeringSizeSlider", typeof(RectTransform), typeof(Slider));
+            sliderGo.transform.SetParent(groupGo.transform, false);
+            var sliderRt = sliderGo.GetComponent<RectTransform>();
+            sliderRt.anchorMin = new Vector2(0.08f, 0.08f);
+            sliderRt.anchorMax = new Vector2(0.92f, 0.46f);
+            sliderRt.offsetMin = Vector2.zero;
+            sliderRt.offsetMax = Vector2.zero;
+
+            var bgGo = new GameObject("Background", typeof(RectTransform), typeof(Image));
+            bgGo.transform.SetParent(sliderGo.transform, false);
+            var bgRt = bgGo.GetComponent<RectTransform>();
+            bgRt.anchorMin = new Vector2(0f, 0.25f);
+            bgRt.anchorMax = new Vector2(1f, 0.75f);
+            bgRt.offsetMin = Vector2.zero;
+            bgRt.offsetMax = Vector2.zero;
+            bgGo.GetComponent<Image>().color = new Color(0.18f, 0.22f, 0.28f, 0.9f);
+
+            var fillArea = new GameObject("Fill Area", typeof(RectTransform));
+            fillArea.transform.SetParent(sliderGo.transform, false);
+            var fillAreaRt = fillArea.GetComponent<RectTransform>();
+            fillAreaRt.anchorMin = new Vector2(0f, 0.25f);
+            fillAreaRt.anchorMax = new Vector2(1f, 0.75f);
+            fillAreaRt.offsetMin = Vector2.zero;
+            fillAreaRt.offsetMax = Vector2.zero;
+
+            var fillGo = new GameObject("Fill", typeof(RectTransform), typeof(Image));
+            fillGo.transform.SetParent(fillArea.transform, false);
+            var fillRt = fillGo.GetComponent<RectTransform>();
+            fillRt.offsetMin = Vector2.zero;
+            fillRt.offsetMax = Vector2.zero;
+            fillGo.GetComponent<Image>().color = new Color(0.95f, 0.62f, 0.14f, 1f);
+
+            var handleArea = new GameObject("Handle Slide Area", typeof(RectTransform));
+            handleArea.transform.SetParent(sliderGo.transform, false);
+            var handleAreaRt = handleArea.GetComponent<RectTransform>();
+            handleAreaRt.anchorMin = Vector2.zero;
+            handleAreaRt.anchorMax = Vector2.one;
+            handleAreaRt.offsetMin = new Vector2(10f, 0f);
+            handleAreaRt.offsetMax = new Vector2(-10f, 0f);
+
+            var handleGo = new GameObject("Handle", typeof(RectTransform), typeof(Image));
+            handleGo.transform.SetParent(handleArea.transform, false);
+            var handleRt = handleGo.GetComponent<RectTransform>();
+            handleRt.sizeDelta = new Vector2(28f, 28f);
+            handleGo.GetComponent<Image>().color = Color.white;
+
+            var slider = sliderGo.GetComponent<Slider>();
+            slider.fillRect = fillRt;
+            slider.handleRect = handleRt;
+            slider.targetGraphic = handleGo.GetComponent<Image>();
+            slider.direction = Slider.Direction.LeftToRight;
+            slider.minValue = 0.8f;
+            slider.maxValue = 1.2f;
+            slider.wholeNumbers = false;
+
+            float initial = Core.GameSettings.SteeringSize;
+            slider.value = initial;
+            label.text = $"STEERING SIZE: {initial:F2}x";
+
+            slider.onValueChanged.AddListener(val =>
+            {
+                float clamped = Mathf.Clamp(val, 0.8f, 1.2f);
+                Core.GameSettings.SteeringSize = clamped;
+                Core.GameSettings.FlushIfDirty("SteeringSize");
+                label.text = $"STEERING SIZE: {clamped:F2}x";
+            });
+        }
+
         private TextMeshProUGUI _progressionBadgeLabel;
         private GameObject _missionsPopupRoot;
         private TextMeshProUGUI _missionsListLabel;
@@ -229,15 +333,15 @@ namespace HillDrive.UI
                 return;
             }
 
-            // Compact top-left Coin / Level / Missions badge
+            // Compact top-center Coin / Level / Missions badge (avoids overlapping top-left HILLDRIVE title & top-right PERF pill)
             var barGo = new GameObject("ProgressionHudBar", typeof(RectTransform), typeof(Image), typeof(Button));
             barGo.transform.SetParent(canvas.transform, false);
             var barRt = barGo.GetComponent<RectTransform>();
-            barRt.anchorMin = new Vector2(0f, 1f);
-            barRt.anchorMax = new Vector2(0f, 1f);
-            barRt.pivot = new Vector2(0f, 1f);
-            barRt.anchoredPosition = new Vector2(28f, -24f);
-            barRt.sizeDelta = new Vector2(460f, 54f);
+            barRt.anchorMin = new Vector2(0.5f, 1f);
+            barRt.anchorMax = new Vector2(0.5f, 1f);
+            barRt.pivot = new Vector2(0.5f, 1f);
+            barRt.anchoredPosition = new Vector2(0f, -18f);
+            barRt.sizeDelta = new Vector2(460f, 48f);
             barGo.GetComponent<Image>().color = new Color(0.08f, 0.11f, 0.17f, 0.90f);
 
             var lblGo = new GameObject("Label", typeof(RectTransform));
@@ -248,19 +352,19 @@ namespace HillDrive.UI
             lblRt.offsetMin = new Vector2(14f, 4f);
             lblRt.offsetMax = new Vector2(-14f, -4f);
             _progressionBadgeLabel = lblGo.AddComponent<TextMeshProUGUI>();
-            _progressionBadgeLabel.fontSize = 21f;
+            _progressionBadgeLabel.fontSize = 20f;
             _progressionBadgeLabel.fontStyle = FontStyles.Bold;
-            _progressionBadgeLabel.alignment = TextAlignmentOptions.MidlineLeft;
+            _progressionBadgeLabel.alignment = TextAlignmentOptions.Center;
             _progressionBadgeLabel.color = new Color(0.98f, 0.84f, 0.34f, 1f);
 
             // Collapsible Missions Panel when badge is tapped
             _missionsPopupRoot = new GameObject("MissionsPopup", typeof(RectTransform), typeof(Image));
             _missionsPopupRoot.transform.SetParent(canvas.transform, false);
             var popRt = _missionsPopupRoot.GetComponent<RectTransform>();
-            popRt.anchorMin = new Vector2(0f, 1f);
-            popRt.anchorMax = new Vector2(0f, 1f);
-            popRt.pivot = new Vector2(0f, 1f);
-            popRt.anchoredPosition = new Vector2(28f, -86f);
+            popRt.anchorMin = new Vector2(0.5f, 1f);
+            popRt.anchorMax = new Vector2(0.5f, 1f);
+            popRt.pivot = new Vector2(0.5f, 1f);
+            popRt.anchoredPosition = new Vector2(0f, -72f);
             popRt.sizeDelta = new Vector2(520f, 340f);
             _missionsPopupRoot.GetComponent<Image>().color = new Color(0.06f, 0.09f, 0.14f, 0.96f);
 
@@ -291,21 +395,22 @@ namespace HillDrive.UI
 
             EnsureGarageUnlockAndUpgradeUi(canvas);
             RefreshProgressionHud();
+            RefreshGarageActionUi();
         }
 
         private void EnsureGarageUnlockAndUpgradeUi(Canvas canvas)
         {
             if (canvas == null || canvas.transform.Find("GarageActionBtn") != null) return;
 
-            // Bottom-left action pill: UNLOCK FOR N COINS (if locked) or UPGRADES (if owned)
+            // Bottom-left action pill positioned cleanly ABOVE the vehicle selector bar (< ... >)
             _garageActionBtnGo = new GameObject("GarageActionBtn", typeof(RectTransform), typeof(Image), typeof(Button));
             _garageActionBtnGo.transform.SetParent(canvas.transform, false);
             var rt = _garageActionBtnGo.GetComponent<RectTransform>();
             rt.anchorMin = new Vector2(0f, 0f);
             rt.anchorMax = new Vector2(0f, 0f);
             rt.pivot = new Vector2(0f, 0f);
-            rt.anchoredPosition = new Vector2(28f, 118f);
-            rt.sizeDelta = new Vector2(310f, 56f);
+            rt.anchoredPosition = new Vector2(28f, 174f);
+            rt.sizeDelta = new Vector2(310f, 52f);
             _garageActionBtnGo.GetComponent<Image>().color = new Color(0.92f, 0.54f, 0.10f, 0.96f);
 
             var lblGo = new GameObject("Label", typeof(RectTransform));
@@ -318,6 +423,7 @@ namespace HillDrive.UI
             _garageActionLabel.fontStyle = FontStyles.Bold;
             _garageActionLabel.alignment = TextAlignmentOptions.Center;
             _garageActionLabel.color = new Color(0.06f, 0.08f, 0.12f, 1f);
+            _garageActionLabel.text = "GARAGE UPGRADES";
 
             // Compact 4-stat Upgrade Popup above the button
             _upgradePopupRoot = new GameObject("GarageUpgradePopup", typeof(RectTransform), typeof(Image));
@@ -326,7 +432,7 @@ namespace HillDrive.UI
             pRt.anchorMin = new Vector2(0f, 0f);
             pRt.anchorMax = new Vector2(0f, 0f);
             pRt.pivot = new Vector2(0f, 0f);
-            pRt.anchoredPosition = new Vector2(28f, 184f);
+            pRt.anchoredPosition = new Vector2(28f, 234f);
             pRt.sizeDelta = new Vector2(360f, 250f);
             _upgradePopupRoot.GetComponent<Image>().color = new Color(0.06f, 0.09f, 0.14f, 0.96f);
 
@@ -774,6 +880,7 @@ namespace HillDrive.UI
             _prefsDirty = true;
             RefreshSettingsLabels();
             EnsureOncomingTrafficToggleButton();
+            EnsureSteeringSizeSlider();
             EnsureProgressionHudUi();
         }
 

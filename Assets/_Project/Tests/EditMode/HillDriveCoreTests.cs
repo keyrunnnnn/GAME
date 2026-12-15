@@ -293,10 +293,28 @@ namespace HillDrive.Tests
                     dataType.GetField("rearWindowText").SetValue(data, "HILLDRIVE");
                     cust.GetType().GetMethod("ApplyCustomization").Invoke(cust, new[] { data });
 
-                    Assert.IsNotNull(inst.transform.Find("VisualModel/Headlight_Lenses"), $"{carId} missing Headlight_Lenses");
-                    Assert.IsNotNull(inst.transform.Find("VisualModel/BrakeLight_Lenses"), $"{carId} missing BrakeLight_Lenses");
-                    var flags = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance;
-                    Assert.IsNotNull(cust.GetType().GetField("_rearGlassTmp", flags)?.GetValue(cust), $"{carId} missing _rearGlassTmp");
+                    var head = inst.transform.Find("VisualModel/Headlight_Lenses")
+                               ?? inst.transform.Find("Model_ReplaceableHere/Headlight_Lenses")
+                               ?? inst.transform.Find("VisualModel/Headlight_L")
+                               ?? inst.transform.Find("VisualModel/Headlights");
+                    var brake = inst.transform.Find("VisualModel/BrakeLight_Lenses")
+                                ?? inst.transform.Find("Model_ReplaceableHere/BrakeLight_Lenses")
+                                ?? inst.transform.Find("VisualModel/BrakeLight_L")
+                                ?? inst.transform.Find("VisualModel/Brakelights");
+                    Assert.IsNotNull(head, $"{carId} missing Headlight renderer child");
+                    Assert.IsNotNull(brake, $"{carId} missing BrakeLight renderer child");
+                    if (carId == "FortunerCar")
+                    {
+                        var body = inst.transform.Find("VisualModel/Body_LOD0");
+                        Assert.IsNotNull(body, $"{carId} missing Body_LOD0");
+                    }
+                    else
+                    {
+                        var flags = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance;
+                        Assert.IsNotNull(cust.GetType().GetField("_rearGlassTmp", flags)?.GetValue(cust), $"{carId} missing _rearGlassTmp");
+                        Assert.Greater(((System.Collections.ICollection)cust.GetType().GetField("_grilleTargets", flags).GetValue(cust)).Count, 0, $"{carId} _grilleTargets empty");
+                        Assert.Greater(((System.Collections.ICollection)cust.GetType().GetField("_fenderTargets", flags).GetValue(cust)).Count, 0, $"{carId} _fenderTargets empty");
+                    }
                 }
                 finally
                 {

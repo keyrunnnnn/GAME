@@ -32,6 +32,7 @@ namespace HillDrive.UI
         private void Awake()
         {
             maxWheelAngle = Mathf.Clamp(GameSettings.WheelMaxAngle, 270f, 540f);
+            ApplySizeScale(GameSettings.SteeringSize);
         }
 
         private void OnDisable()
@@ -47,6 +48,12 @@ namespace HillDrive.UI
         public void SetSensitivityMultiplier(float mult)
         {
             _sensitivityMultiplier = Mathf.Clamp(mult, 0.4f, 2.0f);
+        }
+
+        public void ApplySizeScale(float scale)
+        {
+            float s = Mathf.Clamp(scale, 0.8f, 1.2f);
+            transform.localScale = Vector3.one * s;
         }
 
         public void SetVehicleSpeedKmh(float speedKmh)

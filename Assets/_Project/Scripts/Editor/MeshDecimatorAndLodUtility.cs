@@ -115,7 +115,7 @@ namespace HillDrive.Editor
             return dirty;
         }
 
-        private static Mesh DecimateMesh(Mesh src, float targetRatio)
+        public static Mesh DecimateMesh(Mesh src, float targetRatio)
         {
             Vector3[] verts = src.vertices;
             if (verts == null || verts.Length < 12) return null;

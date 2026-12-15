@@ -87,18 +87,49 @@ namespace HillDrive.InputSystem
             if (hornButton == null) return;
             var rt = hornButton.GetComponent<RectTransform>();
             if (rt == null) return;
-            // Place horn on the opposite side of steering (steerSide 0 = Right -> Horn on Left; 1 = Left -> Horn on Right)
-            bool hornOnLeft = (steerSide == 0);
-            rt.anchorMin = new Vector2(hornOnLeft ? 0f : 1f, 0f);
-            rt.anchorMax = new Vector2(hornOnLeft ? 0f : 1f, 0f);
+
+            bool steeringOnLeft = steerSide == 1;
+            Vector2 anchor = steeringOnLeft ? new Vector2(1f, 0f) : new Vector2(0f, 0f);
+            rt.anchorMin = anchor;
+            rt.anchorMax = anchor;
             rt.pivot = new Vector2(0.5f, 0.5f);
-            rt.anchoredPosition = new Vector2(hornOnLeft ? 130f : -130f, 430f);
+            rt.anchoredPosition = steeringOnLeft
+                ? new Vector2(-130f, 430f)
+                : new Vector2(130f, 430f);
+        }
+
+        private void ApplyLeftButtonTransparency()
+        {
+            const float targetAlpha = 150f / 255f;
+            const float fullAlpha = 1f;
+
+            // Non-steering controls: 150/255 alpha (opposite the steering side)
+            SetButtonAlpha(hornButton, targetAlpha);
+            SetButtonAlpha(gasButton, targetAlpha);
+            SetButtonAlpha(brakeButton, targetAlpha);
+            SetButtonAlpha(reverseButton, targetAlpha);
+            SetButtonAlpha(handbrakeButton, targetAlpha);
+
+            // Keep steering arrow buttons fully visible
+            SetButtonAlpha(steerLeftButton, fullAlpha);
+            SetButtonAlpha(steerRightButton, fullAlpha);
+        }
+
+        private static void SetButtonAlpha(HoldButton btn, float alpha)
+        {
+            if (btn == null) return;
+            var img = btn.GetComponent<UnityEngine.UI.Image>();
+            if (img == null) return;
+            var c = img.color;
+            c.a = alpha;
+            img.color = c;
         }
 
         public void ApplySteeringSideLayout()
         {
             int side = PlayerPrefs.GetInt(SteerSidePrefKey, 0); // 0 = Right, 1 = Left
             PositionHornOppositeSteering(side);
+            ApplyLeftButtonTransparency();
             if (steeringSideRoot != null && pedalsSideRoot != null)
             {
                 if (side == 0)
@@ -163,8 +194,13 @@ namespace HillDrive.InputSystem
                 steerMode = SteeringControlMode.Wheel;
             }
 
-            _sensitivityMultiplier = Mathf.Clamp(PlayerPrefs.GetFloat(SensPrefKey, 1f), 0.5f, 1.8f);
-            if (steeringWheel != null) steeringWheel.SetSensitivityMultiplier(_sensitivityMultiplier);
+            _sensitivityMultiplier = Mathf.Clamp(PlayerPrefs.GetFloat(SensPrefKey, 0.75f), 0.4f, 1.8f);
+            if (steeringWheel != null)
+            {
+                steeringWheel.SetSensitivityMultiplier(_sensitivityMultiplier);
+                steeringWheel.ApplySizeScale(HillDrive.Core.GameSettings.SteeringSize);
+            }
+            ApplyLeftButtonTransparency();
             UpdateControlVisuals();
         }
 
@@ -198,10 +234,13 @@ namespace HillDrive.InputSystem
 
             float steer = ReadSteerInput();
 
-            // Reverse button (R): slows forward motion if moving > 2.5 km/h, then engages Reverse + throttle
-            bool wantsReverse = reverseButton != null && reverseButton.IsPressed;
-            targetCar.ReverseButtonHeld = wantsReverse;
+            // Hold-to-reverse: Gas ALWAYS moves forward; Brake ONLY brakes; Reverse applies negative torque ONLY while held
+            bool gasHeld = gasButton != null && gasButton.IsPressed;
+            bool wantsReverse = !gasHeld && reverseButton != null && reverseButton.IsPressed;
             bool isMovingForwardFast = targetCar.SpeedKmh > 2.5f && !targetCar.IsReversing;
+
+            targetCar.ReverseButtonHeld = wantsReverse && !isMovingForwardFast;
+            targetCar.IsReversing = wantsReverse && !isMovingForwardFast;
 
             if (reverseButton != null)
             {
@@ -209,33 +248,16 @@ namespace HillDrive.InputSystem
                 if (rImg != null)
                 {
                     if (targetCar.IsReversing)
-                        rImg.color = new Color(0.95f, 0.22f, 0.15f, 0.95f);
+                        rImg.color = new Color(0.95f, 0.22f, 0.15f, 150f / 255f);
                     else if (isMovingForwardFast)
-                        rImg.color = new Color(0.50f, 0.30f, 0.15f, 0.40f);
-                    else if (wantsReverse)
-                        rImg.color = new Color(0.95f, 0.55f, 0.12f, 0.95f);
+                        rImg.color = new Color(0.50f, 0.30f, 0.15f, 110f / 255f);
                     else
-                        rImg.color = new Color(0.88f, 0.45f, 0.12f, 0.85f);
-                }
-            }
-
-            if (wantsReverse)
-            {
-                if (!isMovingForwardFast)
-                {
-                    targetCar.IsReversing = true;
-                }
-            }
-            else
-            {
-                if (targetCar.IsReversing && (targetCar.SpeedKmh < 1.5f || (gasButton != null && gasButton.IsPressed && targetCar.SpeedKmh < 3.5f)))
-                {
-                    targetCar.IsReversing = false;
+                        rImg.color = new Color(0.88f, 0.45f, 0.12f, 150f / 255f);
                 }
             }
 
             float throttle = 0f;
-            if (gasButton != null && gasButton.IsPressed) throttle = 1f;
+            if (gasHeld) throttle = 1f;
             else if (wantsReverse && !isMovingForwardFast) throttle = 1f;
 
             float brake = (brakeButton != null && brakeButton.IsPressed) || (wantsReverse && isMovingForwardFast) ? 1f : 0f;
@@ -258,11 +280,12 @@ namespace HillDrive.InputSystem
                 }
             }
 
-            // Speed-dependent steering damping + smoothing for mobile touch/tilt
-            float speedT = Mathf.Clamp01((targetCar.SpeedKmh - 25f) / 75f);
-            float speedDamp = Mathf.Lerp(1.0f, 0.68f, speedT);
-            float targetSteer = Mathf.Clamp(steer * speedDamp, -1f, 1f);
-            float smoothRate = Mathf.Lerp(10f, 16f, Mathf.Clamp01((_sensitivityMultiplier - 0.5f) / 1.3f));
+            // Continuous progressive steering damping (15 -> 70 km/h, retains 48% authority for hairpins)
+            float normalizedSpeed = Mathf.InverseLerp(15f, 70f, Mathf.Abs(targetCar.SpeedKmh));
+            float speedDamp = Mathf.SmoothStep(1f, 0.48f, normalizedSpeed);
+            float curvedSteer = Mathf.Sign(steer) * Mathf.Lerp(Mathf.Abs(steer), steer * steer, 0.45f);
+            float targetSteer = Mathf.Clamp(curvedSteer * speedDamp, -1f, 1f);
+            float smoothRate = Mathf.Lerp(7f, 12f, Mathf.Clamp01((_sensitivityMultiplier - 0.4f) / 1.4f));
             _smoothedSteer = Mathf.MoveTowards(_smoothedSteer, targetSteer, Time.deltaTime * smoothRate);
 
             targetCar.SetInputs(_smoothedSteer, throttle, brake, handbrake);

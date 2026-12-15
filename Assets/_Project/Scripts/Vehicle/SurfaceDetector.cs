@@ -47,15 +47,15 @@ namespace HillDrive.Vehicle
         [SerializeField] private UttarakhandRouteConfig routeConfig;
 
         [Header("Soft Shoulder Physics & Drag")]
-        [Tooltip("Grip multiplier applied when tyres are on soft shoulder (0.25 - 0.70).")]
+        [Tooltip("Grip multiplier applied when tyres are on soft shoulder (0.25 - 0.90).")]
         [Range(0.25f, 0.90f)]
-        public float softShoulderGripMultiplier = 0.42f;
+        public float softShoulderGripMultiplier = 0.80f;
 
         [Tooltip("Rolling resistance drag force (Newtons) applied to wheels in loose shoulder gravel/mud.")]
-        public float softShoulderDragForce = 1100f;
+        public float softShoulderDragForce = 380f;
 
         [Tooltip("Downward sinking force (Newtons) simulating tyre sink into loose soft shoulder mud/gravel.")]
-        public float softShoulderSinkForce = 1400f;
+        public float softShoulderSinkForce = 450f;
 
         [Header("Cliff-Edge Tipping & Recovery Thresholds")]
         [Tooltip("Roll/tilt angle threshold (degrees) beyond which vehicle begins losing balance.")]

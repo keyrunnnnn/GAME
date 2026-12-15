@@ -98,16 +98,35 @@ namespace HillDrive.Gameplay.Traffic
         private bool _dippersLit;
         private static readonly int EmissionColorId = Shader.PropertyToID("_EmissionColor");
 
+        private bool _yieldingToPlayerHorn;
+
         private void OnEnable()
         {
             if (!ActiveAgents.Contains(this))
                 ActiveAgents.Add(this);
+            HillDrive.Vehicle.CarEffectsController.OnPlayerHornHonked += HandlePlayerHornHonked;
         }
 
         private void OnDisable()
         {
+            HillDrive.Vehicle.CarEffectsController.OnPlayerHornHonked -= HandlePlayerHornHonked;
             ActiveAgents.Remove(this);
+            _yieldingToPlayerHorn = false;
             SetDippers(false);
+        }
+
+        private void HandlePlayerHornHonked()
+        {
+            if (!_hasPlayerState || roadData == null) return;
+            if (CurrentState != KinematicTrafficState.Cruise) return;
+
+            bool playerBehindSameDir = (travelDirection > 0 && _playerS < _s && (_s - _playerS) <= 55f)
+                || (travelDirection < 0 && _playerS > _s && (_playerS - _s) <= 55f);
+            if (!playerBehindSameDir) return;
+
+            _yieldingToPlayerHorn = true;
+            _targetBay = FindContainingBay(_s) ?? roadData.FindNearestBay(_s, travelDirection, 0f, 35f, vehicleClass);
+            TransitionTo(KinematicTrafficState.TuckIn);
         }
 
         private void Awake()
@@ -145,6 +164,7 @@ namespace HillDrive.Gameplay.Traffic
             _targetBay = null;
             _encounterOtherAgent = null;
             _encounterIsPlayer = false;
+            _yieldingToPlayerHorn = false;
             vehicleClass = vClass;
             CurrentState = KinematicTrafficState.Cruise;
             SetDippers(false);
@@ -257,10 +277,31 @@ namespace HillDrive.Gameplay.Traffic
 
         private void TickCruise(float dt)
         {
-            float curvature = roadData.GetCurvatureAtS(_s);
-            float curvFactor = Mathf.Clamp01(curvature / 3.5f);
-            float targetSpeed = Mathf.Lerp(cruiseSpeedMs, hairpinMinSpeedMs, curvFactor);
+            // Look ahead along the spline so buses/trucks decelerate BEFORE entering tight hairpins
+            float cNow = roadData.GetCurvatureAtS(_s);
+            float c10 = roadData.GetCurvatureAtS(Mathf.Clamp(_s + travelDirection * 10f, 0f, roadData.TotalLength));
+            float c22 = roadData.GetCurvatureAtS(Mathf.Clamp(_s + travelDirection * 22f, 0f, roadData.TotalLength));
+            float curvature = Mathf.Max(cNow, Mathf.Max(c10, c22));
+
+            bool isHeavy = vehicleClass == TrafficVehicleClass.Bus || vehicleClass == TrafficVehicleClass.Truck;
+            float minHairpinSpd = isHeavy ? Mathf.Min(hairpinMinSpeedMs, 2.5f) : Mathf.Min(hairpinMinSpeedMs, 3.2f);
+            float curvFactor = Mathf.Clamp01(curvature / 2.6f);
+            float targetSpeed = Mathf.Lerp(cruiseSpeedMs, minHairpinSpd, curvFactor);
             float targetLat = 0f;
+
+            // On tight hairpins, swing slightly toward the outer lane to stay clear of the inner cliff wall
+            if (curvature > 1.8f)
+            {
+                Vector3 tanNow = roadData.GetTangentAtS(_s) * travelDirection;
+                Vector3 tanAhead = roadData.GetTangentAtS(Mathf.Clamp(_s + travelDirection * 8f, 0f, roadData.TotalLength)) * travelDirection;
+                float turnSign = Mathf.Sign(Vector3.Cross(tanNow, tanAhead).y); // +1 right turn (inner right), -1 left turn (inner left)
+                if (Mathf.Abs(Vector3.Cross(tanNow, tanAhead).y) > 0.08f)
+                {
+                    float swing = (isHeavy ? 0.85f : 0.55f) * Mathf.Clamp01((curvature - 1.5f) / 2.0f);
+                    // Lateral axis in RoadData is right-hand relative to +S; push away from inner apex
+                    targetLat = -turnSign * travelDirection * swing;
+                }
+            }
 
             // 1. Check same-direction vehicle ahead (car-following)
             if (FindNearestSameDirectionAhead(out float sameDeltaS, out float sameSpeed))
@@ -445,24 +486,76 @@ namespace HillDrive.Gameplay.Traffic
 
         private void TickTuckIn(float dt)
         {
+            const float tuckTimeout = 4.5f;
+            const float lateralTolerance = 0.10f;
+            const float safeDistance = 9.0f;
+
             // Convert RoadData hillside sign (relative to uphill tangent) to agent's local right sign
             float targetLat = _targetBay != null
                 ? _targetBay.side * travelDirection * _targetBay.pocketLateralOffset
                 : travelDirection * 1.65f;
 
             float remaining = Mathf.Abs(targetLat - _lateralOffset);
-            if (remaining > 0.10f && _stateTimer < 4.5f)
+            bool hasEncounter = TryGetEncounterDeltaAndLat(out float deltaS, out float otherLat);
+
+            // Abort unnecessary manoeuvres without snapping back to the road centre.
+            if (!_yieldingToPlayerHorn && (!hasEncounter || deltaS < -6.0f))
             {
-                _currentSpeedMs = Mathf.MoveTowards(_currentSpeedMs, 1.8f, accelerationRate * dt);
-                AdvanceAlongS(-travelDirection * _currentSpeedMs * dt);
-                StepLateral(targetLat, _currentSpeedMs, dt, -1f);
+                _currentSpeedMs = 0f;
+                _yawOffsetDeg = Mathf.MoveTowards(_yawOffsetDeg, 0f, 60f * dt);
+                _targetBay = null;
+                TransitionTo(KinematicTrafficState.Cruise);
+                return;
             }
-            else
+
+            if (remaining <= lateralTolerance)
             {
                 _currentSpeedMs = 0f;
                 _yawOffsetDeg = Mathf.MoveTowards(_yawOffsetDeg, 0f, 60f * dt);
                 TransitionTo(KinematicTrafficState.WaitForPass);
+                return;
             }
+
+            // Hard timeout: preserve the physical offset rather than teleporting.
+            if (_stateTimer >= tuckTimeout)
+            {
+                _currentSpeedMs = 0f;
+                _yawOffsetDeg = Mathf.MoveTowards(_yawOffsetDeg, 0f, 60f * dt);
+
+                if (_yieldingToPlayerHorn ||
+                    (hasEncounter && IsLaterallyClear(otherLat, _lateralOffset)))
+                {
+                    TransitionTo(KinematicTrafficState.WaitForPass);
+                }
+                else
+                {
+                    _targetBay = null;
+                    TransitionTo(KinematicTrafficState.WaitForPlayerToClear);
+                }
+                return;
+            }
+
+            float dirSign = _yieldingToPlayerHorn ? 1f : -1f;
+
+            // Never reverse into following traffic or creep into an obstruction.
+            bool blocked = dirSign < 0f
+                ? IsBlockedBehind(safeDistance)
+                : (FindNearestSameDirectionAhead(out float sameDeltaS, out _) &&
+                   sameDeltaS < safeDistance) ||
+                  (FindNearestOncoming(out _, out _, out float aheadDeltaS, out float aheadLat) &&
+                   aheadDeltaS < safeDistance &&
+                   !IsLaterallyClear(aheadLat, _lateralOffset));
+
+            if (blocked)
+            {
+                _currentSpeedMs = 0f;
+                _yawOffsetDeg = Mathf.MoveTowards(_yawOffsetDeg, 0f, 60f * dt);
+                return;
+            }
+
+            _currentSpeedMs = Mathf.MoveTowards(_currentSpeedMs, 1.8f, accelerationRate * dt);
+            AdvanceAlongS(dirSign * travelDirection * _currentSpeedMs * dt);
+            StepLateral(targetLat, _currentSpeedMs, dt, dirSign);
         }
 
         private void TickWaitForPass()
@@ -471,7 +564,13 @@ namespace HillDrive.Gameplay.Traffic
             _yawOffsetDeg = 0f;
 
             bool cleared = _stateTimer >= maxWaitTimeout;
-            if (!cleared)
+            if (_yieldingToPlayerHorn)
+            {
+                cleared = !_hasPlayerState
+                    || (travelDirection > 0 ? (_playerS - _s) > 6.0f : (_s - _playerS) > 6.0f)
+                    || _stateTimer >= 8.0f;
+            }
+            else if (!cleared)
             {
                 if (TryGetEncounterDeltaAndLat(out float deltaS, out _))
                 {
@@ -485,6 +584,7 @@ namespace HillDrive.Gameplay.Traffic
 
             if (cleared)
             {
+                _yieldingToPlayerHorn = false;
                 TransitionTo(KinematicTrafficState.ExitBay);
             }
         }
@@ -508,28 +608,50 @@ namespace HillDrive.Gameplay.Traffic
 
         private void TickWaitForPlayerToClear()
         {
+            const float passedDistance = 6.0f;
+            const float lostEncounterGrace = 2.0f;
+
             _currentSpeedMs = 0f;
             _yawOffsetDeg = 0f;
 
-            if (TryGetEncounterDeltaAndLat(out float deltaS, out float otherLat))
+            float timeout = Mathf.Max(2.0f, maxWaitTimeout);
+            bool hasEncounter = TryGetEncounterDeltaAndLat(out float deltaS, out float otherLat);
+
+            if (hasEncounter)
             {
-                if (deltaS < -3.0f || IsLaterallyClear(otherLat, _lateralOffset))
+                if (deltaS < -passedDistance ||
+                    (deltaS >= 0f && IsLaterallyClear(otherLat, _lateralOffset)))
                 {
+                    _yieldingToPlayerHorn = false;
+                    _targetBay = null;
                     TransitionTo(KinematicTrafficState.Cruise);
                     return;
                 }
             }
-            else
+            else if (_stateTimer >= lostEncounterGrace)
             {
-                TransitionTo(KinematicTrafficState.Cruise);
-                return;
+                // Reacquire nearby threats before releasing a stale encounter.
+                if (!FindNearestOncoming(out bool isPlayer, out KinematicTrafficAgent otherAi,
+                                         out _, out float newLat) ||
+                    IsLaterallyClear(newLat, _lateralOffset))
+                {
+                    _yieldingToPlayerHorn = false;
+                    _targetBay = null;
+                    TransitionTo(KinematicTrafficState.Cruise);
+                    return;
+                }
+
+                _encounterIsPlayer = isPlayer;
+                _encounterOtherAgent = otherAi;
             }
 
-            if (_stateTimer >= maxWaitTimeout)
-            {
-                // Anti-deadlock: force tuck-in or cruise resume
-                TransitionTo(KinematicTrafficState.Cruise);
-            }
+            if (_stateTimer < timeout)
+                return;
+
+            // Timeout triggers recovery, never permission to drive through a vehicle.
+            _yieldingToPlayerHorn = false;
+            _targetBay = null;
+            TransitionTo(KinematicTrafficState.Cruise);
         }
 
         #endregion

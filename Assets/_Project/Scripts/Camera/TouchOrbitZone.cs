@@ -11,6 +11,7 @@ namespace HillDrive.CameraSystem
     public class TouchOrbitZone : MonoBehaviour, IPointerDownHandler, IDragHandler, IPointerUpHandler
     {
         [SerializeField] private ChaseCameraController chaseCamera;
+        [SerializeField] private FixedAnchorCameraRig fpvCamera;
         [SerializeField] private float dragSensitivityX = 0.26f;
         [SerializeField] private float dragSensitivityY = 0.20f;
 
@@ -22,6 +23,7 @@ namespace HillDrive.CameraSystem
         public void BindCamera(ChaseCameraController cam)
         {
             chaseCamera = cam;
+            if (fpvCamera == null) fpvCamera = FindAnyObjectByType<FixedAnchorCameraRig>();
         }
 
         public void OnPointerDown(PointerEventData eventData)
@@ -30,6 +32,8 @@ namespace HillDrive.CameraSystem
             _activePointerId = eventData.pointerId;
             _lastPointerPos = eventData.position;
             if (chaseCamera != null) chaseCamera.OnOrbitDragStart();
+            if (fpvCamera == null) fpvCamera = FindAnyObjectByType<FixedAnchorCameraRig>();
+            if (fpvCamera != null) fpvCamera.OnLookDragStart();
         }
 
         public void OnDrag(PointerEventData eventData)
@@ -39,12 +43,10 @@ namespace HillDrive.CameraSystem
             Vector2 delta = eventData.position - _lastPointerPos;
             _lastPointerPos = eventData.position;
 
-            if (chaseCamera != null)
-            {
-                float deltaYaw = delta.x * dragSensitivityX;
-                float deltaPitch = -delta.y * dragSensitivityY;
-                chaseCamera.AddOrbitDelta(deltaYaw, deltaPitch);
-            }
+            float deltaYaw = delta.x * dragSensitivityX;
+            float deltaPitch = -delta.y * dragSensitivityY;
+            if (chaseCamera != null) chaseCamera.AddOrbitDelta(deltaYaw, deltaPitch);
+            if (fpvCamera != null) fpvCamera.AddLookDelta(deltaYaw, deltaPitch);
         }
 
         public void OnPointerUp(PointerEventData eventData)
@@ -52,6 +54,7 @@ namespace HillDrive.CameraSystem
             if (eventData.pointerId != _activePointerId) return;
             _activePointerId = int.MinValue;
             if (chaseCamera != null) chaseCamera.OnOrbitDragEnd();
+            if (fpvCamera != null) fpvCamera.OnLookDragEnd();
         }
 
         private void OnDisable()
@@ -60,6 +63,7 @@ namespace HillDrive.CameraSystem
             {
                 _activePointerId = int.MinValue;
                 if (chaseCamera != null) chaseCamera.OnOrbitDragEnd();
+                if (fpvCamera != null) fpvCamera.OnLookDragEnd();
             }
         }
     }

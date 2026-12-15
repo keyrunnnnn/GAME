@@ -269,15 +269,15 @@ namespace HillDrive.Vehicle
                     break;
 
                 case HimalayanSurface.GravelSoil:
-                    baseForward = 0.85f;
-                    baseSideways = 0.90f;
-                    rollingDrag = 120f;
+                    baseForward = 1.15f;
+                    baseSideways = 1.20f;
+                    rollingDrag = 65f;
                     break;
 
                 case HimalayanSurface.SoftShoulder:
-                    baseForward = 0.55f;
-                    baseSideways = 0.60f;
-                    rollingDrag = 280f;
+                    baseForward = 1.05f;
+                    baseSideways = 1.10f;
+                    rollingDrag = 90f;
                     break;
 
                 case HimalayanSurface.Mud:

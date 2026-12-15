@@ -52,9 +52,13 @@ namespace HillDrive.Vehicle
         [Header("Vehicle Specification (Data-Driven)")]
         [SerializeField] private CarSpecSO carSpec;
         public CarSpecSO Spec => carSpec;
-        public float BrakeFadeMultiplier { get; set; } = 1.0f;
-        public float EngineThermalPowerMultiplier { get; set; } = 1.0f;
-        public float ChainsSpeedPenalty { get; set; } = 1.0f;
+        private float _brakeFadeMultiplier = 1.0f;
+        private float _engineThermalPowerMultiplier = 1.0f;
+        private float _chainsSpeedPenalty = 1.0f;
+
+        public float BrakeFadeMultiplier { get => _brakeFadeMultiplier; set => _brakeFadeMultiplier = Mathf.Clamp(value, 0.1f, 1.0f); }
+        public float EngineThermalPowerMultiplier { get => _engineThermalPowerMultiplier; set => _engineThermalPowerMultiplier = Mathf.Clamp(value, 0.1f, 1.0f); }
+        public float ChainsSpeedPenalty { get => _chainsSpeedPenalty; set => _chainsSpeedPenalty = Mathf.Clamp(value, 0.1f, 1.0f); }
         public float HillStartBrakeTorque { get; set; } = 0f;
 
         [Header("Drivetrain & Power")]
@@ -75,11 +79,11 @@ namespace HillDrive.Vehicle
         [Header("Braking & Steering")]
         [SerializeField] private float maxBrakeTorque = 3800f;
         [SerializeField] private float handbrakeTorque = 4500f;
-        [SerializeField] private float lowSpeedMaxSteerAngle = 28f;
-        [SerializeField] private float highSpeedMaxSteerAngle = 9.5f;
-        [SerializeField] private float highSpeedSteerThresholdKmh = 70f;
-        [SerializeField] private float steeringSmoothSpeed = 5.5f;
-        [SerializeField, Range(1f, 2.2f)] private float steeringCurveExponent = 1.35f;
+        [SerializeField] private float lowSpeedMaxSteerAngle = 24f;
+        [SerializeField] private float highSpeedMaxSteerAngle = 8.0f;
+        [SerializeField] private float highSpeedSteerThresholdKmh = 45f;
+        [SerializeField] private float steeringSmoothSpeed = 4.2f;
+        [SerializeField, Range(1f, 2.2f)] private float steeringCurveExponent = 1.60f;
 
         [Header("Stability & Suspension")]
         [SerializeField, Tooltip("Local offset lowering CoM to prevent tipping on mountain hairpins.")]
@@ -525,20 +529,8 @@ namespace HillDrive.Vehicle
 
             RollAngle = Mathf.Asin(Mathf.Clamp(transform.right.y, -1f, 1f)) * Mathf.Rad2Deg;
 
-            if (ReverseButtonHeld && forwardSpeedMs < 0.8f)
-            {
-                IsReversing = true;
-            }
-            else if (!IsReversing)
-            {
-                if (_brakeInput > 0.15f && _throttleInput < 0.05f && forwardSpeedMs < 0.5f)
-                    IsReversing = true;
-            }
-            else if (!ReverseButtonHeld)
-            {
-                if ((_throttleInput > 0.1f && forwardSpeedMs > -0.6f) || forwardSpeedMs > 0.56f)
-                    IsReversing = false;
-            }
+            // Hold-to-reverse only (brake pedal alone never engages reverse)
+            IsReversing = ReverseButtonHeld && forwardSpeedMs < 1.2f;
 
             if (allowStalling && !IsReversing && CurrentGearIndex >= 2 && forwardSpeedMs < 0.3f && _brakeInput > 0.5f && _throttleInput < 0.05f)
             {

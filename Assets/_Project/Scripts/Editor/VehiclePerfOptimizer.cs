@@ -60,7 +60,7 @@ namespace HillDrive.Editor
                 var lightSet = CollectLightRenderers(root, allMrs);
 
                 // 2. Identify 4 wheel quadrants
-                var wheelBuckets = CollectWheelQuadrants(root, car, allMrs, lightSet, isTharNative);
+                var wheelBuckets = CollectWheelQuadrants(origPrefab, root, car, allMrs, lightSet, isTharNative);
                 var allWheelMrs = new HashSet<MeshRenderer>();
                 for (int q = 0; q < 4; q++)
                     foreach (var mr in wheelBuckets[q]) allWheelMrs.Add(mr);
@@ -410,49 +410,60 @@ namespace HillDrive.Editor
             }
         }
 
-        private static List<MeshRenderer>[] CollectWheelQuadrants(GameObject root, CarController car, List<MeshRenderer> allMrs, HashSet<MeshRenderer> lightSet, bool isTharNative)
+        private static List<MeshRenderer>[] CollectWheelQuadrants(GameObject origPrefab, GameObject root, CarController car, List<MeshRenderer> allMrs, HashSet<MeshRenderer> lightSet, bool isTharNative)
         {
             var buckets = new List<MeshRenderer>[4];
             for (int q = 0; q < 4; q++) buckets[q] = new List<MeshRenderer>();
 
-            if (!isTharNative)
+            if (!isTharNative && origPrefab != null)
             {
-                var wvb = root.GetComponent<WheelVisualBinder>();
-                if (wvb != null && !wvb.BindWheels(false))
+                // Instantiate origPrefab into the active scene so mr.bounds matches runtime WheelVisualBinder 100%
+                var tempInst = UnityEngine.Object.Instantiate(origPrefab);
+                try
                 {
-                    // In isolated PrefabStage, mr.bounds can be stale; instantiate temporarily in active scene to resolve exact wheel paths
-                    var tempInst = UnityEngine.Object.Instantiate(root);
-                    try
+                    var tempWvb = tempInst.GetComponent<WheelVisualBinder>();
+                    var tempCar = tempInst.GetComponent<CarController>();
+                    if (tempWvb != null && tempWvb.BindWheels(false) && tempCar != null)
                     {
-                        var tempWvb = tempInst.GetComponent<WheelVisualBinder>();
-                        var tempCar = tempInst.GetComponent<CarController>();
-                        if (tempWvb != null && tempWvb.BindWheels(false) && tempCar != null)
+                        Transform[] tempWts = { tempCar.FrontLeft.visualTransform, tempCar.FrontRight.visualTransform, tempCar.RearLeft.visualTransform, tempCar.RearRight.visualTransform };
+                        WheelCollider[] wcs = { car?.FrontLeft.collider, car?.FrontRight.collider, car?.RearLeft.collider, car?.RearRight.collider };
+                        for (int q = 0; q < 4; q++)
                         {
-                            Transform[] tempWts = { tempCar.FrontLeft.visualTransform, tempCar.FrontRight.visualTransform, tempCar.RearLeft.visualTransform, tempCar.RearRight.visualTransform };
-                            for (int q = 0; q < 4; q++)
+                            if (tempWts[q] == null) continue;
+                            Vector3 wcLocal = (wcs[q] != null) ? root.transform.InverseTransformPoint(wcs[q].transform.position) : Vector3.zero;
+                            var matched = new List<MeshRenderer>();
+                            foreach (var tmr in tempWts[q].GetComponentsInChildren<MeshRenderer>(true))
                             {
-                                if (tempWts[q] == null) continue;
-                                foreach (var tmr in tempWts[q].GetComponentsInChildren<MeshRenderer>(true))
+                                foreach (var mr in allMrs)
                                 {
-                                    // Match by name in allMrs
-                                    foreach (var mr in allMrs)
+                                    if (mr.name == tmr.name && !matched.Contains(mr))
                                     {
-                                        if (mr.name == tmr.name && !buckets[q].Contains(mr))
-                                        {
-                                            buckets[q].Add(mr);
-                                            break;
-                                        }
+                                        matched.Add(mr);
+                                        break;
                                     }
                                 }
                             }
-                            if (buckets[0].Count > 0 && buckets[1].Count > 0 && buckets[2].Count > 0 && buckets[3].Count > 0)
-                                return buckets;
+                            // Exclude distant non-wheel outliers (>0.45m XZ from WheelCollider) if multiple meshes exist so combined wheel bounds stay <= 1.10m
+                            if (matched.Count > 1 && wcs[q] != null)
+                            {
+                                var tight = new List<MeshRenderer>();
+                                foreach (var mr in matched)
+                                {
+                                    Vector3 lc = GetLocalCenter(root.transform, mr);
+                                    if (Mathf.Abs(lc.x - wcLocal.x) <= 0.45f && Mathf.Abs(lc.z - wcLocal.z) <= 0.45f)
+                                        tight.Add(mr);
+                                }
+                                if (tight.Count > 0) matched = tight;
+                            }
+                            buckets[q].AddRange(matched);
                         }
+                        if (buckets[0].Count > 0 && buckets[1].Count > 0 && buckets[2].Count > 0 && buckets[3].Count > 0)
+                            return buckets;
                     }
-                    finally
-                    {
-                        UnityEngine.Object.DestroyImmediate(tempInst);
-                    }
+                }
+                finally
+                {
+                    UnityEngine.Object.DestroyImmediate(tempInst);
                 }
             }
 

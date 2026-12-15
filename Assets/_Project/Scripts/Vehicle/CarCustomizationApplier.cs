@@ -247,25 +247,30 @@ namespace HillDrive.Vehicle
         {
             if (_frontPlateTmp != null && _rearPlateTmp != null && _rearGlassTmp != null) return;
 
-            // Compute rotation-independent local-space vehicle bounds from MeshFilters
+            // Compute rotation-independent local-space vehicle bounds from active exterior MeshFilters
             Bounds localBounds = new Bounds(Vector3.up * 0.9f, new Vector3(1.8f, 1.6f, 4.2f));
             bool hasBounds = false;
-            foreach (var mf in GetComponentsInChildren<MeshFilter>(true))
+            foreach (var mf in GetComponentsInChildren<MeshFilter>(false))
             {
                 var mr = mf.GetComponent<MeshRenderer>();
                 if (mr == null || !mr.enabled || mf.sharedMesh == null) continue;
+                string n = mr.name.ToLowerInvariant();
+                if (n.Contains("shadow") || n.Contains("plate") || n.Contains("rearwindow") || n.Contains("lod1") || n.Contains("lod2")) continue;
                 Bounds mb = mf.sharedMesh.bounds;
                 Vector3 c = transform.InverseTransformPoint(mf.transform.TransformPoint(mb.center));
                 Vector3 s = Vector3.Scale(mb.size, mf.transform.lossyScale);
+                if (Mathf.Abs(s.x) > 8f || Mathf.Abs(s.y) > 8f || Mathf.Abs(s.z) > 12f) continue;
                 Bounds lb = new Bounds(c, new Vector3(Mathf.Abs(s.x), Mathf.Abs(s.y), Mathf.Abs(s.z)));
                 if (!hasBounds) { localBounds = lb; hasBounds = true; }
                 else localBounds.Encapsulate(lb);
             }
 
-            float frontZ = localBounds.max.z - 0.06f;
-            float rearZ = localBounds.min.z + 0.08f;
-            float plateY = localBounds.min.y + localBounds.size.y * 0.24f;
-            float glassY = localBounds.min.y + localBounds.size.y * 0.78f;
+            float frontZ = Mathf.Clamp(localBounds.max.z - 0.06f, 1.45f, 3.20f);
+            float rearZ = Mathf.Clamp(localBounds.min.z + 0.08f, -3.20f, -1.45f);
+            float minY = Mathf.Max(0.05f, localBounds.min.y);
+            float height = Mathf.Max(1.1f, localBounds.max.y - minY);
+            float plateY = Mathf.Clamp(minY + height * 0.26f, 0.38f, 0.68f);
+            float glassY = Mathf.Clamp(minY + height * 0.78f, 1.05f, 1.85f);
             float glassZ = localBounds.min.z + localBounds.size.z * 0.14f;
 
             (_frontPlateBg, _frontPlateTmp) = CreatePlateOverlay("FrontNumberPlate",
@@ -388,7 +393,8 @@ namespace HillDrive.Vehicle
                     }
 
                     if (mn.Contains("grill") || goLower.Contains("grill") || mn.Contains("radiator") ||
-                        goLower.Contains("slat") || mn.Contains("chrome") || mn.Contains("ext_1"))
+                        goLower.Contains("slat") || mn.Contains("chrome") || mn.Contains("ext_1") ||
+                        mn.Contains("grade.") || mn.Contains("hilux_mb01"))
                     {
                         if (!isInterior)
                             _grilleTargets.Add(new MatTarget { renderer = mr, materialIndex = s });
@@ -398,7 +404,11 @@ namespace HillDrive.Vehicle
                     if (!isInterior && (mn.Contains("fender") || goLower.Contains("fender") || mn.Contains("arch") ||
                         goLower.Contains("flare") || mn.Contains("cladding") || mn.Contains("blacktrim") ||
                         mn.Contains("thartrim") || mn.Contains("bumper") || mn.Contains("ext_chassis") ||
-                        mn.Contains("chass_partss") || mn.Contains("trim")))
+                        mn.Contains("chass_partss") || mn.Contains("trim") || mn.Contains("plastic") ||
+                        mn.Contains("matte") || mn.Contains("black") || mn.Contains("dark") ||
+                        mn.Contains("chassis") || mn.Contains("frame") || mn.Contains("carbon") ||
+                        mn.Contains("secondary") || mn.Contains("underbody") || mn.Contains("mud") ||
+                        mn.Contains("boot_ok") || mn.Contains("hilux_mb02")))
                     {
                         _fenderTargets.Add(new MatTarget { renderer = mr, materialIndex = s });
                         continue;
@@ -420,9 +430,15 @@ namespace HillDrive.Vehicle
                 }
             }
 
-            // Ensure Grille and Tire tabs always have visible exterior targets even on compact/fused models
+            // Ensure Fender, Grille, and Tire tabs ALWAYS have valid exterior material targets even on batched multi-submesh Body_LOD0
+            if (_fenderTargets.Count == 0 && _grilleTargets.Count > 0)
+                _fenderTargets.AddRange(_grilleTargets);
             if (_grilleTargets.Count == 0 && _fenderTargets.Count > 0)
                 _grilleTargets.AddRange(_fenderTargets);
+            if (_fenderTargets.Count == 0 && _paintTargets.Count > 0)
+                _fenderTargets.AddRange(_paintTargets);
+            if (_grilleTargets.Count == 0 && _paintTargets.Count > 0)
+                _grilleTargets.AddRange(_paintTargets);
             if (_tireTargets.Count == 0 && _rimTargets.Count > 0)
                 _tireTargets.AddRange(_rimTargets);
         }
