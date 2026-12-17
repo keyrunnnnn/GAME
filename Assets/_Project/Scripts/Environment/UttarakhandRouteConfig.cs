@@ -221,7 +221,7 @@ namespace HillDrive.Environment
 
         [Header("Mobile 30-60 FPS Performance Limits")]
         [Tooltip("Target display frame rate (60 for smoothness, 30 for low-end battery).")]
-        public int targetFrameRate = 60;
+        public int targetFrameRate = 30; // Fix5: 30 FPS cap, QualityPreset ke saath
 
         [Tooltip("Real-time shadow distance in meters.")]
         public float shadowDistance = 55f;

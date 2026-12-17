@@ -48,8 +48,8 @@ namespace HillDrive.CameraSystem
             if (spec != null && spec.fpvCameraLocalOffset.sqrMagnitude > 0.01f)
             {
                 // Pull slightly back & upright with >=5 deg downward pitch so hood lift never clips dash/black panel
-                localAnchorOffset = spec.fpvCameraLocalOffset + new Vector3(0f, 0.04f, -0.08f);
-                localEulerOffset = new Vector3(Mathf.Max(5.0f, spec.fpvCameraLocalEuler.x + 2.0f), spec.fpvCameraLocalEuler.y, spec.fpvCameraLocalEuler.z);
+                localAnchorOffset = spec.fpvCameraLocalOffset + new Vector3(0f, 0.24f, 0.38f); // Fix7: eye dash ke upar, windshield ke paas, shards band
+                localEulerOffset = new Vector3(Mathf.Clamp(spec.fpvCameraLocalEuler.x - 1.0f, 1.5f, 4.0f), spec.fpvCameraLocalEuler.y, spec.fpvCameraLocalEuler.z); // Fix7
                 baseFov = Mathf.Clamp(Mathf.Max(76f, spec.cockpitFov), 75f, 82f);
                 maxFov = Mathf.Clamp(baseFov + 8f, 82f, 92f);
                 return;

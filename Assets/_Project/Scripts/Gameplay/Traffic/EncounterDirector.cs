@@ -338,7 +338,7 @@ namespace HillDrive.Gameplay.Traffic
         private void FillActiveTraffic()
         {
             int attempts = 0;
-            while (_activeAgents.Count < maxActiveVehicles && _pool.Count > 0 && attempts < 10)
+            while (_activeAgents.Count < maxActiveVehicles && _pool.Count > 0 && attempts < 24) // Fix7
             {
                 attempts++;
                 bool oncoming = IsOncomingTrafficEnabled && (Random.value <= oncomingProbability);
@@ -350,14 +350,14 @@ namespace HillDrive.Gameplay.Traffic
                 }
                 else
                 {
-                    // Near start of route, place same-direction traffic ahead so road stays populated
-                    spawnS = _playerS < minSpawnBehind + 20f
-                        ? _playerS + Random.Range(minSpawnAhead, maxSpawnAhead)
-                        : _playerS - Random.Range(minSpawnBehind, maxSpawnBehind);
+                    // Fix7: same-direction traffic hamesha aage spawn karo (overtake encounter);
+                    // peeche spawn wala cruise speed par player ko kabhi catch nahi karta tha,
+                    // isliye pehle 15% ke baad poora route khaali milta tha.
+                    spawnS = _playerS + Random.Range(minSpawnAhead + 25f, maxSpawnAhead + 45f);
                 }
 
                 spawnS = Mathf.Clamp(spawnS, 30f, roadData.TotalLength - 30f);
-                if (IsSpaceFree(spawnS, 28f))
+                if (IsSpaceFree(spawnS, 22f)) // Fix7
                 {
                     SpawnAgentAtS(spawnS, dir);
                 }

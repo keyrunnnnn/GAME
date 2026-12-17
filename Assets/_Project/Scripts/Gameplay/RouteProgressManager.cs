@@ -141,9 +141,9 @@ namespace HillDrive.Gameplay
 
             for (int i = 0; i < cpCount; i++)
             {
+                // Fix7: last checkpoint 98.5% par tha, finish se pehle trigger miss hota tha.
                 float t = i == 0 ? Mathf.Min(0.01f, 18f / Mathf.Max(1f, TotalRouteMeters))
-                        : i == cpCount - 1 ? 0.985f
-                        : (float)i / (cpCount - 1);
+                        : (float)i / (cpCount - 1) * 0.97f;
                 int idx = Mathf.Clamp(Mathf.RoundToInt(t * sampleCount), 0, _samples.Count - 1);
                 _checkpoints.Add(_samples[idx]);
 
@@ -233,9 +233,9 @@ namespace HillDrive.Gameplay
                 }
             }
 
-            // Check next checkpoint
+            // Check next checkpoint (Fix7: while, taaki tez progress me koi checkpoint atke nahi)
             int nextCp = CurrentCheckpointIndex + 1;
-            if (nextCp < _checkpoints.Count)
+            while (nextCp < _checkpoints.Count)
             {
                 float distToNext = Vector3.Distance(carPos, _checkpoints[nextCp].Position);
                 if (distToNext < 22f || Progress01 >= _checkpoints[nextCp].NormalizedT)
@@ -299,7 +299,9 @@ namespace HillDrive.Gameplay
                             ElapsedSeconds,
                             RespawnCount);
                     }
+                    nextCp++;
                 }
+                else break;
             }
         }
 

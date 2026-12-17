@@ -214,6 +214,7 @@ namespace HillDrive.Vehicle
         private float _hazardGripMultiplier = 1f;
         private bool _isFuelEmpty;
         private SurfaceDetector _surfaceDetector;
+        private string _appliedSpecId;
 
         private void Awake()
         {
@@ -260,6 +261,8 @@ namespace HillDrive.Vehicle
         {
             if (specToApply != null) carSpec = specToApply;
             if (carSpec == null) return;
+            if (_appliedSpecId == carSpec.carId) return; // Fix5: spawner + Awake double-apply guard
+            _appliedSpecId = carSpec.carId;
 
             if (_rb != null)
             {

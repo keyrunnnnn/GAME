@@ -38,8 +38,9 @@ namespace HillDrive.Gameplay
                 }
             }
 
-            Vector3 spawnPos = existingCar != null ? existingCar.transform.position : new Vector3(277f, 165f, 323f);
-            Quaternion spawnRot = existingCar != null ? existingCar.transform.rotation : Quaternion.identity;
+            Transform fallbackSpawn = existingCar != null ? existingCar.transform : GameObject.Find("PlayerSpawnPoint")?.transform;
+            Vector3 spawnPos = fallbackSpawn != null ? fallbackSpawn.position : new Vector3(277f, 165f, 323f);
+            Quaternion spawnRot = fallbackSpawn != null ? fallbackSpawn.rotation : Quaternion.identity;
 
             InitialSpawnPosition = spawnPos;
             InitialSpawnRotation = spawnRot;

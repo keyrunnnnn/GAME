@@ -22,8 +22,8 @@ namespace HillDrive.CameraSystem
         [SerializeField] private CarController targetCar;
 
         [Header("Offset & Framing")]
-        [SerializeField] private Vector3 localOffset = new Vector3(0f, 2.35f, -5.6f);
-        [SerializeField] private Vector3 lookTargetOffset = new Vector3(0f, 1.05f, 2.2f);
+        [SerializeField] private Vector3 localOffset = new Vector3(0f, 3.1f, -7.2f); // Fix5: bonnet se door, upar-peeche
+        [SerializeField] private Vector3 lookTargetOffset = new Vector3(0f, 1.2f, 3.0f);
 
         [Header("Touch Orbit / Free Look")]
         [SerializeField] private float orbitSmoothSpeed = 14f;

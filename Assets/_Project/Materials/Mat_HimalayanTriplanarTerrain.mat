@@ -45,17 +45,17 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _GrassScale: 0.075
-    - _MacroVariation: 0.22
+    - _GrassScale: 0.032
+    - _MacroVariation: 0.38
     - _RockBumpScale: 1.15
-    - _RockScale: 0.085
+    - _RockScale: 0.045
     - _RockSlopeSharpness: 5.5
     - _RockSlopeStart: 0.27
     - _Smoothness: 0.06
     - _SnowBlend: 55
     - _SnowHeight: 285
-    - _SoilScale: 0.11
-    - _StrataStrength: 0.18
+    - _SoilScale: 0.04
+    - _StrataStrength: 0.1
     m_Colors:
     - _GrassColor: {r: 0.42, g: 0.56, b: 0.28, a: 1}
     - _RockColor: {r: 0.76, g: 0.72, b: 0.65, a: 1}

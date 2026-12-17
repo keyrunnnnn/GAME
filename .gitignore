@@ -40,3 +40,6 @@ _QuarantineOutsideAssets/
 crashlytics-build.properties
 
 RawModels_Archive/
+
+.utmp/
+Assets/Screenshots/ 

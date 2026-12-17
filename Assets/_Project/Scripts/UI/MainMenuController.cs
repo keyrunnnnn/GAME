@@ -152,6 +152,7 @@ namespace HillDrive.UI
             RefreshSettingsLabels();
             EnsureOncomingTrafficToggleButton();
             EnsureSteeringSizeSlider();
+            EnsureMapARouteButton();
             EnsureProgressionHudUi();
 
             // Load initial vehicle asynchronously so first frame never stalls
@@ -162,6 +163,30 @@ namespace HillDrive.UI
             long gcDeltaKb = (System.GC.GetTotalMemory(false) - gcStart) / 1024;
             Debug.Log($"[MenuPerf][OPT] MenuAwake={swMenu.Elapsed.TotalMilliseconds:F2}ms | GC={gcDeltaKb}KB | MonoHeap={Profiler.GetMonoUsedSizeLong() / 1024}KB");
 #endif
+        }
+
+        private void EnsureMapARouteButton()
+        {
+            if (playBugyalButton == null) return;
+            var parent = playBugyalButton.transform.parent;
+            if (parent.Find("PlayMapAButton") != null) return;
+
+            var clone = Instantiate(playBugyalButton.gameObject, parent);
+            clone.name = "PlayMapAButton";
+            var rt = clone.GetComponent<RectTransform>();
+            var srcRt = playBugyalButton.GetComponent<RectTransform>();
+            if (rt != null && srcRt != null)
+                rt.anchoredPosition = srcRt.anchoredPosition + new Vector2(0f, -110f);
+
+            var label = clone.GetComponentInChildren<TextMeshProUGUI>(true);
+            if (label != null) label.text = "MAP A (NEW 6.7 KM)";
+
+            var btn = clone.GetComponent<Button>();
+            if (btn != null)
+            {
+                btn.onClick.RemoveAllListeners();
+                btn.onClick.AddListener(() => LoadMapScene("MapA_Route"));
+            }
         }
 
         private void EnsureOncomingTrafficToggleButton()
@@ -881,6 +906,7 @@ namespace HillDrive.UI
             RefreshSettingsLabels();
             EnsureOncomingTrafficToggleButton();
             EnsureSteeringSizeSlider();
+            EnsureMapARouteButton();
             EnsureProgressionHudUi();
         }
 

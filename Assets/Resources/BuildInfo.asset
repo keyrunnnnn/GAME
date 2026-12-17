@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2ceabcb67f77a434ea317d8f45a3954e, type: 3}
   m_Name: BuildInfo
   m_EditorClassIdentifier: Assembly-CSharp::HillDrive.Core.BuildInfo
-  buildTimeUtc: 15-Dec 23:07 UTC
-  gitShortHash: ab477e8
-  versionCode: 23
-  bundleVersion: 0.9.23
+  buildTimeUtc: 17-Dec 07:28 UTC
+  gitShortHash: f007374
+  versionCode: 26
+  bundleVersion: 0.9.26
   scriptingBackend: IL2CPP
   isDevelopment: 0
